@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.0 — 2026-12-11
+
+- **New look:** a save header (mission, platform, date, play time, total money) on every page, pill tabs with the pending-change count, and a Summary that opens on "What do you want to change?" with one card per section.
+- **Garage search:** search by model or plate, filter personal vehicles or those left in town; bigger photos.
+- The save bar floats and lights up when changes are pending.
+- **Fix:** a save whose money is already above the editor's limit (e.g. $2,000,000 in savings) can be edited again; the existing amount is kept as it is.
+
 ## 1.3.1 — 2026-12-11
 
 - **PS5 saves decrypted by GarlicSaves now open.** They are the plain save data (no container): the editor reads and writes them as they are, and shows the save's title and date from `chives.dat`.

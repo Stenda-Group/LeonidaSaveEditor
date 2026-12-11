@@ -125,13 +125,14 @@
 
   <!-- 4. Éditeur -->
   <section class="ecran" id="ecran-editeur">
-    <aside class="cote">
+    <header class="ed-tete">
       <button class="retour" data-retour type="button"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span data-t="retour"></span></button>
-      <div class="cote-partie">
-        <span class="anneau grand" id="ed-anneau"></span>
-        <strong id="ed-mission"></strong>
-        <small id="ed-date"></small>
+      <div class="ed-partie">
+        <span class="anneau" id="ed-anneau"></span>
+        <div class="ed-titre"><small id="ed-sur"></small><strong id="ed-mission"></strong><small id="ed-date"></small></div>
       </div>
+      <button class="ed-argent" id="ed-argent" type="button"></button>
+    </header>
       <nav class="onglets" id="onglets">
         <button data-onglet="resume" class="actif" type="button"><svg viewBox="0 0 24 24"><path d="M4 13h6V4H4zm10 7h6v-9h-6zM4 20h6v-4H4zm10-16v4h6V4z"/></svg><span data-t="nav.resume"></span></button>
         <button data-onglet="argent" type="button"><svg viewBox="0 0 24 24"><path d="M12 3v18M17 7.5C16 6 14.3 5 12 5c-3 0-5 1.5-5 3.6 0 5 10 2.6 10 7.6 0 2-2 3.8-5 3.8-2.5 0-4.3-1-5.3-2.6"/></svg><span data-t="nav.argent"></span></button>
@@ -143,7 +144,6 @@
         <button data-onglet="avance" type="button"><svg viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/></svg><span data-t="nav.avance"></span></button>
         <button data-onglet="modifs" type="button"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg><span data-t="nav.modifs"></span><em class="pastille" id="nb-modifs" hidden></em></button>
       </nav>
-    </aside>
 
     <div class="contenu">
       <div class="alerte" id="ed-jeu" hidden data-t="jeu.ouvert"></div>

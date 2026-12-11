@@ -24,6 +24,8 @@ internal static class Program
             return DevTests.Inventaires(args[1], args[2]);
         if (args.Length == 3 && args[0] == "--appels")
             return DevTests.Appels(args[1], args[2]);
+        if (args.Length == 3 && args[0] == "--apercu")
+            return DevTests.Apercu(args[1], args[2]);
         if (args.Length == 3 && args[0] == "--ps5")
             return DevTests.VersPs5(args[1], args[2]);
         if (args.Length == 3 && args[0] == "--pont")

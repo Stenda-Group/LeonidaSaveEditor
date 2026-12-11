@@ -287,11 +287,12 @@ internal static class Money
     /// </summary>
     public static void Appliquer(SaveSlot e, long poche, long courant, long epargne)
     {
-        if (poche < 0 || poche > MaxPoche) throw new ArgumentOutOfRangeException(nameof(poche));
-        if (courant < 0 || courant > MaxCourant) throw new ArgumentOutOfRangeException(nameof(courant));
-        if (epargne < 0 || epargne > MaxEpargne) throw new ArgumentOutOfRangeException(nameof(epargne));
-
         var m = Lire(e.Jsav.Document);
+        // Un montant déjà au-delà de la limite dans la sauvegarde (partie modifiée ailleurs) reste accepté tel quel :
+        // sinon changer le seul compte courant était refusé à cause de l'épargne.
+        if (poche < 0 || poche > MaxPoche && poche != m.ValeurPoche) throw new ArgumentOutOfRangeException(nameof(poche));
+        if (courant < 0 || courant > MaxCourant && courant != m.ValeurCourant) throw new ArgumentOutOfRangeException(nameof(courant));
+        if (epargne < 0 || epargne > MaxEpargne && epargne != m.ValeurEpargne) throw new ArgumentOutOfRangeException(nameof(epargne));
         if (poche > 0 && m.PocheAmbigue) throw new InvalidOperationException("poche_ambigue");
         bool plusCourant = courant > m.CapaciteCourant, plusEpargne = epargne > m.CapaciteEpargne, plusPoche = poche > 0 && m.Poche.Vide != null;
         if (plusCourant || plusEpargne || plusPoche)

@@ -259,6 +259,7 @@ async function ouvrirAvec(f, depuis) {
 }
 
 $$('#onglets button').forEach(b => b.addEventListener('click', () => choisirOnglet(b.dataset.onglet)));
+$('#ed-argent').addEventListener('click', () => choisirOnglet('argent'));
 function choisirOnglet(nom) {
   onglet = nom;
   $$('#onglets button').forEach(b => b.classList.toggle('actif', b.dataset.onglet === nom));
@@ -274,10 +275,12 @@ function choisirOnglet(nom) {
 function rendreTout() {
   if (!etat) return;
   const r = etat.resume;
-  const a = $('#ed-anneau');
-  a.replaceWith(Object.assign(anneau(r.histoire, true), { id: 'ed-anneau' }));
+  $('#ed-anneau').replaceWith(Object.assign(anneau(r.histoire), { id: 'ed-anneau' }));
+  $('#ed-sur').textContent = `${r.auto ? t('slot.auto') : t('slot.manuelle')} · ${r.plateforme === 'xbox' ? 'Xbox · PC' : 'PlayStation 5'}`;
   $('#ed-mission').textContent = r.mission || r.titre;
-  $('#ed-date').textContent = fmtDate(r.date);
+  $('#ed-date').textContent = fmtDate(r.date) + ' · ' + fmtTemps(r.tempsMs);
+  const a = etat.argent?.ok ? etat.argent : null;
+  $('#ed-argent').innerHTML = `<small>${esc(t('slot.argent'))}</small><strong>${fmtArgent(a ? a.poche + a.courant + a.epargne : r.argent)}</strong>`;
   $('#ed-jeu').hidden = !etat.jeuOuvert;
   rendreResume();
   rendreArgent();
@@ -327,19 +330,22 @@ function rendreResume() {
   const nb = v => v == null ? '—' : fmtNombre(v);
   const part = v => v != null && r.tempsMs ? nf({ style: 'percent', maximumFractionDigits: 0 }).format(v / r.tempsMs) + ' ' + t('res.part') : '';
 
+  const hub = { argent: fmtArgent(total), vehicules: nb(etat.vehicules?.length), stats: nb(etat.stats?.length),
+    inventaire: nb((etat.objets?.length ?? 0) + (etat.armes?.length ?? 0)) };
   p.innerHTML = `
-    <div class="res-heros">
+    <h3 class="hub-titre">${esc(t('hub.titre'))}</h3>
+    <div class="hub">${['argent', 'vehicules', 'inventaire', 'persos', 'activite', 'stats', 'avance'].map((o, i) => `
+      <button class="hub-carte" type="button" data-vers="${o}" style="animation-delay:${i * 50}ms">
+        <span class="hub-icone"><svg viewBox="0 0 24 24">${$(`#onglets [data-onglet="${o}"] svg`).innerHTML}</svg></span>
+        <strong>${esc(t('nav.' + o))}</strong><small>${esc(t('hub.d.' + o))}</small>${hub[o] ? `<b>${hub[o]}</b>` : ''}
+      </button>`).join('')}
+    </div>
+    <div class="res-anneaux-ligne">
       <div class="res-anneaux"><figure></figure><figure></figure></div>
-      <div class="res-titre">
-        <span class="surtitre-panneau">${esc(r.auto ? t('slot.auto') : t('slot.manuelle'))} · ${esc(r.conteneur)} · ${esc(m.version ?? '')}</span>
-        <h3>${esc(r.mission || r.titre)}</h3>
-        <p class="res-date"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>${esc(fmtDate(r.date))}
-          <span class="pastille-lecture"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 9a3 3 0 100 6 3 3 0 000-6z"/></svg>${esc(t('res.lecture'))}</span></p>
-        <div class="res-temps">
-          <div><small>${esc(t('slot.temps'))}</small><strong>${esc(fmtTemps(r.tempsMs))}</strong></div>
-          <div class="barre-temps"><i style="--j:${tJason && r.tempsMs ? Math.min(100, 100 * tJason / r.tempsMs) : 0}%"></i></div>
-          <div class="res-legende"><span class="j">${esc(t('res.jason'))} · ${esc(fmtTemps(tJason))}</span><span class="l">${esc(t('res.lucia'))} · ${esc(fmtTemps(tLucia))}</span></div>
-        </div>
+      <div class="res-temps">
+        <div><small>${esc(t('slot.temps'))}</small><strong>${esc(fmtTemps(r.tempsMs))}</strong></div>
+        <div class="barre-temps"><i style="--j:${tJason && r.tempsMs ? Math.min(100, 100 * tJason / r.tempsMs) : 0}%"></i></div>
+        <div class="res-legende"><span class="j">${esc(t('res.jason'))} · ${esc(fmtTemps(tJason))}</span><span class="l">${esc(t('res.lucia'))} · ${esc(fmtTemps(tLucia))}</span></div>
       </div>
     </div>
     <div class="chiffres">
@@ -352,6 +358,7 @@ function rendreResume() {
       ${chiffre(t('res.morts'), nb(val(/^TOTAL DEATHS$/, 'Histoire')), 'M8 21v-3H6a2 2 0 01-2-2v-5a8 8 0 0116 0v5a2 2 0 01-2 2h-2v3zM9 12h.01M15 12h.01')}
     </div>
     <div class="res-sections"></div>`;
+  p.querySelectorAll('[data-vers]').forEach(b => b.addEventListener('click', () => choisirOnglet(b.dataset.vers)));
   const [f1, f2] = p.querySelectorAll('.res-anneaux figure');
   f1.append(anneau(r.histoire, true)); f1.insertAdjacentHTML('beforeend', `<figcaption>${esc(t('slot.histoire'))}</figcaption>`);
   f2.append(anneau(r.global, true)); f2.insertAdjacentHTML('beforeend', `<figcaption>${esc(t('slot.global'))}</figcaption>`);
@@ -462,8 +469,8 @@ function rendreArgent() {
     <div class="comptes">${comptes.map(([cle, lib, val, max, cap], i) => `
       <div class="compte-carte" style="animation-delay:${i * 80}ms">
         <label for="a-${cle}">${esc(lib)}</label>
-        <div class="saisie-argent"><span>$</span><input id="a-${cle}" data-cle="${cle}" data-max="${max}" inputmode="numeric" value="${fmtNombre(val)}"></div>
-        <input class="curseur" type="range" min="0" max="${max}" step="1" value="${val}" data-pour="${cle}">
+        <div class="saisie-argent"><span>$</span><input id="a-${cle}" data-cle="${cle}" data-max="${Math.max(max, val)}" inputmode="numeric" value="${fmtNombre(val)}"></div>
+        <input class="curseur" type="range" min="0" max="${Math.max(max, val)}" step="1" value="${val}" data-pour="${cle}">
         <div class="compte-bas"><span>${esc(t('arg.limite', fmtArgent(max)))}${cap != null ? ' · ' + esc(t('arg.capacite', fmtArgent(cap))) : ''}</span>
           <button class="mini" type="button" data-max-pour="${cle}">${esc(t('arg.max'))}</button></div>
       </div>`).join('')}
@@ -754,8 +761,11 @@ function rendreStats() {
 function rendreVehicules() {
   const p = $('#p-vehicules');
   p.innerHTML = `<div class="tete-panneau"><span class="surtitre-panneau">${esc(t('nav.vehicules'))}</span><h3>${esc(t('veh.titre'))}</h3>
-    <p class="aide">${esc(t('veh.texte'))}</p></div>` + (etat.vehicules.length ? `<div class="vehicules">${etat.vehicules.map((v, i) => `
-    <article class="vehicule${v.perso ? ' perso' : ''}" style="animation-delay:${i * 90}ms">
+    <p class="aide">${esc(t('veh.texte'))}</p></div>` + (etat.vehicules.length ? `<div class="filtres">
+      <label class="recherche"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="veh-q" type="search" placeholder="${esc(t('veh.chercher'))}"></label>
+      <div class="puces" id="veh-f">${[['tous', t('stats.tous')], ['perso', t('veh.perso')], ['suivi', t('veh.suivi')]].map(([k, l], n) => `<button type="button" data-f="${k}"${n ? '' : ' class="actif"'}>${esc(l)}</button>`).join('')}</div>
+    </div><p class="aide" id="veh-rien" hidden>${esc(t('veh.rien'))}</p><div class="vehicules">${etat.vehicules.map((v, i) => `
+    <article class="vehicule${v.perso ? ' perso' : ''}" data-q="${esc((v.modele + ' ' + (v.plaque ?? '')).toLowerCase())}" style="animation-delay:${i * 90}ms">
       <div class="vehicule-scene">${PHOTOS.has(v.h) ? `<img class="photo-veh" src="img/vehicles/${v.h}.jpg" alt="" loading="lazy">` : ''}<svg class="silhouette" viewBox="0 0 120 44"><path d="M8 32c0-6 4-9 10-10l14-8c4-2 8-3 13-3h24c6 0 10 2 14 6l8 6c8 1 14 3 17 6 2 2 2 4 2 7v2h-8a9 9 0 00-18 0H40a9 9 0 00-18 0H10c-1-2-2-4-2-6z"/><circle cx="31" cy="34" r="7"/><circle cx="92" cy="34" r="7"/></svg></div>
       <div class="vehicule-corps">
         <span class="etiquette">${esc(v.perso ? t('veh.perso') : t('veh.suivi'))}</span>
@@ -765,6 +775,22 @@ function rendreVehicules() {
         ${v.cle ? `<button class="btn petit" data-garage="${v.i}" type="button"><svg viewBox="0 0 24 24"><path d="M14 6l4 4-8 8H6v-4zM12 8l4 4"/></svg>${esc(t('gar.pieces'))}<em class="beta">${esc(t('arm.beta'))}</em></button>` : ''}
       </div>
     </article>`).join('')}</div>` : `<p class="aide">${esc(t('veh.aucun'))}</p>`);
+  let filtre = 'tous';
+  const filtrer = () => {
+    const q = ($('#veh-q')?.value ?? '').trim().toLowerCase();
+    let n = 0;
+    $$('#p-vehicules .vehicule').forEach(c => {
+      const ok = (!q || c.dataset.q.includes(q)) && (filtre === 'tous' || (filtre === 'perso') === c.classList.contains('perso'));
+      c.hidden = !ok; n += ok;
+    });
+    if ($('#veh-rien')) $('#veh-rien').hidden = n > 0;
+  };
+  $('#veh-q')?.addEventListener('input', filtrer);
+  $$('#veh-f button').forEach(b => b.addEventListener('click', () => {
+    filtre = b.dataset.f;
+    $$('#veh-f button').forEach(x => x.classList.toggle('actif', x === b));
+    filtrer();
+  }));
   $$('#p-vehicules [data-garage]').forEach(b => b.addEventListener('click', () => ouvrirGarage(Number(b.dataset.garage))));
   $$('#p-vehicules .photo-veh').forEach(img => img.addEventListener('load', () => img.closest('.vehicule-scene').classList.add('avec-photo')));
   $$('#p-vehicules [data-veh]').forEach(c => {

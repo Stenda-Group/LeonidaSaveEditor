@@ -76,6 +76,68 @@ internal static class DevTests
         return 0;
     }
 
+    /// <summary>
+    /// « --apercu &lt;dossier wwwroot&gt; &lt;fichier&gt; » : sert l'interface depuis le disque sur http://127.0.0.1:8791/
+    /// et relaie ses demandes au vrai pont, sur le fichier donné (une COPIE). Pour travailler le design dans un
+    /// navigateur : une retouche se voit en rechargeant la page. Jamais lancé par l'application elle-même.
+    /// </summary>
+    public static int Apercu(string www, string fichier)
+    {
+        var p = new Bridge { FichierDepart = fichier };
+        var o = new System.Text.Json.JsonSerializerOptions { PropertyNamingPolicy = null };
+        using var h = new System.Net.HttpListener();
+        h.Prefixes.Add("http://127.0.0.1:8791/");
+        h.Start();
+        Console.WriteLine("Aperçu sur http://127.0.0.1:8791/");
+        const string Faux = """
+            <script>
+            // Aperçu de développement : remplace le WebView2 par des demandes HTTP au vrai pont.
+            (() => { const l = []; window.chrome = { webview: {
+              addEventListener: (t, f) => l.push(f),
+              postMessage: m => fetch('/pont', { method: 'POST', body: JSON.stringify(m) }).then(r => r.json()).then(d => l.forEach(f => f({ data: d }))),
+              postMessageWithAdditionalObjects: m => {} } }; })();
+            </script>
+            """;
+        while (true)
+        {
+            var c = h.GetContext();
+            try
+            {
+                byte[] corps; string type;
+                if (c.Request.Url!.AbsolutePath == "/pont")
+                {
+                    var m = (System.Text.Json.Nodes.JsonObject)System.Text.Json.Nodes.JsonNode.Parse(new StreamReader(c.Request.InputStream).ReadToEnd())!;
+                    var rid = m["rid"]?.GetValue<long>() ?? 0;
+                    object rep;
+                    try { rep = new { rid, ok = true, donnees = p.Traiter(m["action"]!.GetValue<string>(), m) }; }
+                    catch (BridgeError ex) { rep = new { rid, ok = false, code = ex.Code, detail = ex.Detail }; }
+                    catch (Exception ex) { rep = new { rid, ok = false, code = "erreur_inattendue", detail = ex.Message }; }
+                    corps = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(rep, o); type = "application/json";
+                }
+                else
+                {
+                    var rel = Uri.UnescapeDataString(c.Request.Url.AbsolutePath.TrimStart('/'));
+                    if (rel == "") rel = "index.html";
+                    var f = Path.GetFullPath(Path.Combine(www, rel));
+                    if (!f.StartsWith(Path.GetFullPath(www)) || !File.Exists(f)) { c.Response.StatusCode = 404; c.Response.Close(); continue; }
+                    corps = File.ReadAllBytes(f);
+                    if (rel == "index.html") corps = Encoding.UTF8.GetBytes(Encoding.UTF8.GetString(corps).Replace("<head>", "<head>" + Faux));
+                    type = Path.GetExtension(f) switch
+                    {
+                        ".html" => "text/html; charset=utf-8", ".js" => "text/javascript; charset=utf-8", ".css" => "text/css; charset=utf-8",
+                        ".svg" => "image/svg+xml", ".png" => "image/png", ".jpg" => "image/jpeg", ".webp" => "image/webp", ".ttf" => "font/ttf",
+                        ".json" => "application/json", _ => "application/octet-stream"
+                    };
+                    c.Response.Headers["Cache-Control"] = "no-store";
+                }
+                c.Response.ContentType = type;
+                c.Response.OutputStream.Write(corps);
+            }
+            catch (Exception ex) { Console.WriteLine(ex.Message); }
+            c.Response.Close();
+        }
+    }
+
     /// <summary>Vide tous les inventaires (ligne, parent, objet, emplacement, quantité) pour étude.</summary>
     public static int Inventaires(string chemin, string journal)
     {
