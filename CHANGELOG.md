@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.0 — 2026-12-11
+
+- **PlayStation 5:** open and edit a decrypted PS5 save, a manual save (`SARC0000`) or the autosave (`memory.dat`). The autosave keeps its fixed 2 MiB size. Decrypt and re-encrypt it with GarlicSaves or a jailbroken PS5.
+
 ## 1.2.0 — 2026-12-11
 
 - **Fix: the game now accepts the edited save.** Every change (money included) was ignored in game because the container header kept the old checksums. The editor now rewrites the 296-byte save header and bumps the save time, so *Continue* loads the edited save.

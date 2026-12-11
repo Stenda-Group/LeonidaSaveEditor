@@ -127,7 +127,15 @@ internal sealed partial class SaveSlot
                 EcrireSur(Fichier1, EnteteConteneur(nouveau, b));
         }
 
-        // 3. La sauvegarde elle-même, écrite à côté puis substituée.
+        // 3. La sauvegarde elle-même, écrite à côté puis substituée. Un fichier plus long
+        //    que son conteneur (memory.dat de la PS5, 2 Mio) garde sa taille et ses octets de fin.
+        var surDisque = File.ReadAllBytes(Fichier0);
+        if (surDisque.Length > Asav.Brut.Length)
+        {
+            if (nouveau.Length > surDisque.Length) throw new InvalidOperationException("trop_gros_ps5");
+            nouveau.CopyTo(surDisque, 0);
+            nouveau = surDisque;
+        }
         EcrireSur(Fichier0, nouveau);
 
         // 4. Relecture depuis le disque : l'état affiché est celui du fichier.

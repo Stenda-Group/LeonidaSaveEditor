@@ -60,8 +60,12 @@ internal sealed class Asav
         uint version = U32(a, 4);
         if (version is not (1 or 2) || U32(a, 8) != 1 || U32(a, 12) != 3 || U32(a, 20) != H)
             throw new FormatException("SaveSlot non pris en charge : seules les sauvegardes d'histoire (SARC) le sont.");
-        if (U32(a, 16) != 384 || U32(a, Constants.PositionTailleFichier) != a.Length)
+        // Sur PS5, la sauvegarde automatique (memory.dat) est un fichier fixe de 2 Mio :
+        // le conteneur s'arrête à la fin logique, le reste est d'anciens octets.
+        uint fin = U32(a, Constants.PositionTailleFichier);
+        if (U32(a, 16) != 384 || fin < H + 48 || fin > a.Length || (fin != a.Length && version != 1))
             throw new FormatException("Disposition de sauvegarde inconnue.");
+        if (fin != a.Length) a = a[..(int)fin];
         if (U32(a, Constants.PositionSommeEntete) != SommeEntete(a))
             throw new FormatException("Somme de contrôle de l'en-tête incorrecte.");
 

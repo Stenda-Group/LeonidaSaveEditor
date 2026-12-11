@@ -10,7 +10,7 @@
 </p>
 
 <p align="center"><b>Open your GTA VI save, see everything at a glance, change what you want.</b><br>
-Xbox Series X|S and PC. No install, one file, five languages.</p>
+Xbox Series X|S, PlayStation 5 and PC. No install, one file, five languages.</p>
 
 <p align="center">
   <img src="docs/demo.gif" alt="Leonida Save Editor in action" width="92%">
@@ -31,13 +31,15 @@ Xbox Series X|S and PC. No install, one file, five languages.</p>
 ## How to use it
 
 1. **[Download `LeonidaSaveEditor.exe`](https://github.com/Stenda-Group/LeonidaSaveEditor/releases/latest)** and double-click it.
-2. Pick your platform. On PC your saves are found by themselves; for Xbox, pick the save folder you copied.
+2. Pick your platform. On PC your saves are found by themselves; for Xbox, pick the save folder you copied; for PS5, drop the decrypted `SARC0000` (or `memory.dat` for the autosave).
 3. Change what you like, then press **Save**. Close the game first.
 
 > Windows may say the app is from an unknown publisher: click *More info* → *Run anyway*.
 > The app needs Microsoft Edge WebView2, already present on Windows 10 and 11.
 
 ## Good to know
+
+- **PS5 saves are encrypted by the console.** Decrypt them first (GarlicSaves, or a jailbroken PS5), edit the decrypted file, then encrypt it back with the same tool before putting it on the console.
 
 - Only **your own saves**: always keep a copy, even if the app makes one for you.
 - *Beta* features (giving a weapon, vehicle parts) write things the game has not been seen to accept in every case: try in game before playing for long.

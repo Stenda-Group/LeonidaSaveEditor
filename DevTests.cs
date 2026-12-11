@@ -54,6 +54,28 @@ internal static class DevTests
         return 0;
     }
 
+    /// <summary>
+    /// « --ps5 &lt;fichier 0 Xbox&gt; &lt;dossier&gt; » : fait d'une copie Xbox une sauvegarde PS5 (même chiffré,
+    /// version 1, somme et empreinte refaites) en SARC0000 et en memory.dat de 2 Mio, puis vérifie qu'elles se relisent.
+    /// </summary>
+    public static int VersPs5(string source, string dossier)
+    {
+        var a = File.ReadAllBytes(source);
+        System.Buffers.Binary.BinaryPrimitives.WriteUInt32LittleEndian(a.AsSpan(4), 1);
+        System.Buffers.Binary.BinaryPrimitives.WriteUInt32LittleEndian(a.AsSpan(Constants.PositionSommeEntete), Asav.SommeEntete(a));
+        Sha256Chain.EmpreinteAsav(a.AsSpan(0, a.Length - 32)).CopyTo(a, a.Length - 32);
+        var m = new byte[2 * 1024 * 1024];
+        new Random(1).NextBytes(m);   // d'anciens octets après la fin logique, comme sur la console
+        a.CopyTo(m, 0);
+        Directory.CreateDirectory(dossier);
+        File.WriteAllBytes(Path.Combine(dossier, "SARC0000"), a);
+        File.WriteAllBytes(Path.Combine(dossier, "memory.dat"), m);
+        var x = Asav.Lire(a); var y = Asav.Lire(m);
+        if (x.Version != 1 || y.Version != 1 || !x.Jsav.AsSpan().SequenceEqual(y.Jsav)) throw new InvalidOperationException("relecture PS5");
+        Console.WriteLine($"ok : v{x.Version}, {a.Length} o et {m.Length} o, JSAV {x.Jsav.Length} o");
+        return 0;
+    }
+
     /// <summary>Vide tous les inventaires (ligne, parent, objet, emplacement, quantité) pour étude.</summary>
     public static int Inventaires(string chemin, string journal)
     {

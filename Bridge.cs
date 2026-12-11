@@ -558,7 +558,7 @@ internal sealed class Bridge
         if (e.DansConteneur && PcSearch.JeuOuvert()) throw new BridgeError("jeu_ouvert");
         string copie;
         try { copie = e.Enregistrer(AppSettings.DossierCopies); }
-        catch (InvalidOperationException ex) { throw new BridgeError("ecriture_refusee", ex.Message); }
+        catch (InvalidOperationException ex) { throw new BridgeError(ex.Message == "trop_gros_ps5" ? ex.Message : "ecriture_refusee", ex.Message); }
         catch (IOException ex) { throw new BridgeError("ecriture_impossible", ex.Message); }
         Rafraichir();
         return new { copie, etat = Etat() };

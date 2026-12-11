@@ -138,7 +138,18 @@ $$('.carte-plat').forEach(c => {
   });
   c.addEventListener('pointerleave', () => { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); });
 });
-$('[data-plat="xbox"]').addEventListener('click', () => { aller('xbox'); });
+// L'écran d'import sert à la Xbox et à la PS5 : seuls ses textes changent.
+function ecranImport(plat) {
+  for (const [sel, cle] of [['#ecran-xbox .titre-ecran', 'titre'], ['#ecran-xbox .sous-ecran', 'texte'], ['#ecran-xbox [data-t$=".aide"]', 'aide']]) {
+    const el = $(sel);
+    if (!el) continue;
+    el.dataset.t = plat + '.' + cle;
+    el.textContent = t(el.dataset.t);
+  }
+  aller('xbox');
+}
+$('[data-plat="xbox"]').addEventListener('click', () => ecranImport('xbox'));
+$('[data-plat="ps5"]').addEventListener('click', () => ecranImport('ps5'));
 $('[data-plat="pc"]').addEventListener('click', () => { aller('pc'); chercherPc(); });
 
 // ---------------------------------------------------------------- 5. Xbox : glisser-déposer ou import
