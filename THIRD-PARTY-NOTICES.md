@@ -4,12 +4,12 @@ Leonida Save Editor bundles the following material. Each item keeps its own lice
 
 | Material | Where | License |
 |---|---|---|
-| [gta6-hash-database](https://github.com/NotHGM/gta6-hash-database) by NotHGM (stat, item, slot and vehicle names) | `Noms/*.tsv` | MIT — see `Noms/LICENSE` |
+| [gta6-hash-database](https://github.com/NotHGM/gta6-hash-database) by NotHGM (stat, item, slot and vehicle names) | `Names/*.tsv` | MIT — see `Names/LICENSE` |
 | [Manrope](https://fonts.google.com/specimen/Manrope) | `wwwroot/fonts/Manrope.ttf` | SIL Open Font License 1.1 — `wwwroot/fonts/OFL-Manrope.txt` |
 | [Oswald](https://fonts.google.com/specimen/Oswald) | `wwwroot/fonts/Oswald.ttf` | SIL Open Font License 1.1 — `wwwroot/fonts/OFL-Oswald.txt` |
 | [Yellowtail](https://fonts.google.com/specimen/Yellowtail) | `wwwroot/fonts/Yellowtail.ttf` | Apache License 2.0 — `wwwroot/fonts/LICENSE-Yellowtail.txt` |
 | Xbox and PlayStation icons from [Simple Icons](https://simpleicons.org/) | `wwwroot/index.html` | CC0 1.0. Xbox is a trademark of Microsoft, PlayStation of Sony Interactive Entertainment. |
-| Vehicle photos from [GTA Base](https://www.gtabase.com/gta-6/vehicles/) | `wwwroot/img/vehicules/` | © GTA Base, used with permission. **Not** covered by the MIT License: do not reuse them outside this app without asking GTA Base. |
+| Vehicle photos from [GTA Base](https://www.gtabase.com/gta-6/vehicles/) | `wwwroot/img/vehicles/` | © GTA Base, used with permission. **Not** covered by the MIT License: do not reuse them outside this app without asking GTA Base. |
 | [Microsoft Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/) SDK | bundled in the executable | Microsoft license (BSD-style) |
 | .NET runtime | bundled in the executable | MIT |
 

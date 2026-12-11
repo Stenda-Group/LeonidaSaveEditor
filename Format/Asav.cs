@@ -28,9 +28,9 @@ internal sealed class Asav
     public static uint SommeEntete(ReadOnlySpan<byte> a)
     {
         uint h = 0x4bf672ed;
-        for (int i = 0; i < Constantes.TailleEntete; i++)
+        for (int i = 0; i < Constants.TailleEntete; i++)
         {
-            int octet = i >= Constantes.PositionSommeEntete && i < Constantes.PositionSommeEntete + 4 ? 0 : (sbyte)a[i];
+            int octet = i >= Constants.PositionSommeEntete && i < Constants.PositionSommeEntete + 4 ? 0 : (sbyte)a[i];
             h = unchecked((h + (uint)octet) * 1025);
             h ^= h >> 6;
         }
@@ -41,20 +41,20 @@ internal sealed class Asav
 
     public static Asav Lire(byte[] a)
     {
-        const int H = Constantes.TailleEntete;
-        if (a.Length > Constantes.TailleMax) throw new FormatException("Fichier trop gros pour un emplacement.");
+        const int H = Constants.TailleEntete;
+        if (a.Length > Constants.TailleMax) throw new FormatException("Fichier trop gros pour un emplacement.");
         if (a.Length < H + 32 || Encoding.ASCII.GetString(a, 0, 4) != "ASAV")
             throw new FormatException("Ce fichier n'est pas une sauvegarde ASAV (choisir le fichier « 0 » d'un dossier SARC).");
 
         uint version = U32(a, 4);
         if (version is not (1 or 2) || U32(a, 8) != 1 || U32(a, 12) != 3 || U32(a, 20) != H)
-            throw new FormatException("Emplacement non pris en charge : seules les sauvegardes d'histoire (SARC) le sont.");
-        if (U32(a, 16) != 384 || U32(a, Constantes.PositionTailleFichier) != a.Length)
+            throw new FormatException("SaveSlot non pris en charge : seules les sauvegardes d'histoire (SARC) le sont.");
+        if (U32(a, 16) != 384 || U32(a, Constants.PositionTailleFichier) != a.Length)
             throw new FormatException("Disposition de sauvegarde inconnue.");
-        if (U32(a, Constantes.PositionSommeEntete) != SommeEntete(a))
+        if (U32(a, Constants.PositionSommeEntete) != SommeEntete(a))
             throw new FormatException("Somme de contrôle de l'en-tête incorrecte.");
 
-        var empreinte = Sha256Suite.EmpreinteAsav(a.AsSpan(0, a.Length - 32));
+        var empreinte = Sha256Chain.EmpreinteAsav(a.AsSpan(0, a.Length - 32));
         if (!empreinte.AsSpan().SequenceEqual(a.AsSpan(a.Length - 32)))
             throw new FormatException("Empreinte d'intégrité incorrecte : la sauvegarde est abîmée.");
 
@@ -65,7 +65,7 @@ internal sealed class Asav
         for (int i = clair.Length - remplissage; i < clair.Length; i++)
             if (clair[i] != remplissage) throw new FormatException("Remplissage du corps invalide.");
 
-        var jsav = Lz4Bloc.Decompresser(clair.AsSpan(0, clair.Length - remplissage), (int)U32(a, 28) - H);
+        var jsav = Lz4Block.Decompresser(clair.AsSpan(0, clair.Length - remplissage), (int)U32(a, 28) - H);
         string titre = Encoding.Unicode.GetString(a, 40, 256).Split('\0')[0];
         var date = DateTimeOffset.FromUnixTimeSeconds(U32(a, 32)).LocalDateTime;
         return new Asav(a, jsav, titre, date, version);
@@ -78,25 +78,25 @@ internal sealed class Asav
     /// </summary>
     public byte[] Reconstruire(byte[] nouveauJsav)
     {
-        const int H = Constantes.TailleEntete;
+        const int H = Constants.TailleEntete;
         if (nouveauJsav.AsSpan().SequenceEqual(Jsav)) return (byte[])Brut.Clone();
 
-        var compresse = Lz4Bloc.Compresser(nouveauJsav);
+        var compresse = Lz4Block.Compresser(nouveauJsav);
         int remplissage = 16 - compresse.Length % 16;
         var complet = new byte[compresse.Length + remplissage];
         compresse.CopyTo(complet, 0);
         complet.AsSpan(compresse.Length).Fill((byte)remplissage);
 
         var sortie = new byte[H + complet.Length + 32];
-        if (sortie.Length > Constantes.TailleMax) throw new InvalidOperationException("Sauvegarde reconstruite trop grosse.");
+        if (sortie.Length > Constants.TailleMax) throw new InvalidOperationException("Sauvegarde reconstruite trop grosse.");
         Brut.AsSpan(0, H).CopyTo(sortie);
         BinaryPrimitives.WriteUInt32LittleEndian(sortie.AsSpan(24), (uint)(H + compresse.Length));
         BinaryPrimitives.WriteUInt32LittleEndian(sortie.AsSpan(28), (uint)(H + nouveauJsav.Length));
-        BinaryPrimitives.WriteUInt32LittleEndian(sortie.AsSpan(Constantes.PositionTailleFichier), (uint)sortie.Length);
-        BinaryPrimitives.WriteUInt32LittleEndian(sortie.AsSpan(Constantes.PositionSommeEntete), SommeEntete(sortie));
+        BinaryPrimitives.WriteUInt32LittleEndian(sortie.AsSpan(Constants.PositionTailleFichier), (uint)sortie.Length);
+        BinaryPrimitives.WriteUInt32LittleEndian(sortie.AsSpan(Constants.PositionSommeEntete), SommeEntete(sortie));
 
         AesCtr(complet).CopyTo(sortie, H);
-        Sha256Suite.EmpreinteAsav(sortie.AsSpan(0, sortie.Length - 32)).CopyTo(sortie, sortie.Length - 32);
+        Sha256Chain.EmpreinteAsav(sortie.AsSpan(0, sortie.Length - 32)).CopyTo(sortie, sortie.Length - 32);
 
         var relu = Lire(sortie);
         if (!relu.Jsav.AsSpan().SequenceEqual(nouveauJsav))
@@ -108,8 +108,8 @@ internal sealed class Asav
     private static byte[] AesCtr(ReadOnlySpan<byte> entree)
     {
         using var aes = Aes.Create();
-        aes.Key = Constantes.Cle;
-        var compteur = (byte[])Constantes.Compteur.Clone();
+        aes.Key = Constants.Cle;
+        var compteur = (byte[])Constants.Compteur.Clone();
         int blocs = (entree.Length + 15) / 16;
         var flux = new byte[blocs * 16];
         for (int b = 0; b < blocs; b++)

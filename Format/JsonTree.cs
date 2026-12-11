@@ -4,30 +4,30 @@ using System.Text.Json;
 
 namespace LeonidaSaveEditor.Format;
 
-internal enum GenreJson { Objet, Tableau, Texte, Nombre, Vrai, Faux, Nul }
+internal enum JsonKind { Objet, Tableau, Texte, Nombre, Vrai, Faux, Nul }
 
 /// <summary>
 /// Nœud JSON qui garde sa position exacte dans le texte d'origine. Toute
 /// modification se fait en remplaçant ces octets-là et rien d'autre : la mise
 /// en forme du jeu et les grands entiers (64 bits) restent intacts.
 /// </summary>
-internal sealed class NoeudJson
+internal sealed class JsonTreeNode
 {
-    public GenreJson Genre { get; init; }
+    public JsonKind Genre { get; init; }
     public int Debut { get; init; }
     public int Fin { get; set; }
-    public NoeudJson? Parent { get; init; }
+    public JsonTreeNode? Parent { get; init; }
     public string? Cle { get; init; }
     public int Indice { get; init; }
-    public List<NoeudJson>? Enfants { get; set; }
+    public List<JsonTreeNode>? Enfants { get; set; }
 
-    public bool EstPrimitif => Genre is not (GenreJson.Objet or GenreJson.Tableau);
+    public bool EstPrimitif => Genre is not (JsonKind.Objet or JsonKind.Tableau);
 
-    public NoeudJson? this[string cle] => Enfants?.FirstOrDefault(e => e.Cle == cle);
-    public NoeudJson? this[int i] => Enfants is { } e && i >= 0 && i < e.Count ? e[i] : null;
+    public JsonTreeNode? this[string cle] => Enfants?.FirstOrDefault(e => e.Cle == cle);
+    public JsonTreeNode? this[int i] => Enfants is { } e && i >= 0 && i < e.Count ? e[i] : null;
 
     /// <summary>Le tableau de colonne : soit un tableau, soit un objet { "$data": [...] }.</summary>
-    public NoeudJson? Colonne => Genre == GenreJson.Tableau ? this : this["$data"];
+    public JsonTreeNode? Colonne => Genre == JsonKind.Tableau ? this : this["$data"];
 
     public string Chemin
     {
@@ -43,13 +43,13 @@ internal sealed class NoeudJson
 }
 
 /// <summary>Document JSON analysé à l'octet près, avec ses modifications en attente.</summary>
-internal sealed class DocumentJson
+internal sealed class JsonTree
 {
     public byte[] Octets { get; }
-    public NoeudJson Racine { get; }
-    private readonly Dictionary<NoeudJson, byte[]> _modifs = [];
+    public JsonTreeNode Racine { get; }
+    private readonly Dictionary<JsonTreeNode, byte[]> _modifs = [];
 
-    public DocumentJson(byte[] octets)
+    public JsonTree(byte[] octets)
     {
         Octets = octets;
         int pos = 0;
@@ -59,38 +59,38 @@ internal sealed class DocumentJson
     }
 
     public int NombreModifs => _modifs.Count;
-    public IReadOnlyDictionary<NoeudJson, byte[]> Modifs => _modifs;
+    public IReadOnlyDictionary<JsonTreeNode, byte[]> Modifs => _modifs;
 
-    public string TexteOriginal(NoeudJson n) => Encoding.UTF8.GetString(Octets, n.Debut, n.Fin - n.Debut);
+    public string TexteOriginal(JsonTreeNode n) => Encoding.UTF8.GetString(Octets, n.Debut, n.Fin - n.Debut);
 
-    public string Texte(NoeudJson n) =>
+    public string Texte(JsonTreeNode n) =>
         _modifs.TryGetValue(n, out var m) ? Encoding.UTF8.GetString(m) : TexteOriginal(n);
 
-    public bool EstModifie(NoeudJson n) => _modifs.ContainsKey(n);
+    public bool EstModifie(JsonTreeNode n) => _modifs.ContainsKey(n);
 
     /// <summary>Valeur affichable d'un primitif (texte décodé, nombre tel quel).</summary>
-    public string Valeur(NoeudJson n) => n.Genre == GenreJson.Texte
+    public string Valeur(JsonTreeNode n) => n.Genre == JsonKind.Texte
         ? JsonSerializer.Deserialize<string>(Texte(n)) ?? ""
         : Texte(n);
 
-    public long? Entier(NoeudJson? n) =>
-        n is { Genre: GenreJson.Nombre } && long.TryParse(Texte(n), NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var v) ? v : null;
+    public long? Entier(JsonTreeNode? n) =>
+        n is { Genre: JsonKind.Nombre } && long.TryParse(Texte(n), NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var v) ? v : null;
 
-    public double? Reel(NoeudJson? n) =>
-        n is { Genre: GenreJson.Nombre } && double.TryParse(Texte(n), NumberStyles.Float, CultureInfo.InvariantCulture, out var v) ? v : null;
+    public double? Reel(JsonTreeNode? n) =>
+        n is { Genre: JsonKind.Nombre } && double.TryParse(Texte(n), NumberStyles.Float, CultureInfo.InvariantCulture, out var v) ? v : null;
 
     /// <summary>
     /// Remplace un primitif par une nouvelle valeur saisie, en gardant son genre
     /// (entier, réel, booléen, texte). Lève une exception si la saisie ne convient pas.
     /// </summary>
-    public void Modifier(NoeudJson n, string saisie)
+    public void Modifier(JsonTreeNode n, string saisie)
     {
         if (!n.EstPrimitif) throw new InvalidOperationException("Seule une valeur simple se modifie.");
         saisie = saisie.Trim();
         string texte;
         switch (n.Genre)
         {
-            case GenreJson.Vrai or GenreJson.Faux:
+            case JsonKind.Vrai or JsonKind.Faux:
                 texte = saisie.ToLowerInvariant() switch
                 {
                     "true" or "vrai" or "oui" or "1" => "true",
@@ -98,7 +98,7 @@ internal sealed class DocumentJson
                     _ => throw new FormatException("Valeur attendue : vrai ou faux.")
                 };
                 break;
-            case GenreJson.Nombre:
+            case JsonKind.Nombre:
                 string orig = TexteOriginal(n);
                 bool reel = orig.Contains('.') || orig.Contains('e') || orig.Contains('E');
                 saisie = saisie.Replace(" ", "").Replace(" ", "").Replace(" ", "");
@@ -126,7 +126,7 @@ internal sealed class DocumentJson
                     }
                 }
                 break;
-            case GenreJson.Texte:
+            case JsonKind.Texte:
                 texte = JsonSerializer.Serialize(saisie, new JsonSerializerOptions
                 {
                     Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
@@ -144,20 +144,20 @@ internal sealed class DocumentJson
     /// Remplace un nœud entier (un tableau qu'on allonge, par exemple) par un
     /// texte JSON déjà formé. Refusé si une modification en attente est dedans.
     /// </summary>
-    public void ModifierBrut(NoeudJson n, string json)
+    public void ModifierBrut(JsonTreeNode n, string json)
     {
         if (_modifs.Keys.Any(m => m != n && m.Debut < n.Fin && m.Fin > n.Debut))
             throw new InvalidOperationException("Une modification en attente touche déjà cette partie de la sauvegarde.");
         _modifs[n] = Encoding.UTF8.GetBytes(json);
     }
 
-    public void Annuler(NoeudJson n) => _modifs.Remove(n);
+    public void Annuler(JsonTreeNode n) => _modifs.Remove(n);
     public void ToutAnnuler() => _modifs.Clear();
 
     /// <summary>Parcourt tout l'arbre (profondeur d'abord).</summary>
-    public IEnumerable<NoeudJson> Tous()
+    public IEnumerable<JsonTreeNode> Tous()
     {
-        var pile = new Stack<NoeudJson>();
+        var pile = new Stack<JsonTreeNode>();
         pile.Push(Racine);
         while (pile.Count > 0)
         {
@@ -169,7 +169,7 @@ internal sealed class DocumentJson
     }
 
     /// <summary>Tous les nœuds portant cette clé, où qu'ils soient.</summary>
-    public List<NoeudJson> Chercher(string cle) => Tous().Where(n => n.Cle == cle).ToList();
+    public List<JsonTreeNode> Chercher(string cle) => Tous().Where(n => n.Cle == cle).ToList();
 
     /// <summary>Remplacements à faire dans le texte, triés par position.</summary>
     public List<(int Debut, int Fin, byte[] Octets)> Remplacements() =>
@@ -197,7 +197,7 @@ internal sealed class DocumentJson
         while (p < Octets.Length && Octets[p] is 9 or 10 or 13 or 32) p++;
     }
 
-    private NoeudJson Analyser(ref int p, NoeudJson? parent, string? cle, int indice)
+    private JsonTreeNode Analyser(ref int p, JsonTreeNode? parent, string? cle, int indice)
     {
         Espaces(ref p);
         if (p >= Octets.Length) throw new FormatException("Document JSON incomplet.");
@@ -206,7 +206,7 @@ internal sealed class DocumentJson
         if (c is (byte)'{' or (byte)'[')
         {
             bool objet = c == '{';
-            var n = new NoeudJson { Genre = objet ? GenreJson.Objet : GenreJson.Tableau, Debut = debut, Parent = parent, Cle = cle, Indice = indice, Enfants = [] };
+            var n = new JsonTreeNode { Genre = objet ? JsonKind.Objet : JsonKind.Tableau, Debut = debut, Parent = parent, Cle = cle, Indice = indice, Enfants = [] };
             byte fin = objet ? (byte)'}' : (byte)']';
             p++;
             Espaces(ref p);
@@ -235,17 +235,17 @@ internal sealed class DocumentJson
         if (c == '"')
         {
             FinTexte(ref p);
-            return new NoeudJson { Genre = GenreJson.Texte, Debut = debut, Fin = p, Parent = parent, Cle = cle, Indice = indice };
+            return new JsonTreeNode { Genre = JsonKind.Texte, Debut = debut, Fin = p, Parent = parent, Cle = cle, Indice = indice };
         }
         while (p < Octets.Length && Octets[p] is not (9 or 10 or 13 or 32 or (byte)',' or (byte)']' or (byte)'}')) p++;
         var genre = Encoding.ASCII.GetString(Octets, debut, p - debut) switch
         {
-            "true" => GenreJson.Vrai,
-            "false" => GenreJson.Faux,
-            "null" => GenreJson.Nul,
-            _ => GenreJson.Nombre
+            "true" => JsonKind.Vrai,
+            "false" => JsonKind.Faux,
+            "null" => JsonKind.Nul,
+            _ => JsonKind.Nombre
         };
-        return new NoeudJson { Genre = genre, Debut = debut, Fin = p, Parent = parent, Cle = cle, Indice = indice };
+        return new JsonTreeNode { Genre = genre, Debut = debut, Fin = p, Parent = parent, Cle = cle, Indice = indice };
     }
 
     private void FinTexte(ref int p)

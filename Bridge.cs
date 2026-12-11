@@ -2,12 +2,12 @@ using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using LeonidaSaveEditor.Format;
-using LeonidaSaveEditor.Jeu;
+using LeonidaSaveEditor.Game;
 
 namespace LeonidaSaveEditor;
 
 /// <summary>Erreur rendue à l'interface : un code traduit par elle, et un détail technique.</summary>
-internal sealed class ErreurPont(string code, string? detail = null) : Exception(detail ?? code)
+internal sealed class BridgeError(string code, string? detail = null) : Exception(detail ?? code)
 {
     public string Code { get; } = code;
     public string? Detail { get; } = detail;
@@ -16,17 +16,17 @@ internal sealed class ErreurPont(string code, string? detail = null) : Exception
 /// <summary>
 /// Tout ce que l'interface web peut demander. Chaque action reçoit l'objet JSON
 /// du message et rend un objet sérialisable. Aucune dépendance à WebView2 :
-/// ce pont se teste seul (voir Essais).
+/// ce pont se teste seul (voir DevTests).
 /// </summary>
-internal sealed class Pont
+internal sealed class Bridge
 {
-    private readonly Parametres _param = Parametres.Charger();
-    private Emplacement? _e;
-    private AnalyseJeu? _analyse;
-    private List<ObjetJeu> _objets = [];
-    private List<ArmeJeu> _armes = [];
-    private readonly Dictionary<int, NoeudJson> _noeuds = [];
-    private readonly Dictionary<NoeudJson, int> _ids = [];
+    private readonly AppSettings _param = AppSettings.Charger();
+    private SaveSlot? _e;
+    private SaveAnalysis? _analyse;
+    private List<GameItem> _objets = [];
+    private List<GameWeapon> _armes = [];
+    private readonly Dictionary<int, JsonTreeNode> _noeuds = [];
+    private readonly Dictionary<JsonTreeNode, int> _ids = [];
 
     public Func<string?>? ChoisirDossier { get; set; }
     public Func<string?>? ChoisirFichier { get; set; }
@@ -46,12 +46,12 @@ internal sealed class Pont
         "stat" => ModifierStat(m),
         "enfants" => Enfants(m),
         "objet" => ModifierObjet(m),
-        "catalogue" => Objets.Catalogue().Select(o => new { h = o.Hash, nom = o.Nom, l = o.Libelle, f = o.Famille, max = Objets.Max(o.Famille, o.Nom) }).ToList(),
+        "catalogue" => Items.Catalogue().Select(o => new { h = o.Hash, nom = o.Nom, l = o.Libelle, f = o.Famille, max = Items.Max(o.Famille, o.Nom) }).ToList(),
         "ajouterObjet" => AjouterObjet(m),
         "plaque" => ModifierPlaque(m),
         "accessoires" => Accessoires(m),
         "accessoire" => ChangerAccessoire(m),
-        "catalogueArmes" => Armes.Catalogue().Select(a => new { h = a.Hash, nom = a.Nom, cle = a.Cle, l = a.Libelle }).ToList(),
+        "catalogueArmes" => Weapons.Catalogue().Select(a => new { h = a.Hash, nom = a.Nom, cle = a.Cle, l = a.Libelle }).ToList(),
         "donnerArme" => DonnerArme(m),
         "garage" => PiecesVehicule(m),
         "piece" => ChangerPiece(m),
@@ -59,21 +59,21 @@ internal sealed class Pont
         "annulerUn" => AnnulerUn(m),
         "annuler" => Annuler(),
         "enregistrer" => Enregistrer(),
-        "dossierCopies" => OuvrirDansExplorateur(Parametres.DossierCopies),
-        "montrer" => OuvrirDansExplorateur(_e?.Dossier ?? throw new ErreurPont("aucune_sauvegarde")),
+        "dossierCopies" => OuvrirDansExplorateur(AppSettings.DossierCopies),
+        "montrer" => OuvrirDansExplorateur(_e?.Dossier ?? throw new BridgeError("aucune_sauvegarde")),
         "exporterJson" => ExporterJson(),
-        _ => throw new ErreurPont("action_inconnue", action)
+        _ => throw new BridgeError("action_inconnue", action)
     };
 
     private static string Txt(JsonObject m, string cle) =>
-        m[cle]?.GetValue<string>() ?? throw new ErreurPont("parametre_manquant", cle);
+        m[cle]?.GetValue<string>() ?? throw new BridgeError("parametre_manquant", cle);
 
     private static long Lng(JsonObject m, string cle)
     {
-        var n = m[cle] ?? throw new ErreurPont("parametre_manquant", cle);
+        var n = m[cle] ?? throw new BridgeError("parametre_manquant", cle);
         if (n.GetValueKind() == JsonValueKind.Number && long.TryParse(n.ToJsonString(), NumberStyles.Integer, CultureInfo.InvariantCulture, out var e)) return e;
         return long.TryParse(n.GetValue<string>().Replace(" ", ""), NumberStyles.Integer, CultureInfo.InvariantCulture, out var v)
-            ? v : throw new ErreurPont("nombre_invalide", cle);
+            ? v : throw new BridgeError("nombre_invalide", cle);
     }
 
     // ---- Démarrage et réglages ----
@@ -86,10 +86,10 @@ internal sealed class Pont
     {
         fichier = FichierDepart,
         demo = Demo,
-        version = typeof(Pont).Assembly.GetName().Version?.ToString(3),
+        version = typeof(Bridge).Assembly.GetName().Version?.ToString(3),
         langue = _param.Langue,
         langueSysteme = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName,
-        copies = Parametres.DossierCopies
+        copies = AppSettings.DossierCopies
     };
 
     private object Langue(string langue)
@@ -103,7 +103,7 @@ internal sealed class Pont
 
     private object ChercherPc()
     {
-        var dossiers = RecherchePc.Chercher(_param.Dossiers, TimeSpan.FromSeconds(12));
+        var dossiers = PcSearch.Chercher(_param.Dossiers, TimeSpan.FromSeconds(12));
         foreach (var d in dossiers)
             if (!_param.Dossiers.Contains(d, StringComparer.OrdinalIgnoreCase)) _param.Dossiers.Add(d);
         _param.Dossiers.RemoveAll(d => !Directory.Exists(d));
@@ -111,28 +111,28 @@ internal sealed class Pont
 
         var slots = new List<object>();
         foreach (var saves in dossiers)
-            foreach (var f in Emplacement.Conteneurs(saves))
+            foreach (var f in SaveSlot.Conteneurs(saves))
             {
                 try
                 {
-                    var e = Emplacement.Ouvrir(f);
-                    slots.Add(Resume(e, Lecture.Analyser(e.Jsav.Document)));
+                    var e = SaveSlot.Ouvrir(f);
+                    slots.Add(Resume(e, SaveReader.Analyser(e.Jsav.Document)));
                 }
                 catch (Exception ex)
                 {
                     slots.Add(new { chemin = f, conteneur = Path.GetFileName(Path.GetDirectoryName(Path.GetDirectoryName(f))), erreur = ex.Message });
                 }
             }
-        return new { dossiers, slots, jeuOuvert = RecherchePc.JeuOuvert() };
+        return new { dossiers, slots, jeuOuvert = PcSearch.JeuOuvert() };
     }
 
     private object AjouterDossier()
     {
         var d = ChoisirDossier?.Invoke();
         if (d == null) return new { annule = true };
-        var saves = RecherchePc.SavesSous(d).ToList();
-        if (saves.Count == 0 && Emplacement.Conteneurs(d).Count > 0) saves.Add(d);
-        if (saves.Count == 0) throw new ErreurPont("dossier_sans_sauvegarde", d);
+        var saves = PcSearch.SavesSous(d).ToList();
+        if (saves.Count == 0 && SaveSlot.Conteneurs(d).Count > 0) saves.Add(d);
+        if (saves.Count == 0) throw new BridgeError("dossier_sans_sauvegarde", d);
         foreach (var s in saves)
             if (!_param.Dossiers.Contains(s, StringComparer.OrdinalIgnoreCase)) _param.Dossiers.Add(s);
         _param.Enregistrer();
@@ -140,7 +140,7 @@ internal sealed class Pont
     }
 
     /// <summary>Ce qu'on montre d'un slot dans la liste, comme le menu de chargement du jeu.</summary>
-    private static object Resume(Emplacement e, AnalyseJeu a)
+    private static object Resume(SaveSlot e, SaveAnalysis a)
     {
         string titre = e.Asav.Titre;
         bool auto = titre.StartsWith("(Auto)", StringComparison.OrdinalIgnoreCase);
@@ -156,7 +156,7 @@ internal sealed class Pont
             histoire = a.Histoire,
             global = a.Global,
             tempsMs = a.TempsJoueMs,
-            argent = a.Argent,
+            argent = a.Money,
             plateforme = e.Asav.Version == 2 ? "xbox" : "ps5"
         };
     }
@@ -167,11 +167,11 @@ internal sealed class Pont
     {
         try
         {
-            _e = Emplacement.Ouvrir(chemin);
+            _e = SaveSlot.Ouvrir(chemin);
         }
-        catch (FormatException ex) { throw new ErreurPont("fichier_invalide", ex.Message); }
-        catch (IOException ex) { throw new ErreurPont("fichier_illisible", ex.Message); }
-        catch (UnauthorizedAccessException ex) { throw new ErreurPont("fichier_illisible", ex.Message); }
+        catch (FormatException ex) { throw new BridgeError("fichier_invalide", ex.Message); }
+        catch (IOException ex) { throw new BridgeError("fichier_illisible", ex.Message); }
+        catch (UnauthorizedAccessException ex) { throw new BridgeError("fichier_illisible", ex.Message); }
         Rafraichir();
         return Etat();
     }
@@ -185,17 +185,17 @@ internal sealed class Pont
     /// <summary>Relit l'analyse : après un changement de structure, les nœuds d'avant ne valent plus.</summary>
     private void Rafraichir()
     {
-        _analyse = Lecture.Analyser(Doc);
-        try { _objets = Objets.Lire(Doc); } catch (FormatException) { _objets = []; }
-        try { _armes = Armes.Lire(Doc); } catch (FormatException) { _armes = []; }
+        _analyse = SaveReader.Analyser(Doc);
+        try { _objets = Items.Lire(Doc); } catch (FormatException) { _objets = []; }
+        try { _armes = Weapons.Lire(Doc); } catch (FormatException) { _armes = []; }
         _noeuds.Clear();
         _ids.Clear();
     }
 
-    private Emplacement E => _e ?? throw new ErreurPont("aucune_sauvegarde");
-    private DocumentJson Doc => E.Jsav.Document;
+    private SaveSlot E => _e ?? throw new BridgeError("aucune_sauvegarde");
+    private JsonTree Doc => E.Jsav.Document;
 
-    private int Id(NoeudJson n)
+    private int Id(JsonTreeNode n)
     {
         if (_ids.TryGetValue(n, out var id)) return id;
         id = _ids.Count + 1;
@@ -207,16 +207,16 @@ internal sealed class Pont
     private object Etat()
     {
         var e = E;
-        var a = _analyse ??= Lecture.Analyser(Doc);
+        var a = _analyse ??= SaveReader.Analyser(Doc);
         object argent;
         try
         {
-            var m = Argent.Lire(Doc);
+            var m = Money.Lire(Doc);
             argent = new
             {
                 ok = true,
                 poche = m.ValeurPoche, courant = m.ValeurCourant, epargne = m.ValeurEpargne,
-                maxPoche = Argent.MaxPoche, maxCourant = Argent.MaxCourant, maxEpargne = Argent.MaxEpargne,
+                maxPoche = Money.MaxPoche, maxCourant = Money.MaxCourant, maxEpargne = Money.MaxEpargne,
                 capaciteCourant = m.CapaciteCourant, capaciteEpargne = m.CapaciteEpargne
             };
         }
@@ -241,14 +241,14 @@ internal sealed class Pont
                 e = s.Ecran,
                 n = s.Ecran ? Favori(s.Noeud) : null
             }),
-            vehicules = a.Vehicules.Select(v => new
+            vehicules = a.Vehicles.Select(v => new
             {
-                i = v.Index, modele = v.Modele, plaque = v.Plaque, plaqueModifiable = v.PositionPlaque >= 0, perso = v.Personnel,
-                h = Garage.ModeleDe(v.ModeleHash).ToString("x8"), cle = Garage.Modele(v.ModeleHash)
+                i = v.Index, modele = v.Model, plaque = v.Plaque, plaqueModifiable = v.PositionPlaque >= 0, perso = v.Personnel,
+                h = Garage.ModeleDe(v.ModeleHash).ToString("x8"), cle = Garage.Model(v.ModeleHash)
             }),
             objets = _objets.Select((o, i) => new
             {
-                i, inv = o.Inv, nom = o.Nom, l = o.Libelle, f = o.Famille, q = Doc.Texte(o.Noeud), max = Objets.Max(o.Famille, o.Nom), m = Doc.EstModifie(o.Noeud)
+                i, inv = o.Inv, nom = o.Nom, l = o.Libelle, f = o.Famille, q = Doc.Texte(o.Noeud), max = Items.Max(o.Famille, o.Nom), m = Doc.EstModifie(o.Noeud)
             }),
             inventaires = _objets.Select(o => o.Inv).Concat(_armes.Select(x => x.Inv)).Distinct().Order().ToList(),
             armes = _armes.Select((x, i) => new
@@ -257,8 +257,8 @@ internal sealed class Pont
                 mods = x.Mods.Select(md =>
                 {
                     uint h = uint.Parse(Doc.Texte(md.Noeud), CultureInfo.InvariantCulture);
-                    var n = Noms.NomObjet(h);
-                    return new { ligne = md.Ligne, partie = md.Partie, h, l = Armes.LibellePiece(h, n, x.Cle), m = Doc.EstModifie(md.Noeud) };
+                    var n = Names.NomObjet(h);
+                    return new { ligne = md.Line, partie = md.Partie, h, l = Weapons.LibellePiece(h, n, x.Cle), m = Doc.EstModifie(md.Noeud) };
                 })
             }),
             perso = Perso(),
@@ -266,7 +266,7 @@ internal sealed class Pont
             racine = Id(Doc.Racine),
             modifs = Modifs(),
             enAttente = e.ADesModifications,
-            jeuOuvert = e.DansConteneur && RecherchePc.JeuOuvert()
+            jeuOuvert = e.DansConteneur && PcSearch.JeuOuvert()
         };
     }
 
@@ -274,21 +274,21 @@ internal sealed class Pont
     /// Les « préférés » du menu (arme, boisson, boutique…) sont rangés sous le hachage de
     /// l'objet : on le nomme quand on le connaît.
     /// </summary>
-    private string? Favori(NoeudJson n)
+    private string? Favori(JsonTreeNode n)
     {
-        if (n.Genre != GenreJson.Nombre || Doc.Entier(n) is not long v || v < 65536 || v > uint.MaxValue) return null;
+        if (n.Genre != JsonKind.Nombre || Doc.Entier(n) is not long v || v < 65536 || v > uint.MaxValue) return null;
         uint h = (uint)v;
-        return Noms.Casse(Noms.Objet(h) ?? Noms.Libelle(h) ?? Noms.Vehicule(h));
+        return Names.Casse(Names.Objet(h) ?? Names.Libelle(h) ?? Names.Vehicule(h));
     }
 
     /// <summary>Fiche du fichier, pour le Résumé (lecture seule).</summary>
-    private static object Meta(Emplacement e)
+    private static object Meta(SaveSlot e)
     {
         int copies = 0;
         try
         {
-            if (Directory.Exists(Parametres.DossierCopies))
-                copies = Directory.GetDirectories(Parametres.DossierCopies).Count(d => Path.GetFileName(d).Contains("_" + e.NomConteneur + "_"));
+            if (Directory.Exists(AppSettings.DossierCopies))
+                copies = Directory.GetDirectories(AppSettings.DossierCopies).Count(d => Path.GetFileName(d).Contains("_" + e.NomConteneur + "_"));
         }
         catch (IOException) { }
         long taille = 0;
@@ -301,17 +301,17 @@ internal sealed class Pont
             asav = e.Asav.Version,
             version = Path.GetFileName(e.Dossier),
             copies,
-            dossierCopies = Parametres.DossierCopies
+            dossierCopies = AppSettings.DossierCopies
         };
     }
 
-    private static string Genre(NoeudJson n) => n.Genre switch
+    private static string Genre(JsonTreeNode n) => n.Genre switch
     {
-        GenreJson.Vrai or GenreJson.Faux => "bool",
-        GenreJson.Texte => "texte",
-        GenreJson.Nombre => "nombre",
-        GenreJson.Objet => "objet",
-        GenreJson.Tableau => "tableau",
+        JsonKind.Vrai or JsonKind.Faux => "bool",
+        JsonKind.Texte => "texte",
+        JsonKind.Nombre => "nombre",
+        JsonKind.Objet => "objet",
+        JsonKind.Tableau => "tableau",
         _ => "nul"
     };
 
@@ -325,11 +325,11 @@ internal sealed class Pont
             apres = Doc.Texte(kv.Key)
         }).ToList();
 
-    private static string CheminLisible(NoeudJson n)
+    private static string CheminLisible(JsonTreeNode n)
     {
         var parts = new List<string>();
         for (var x = n; x?.Parent != null; x = x.Parent)
-            parts.Add(x.Cle != null ? Noms.Cle(x.Cle) ?? x.Cle : $"[{x.Indice}]");
+            parts.Add(x.Cle != null ? Names.Cle(x.Cle) ?? x.Cle : $"[{x.Indice}]");
         parts.Reverse();
         return string.Join(" › ", parts.Skip(Math.Max(0, parts.Count - 4)));
     }
@@ -341,40 +341,40 @@ internal sealed class Pont
         long poche = Lng(m, "poche"), courant = Lng(m, "courant"), epargne = Lng(m, "epargne");
         try
         {
-            Argent.Appliquer(E, poche, courant, epargne);
+            Money.Appliquer(E, poche, courant, epargne);
         }
-        catch (ArgumentOutOfRangeException ex) { throw new ErreurPont("montant_hors_limite", ex.ParamName); }
-        catch (FormatException ex) { throw new ErreurPont("argent_non_reconnu", ex.Message); }
-        catch (InvalidOperationException ex) { throw new ErreurPont("argent_refuse", ex.Message); }
+        catch (ArgumentOutOfRangeException ex) { throw new BridgeError("montant_hors_limite", ex.ParamName); }
+        catch (FormatException ex) { throw new BridgeError("argent_non_reconnu", ex.Message); }
+        catch (InvalidOperationException ex) { throw new BridgeError("argent_refuse", ex.Message); }
         Rafraichir();
         return Etat();
     }
 
     private object ModifierStat(JsonObject m)
     {
-        var a = _analyse ?? throw new ErreurPont("aucune_sauvegarde");
+        var a = _analyse ?? throw new BridgeError("aucune_sauvegarde");
         int i = (int)Lng(m, "i");
-        if (i < 0 || i >= a.Stats.Count) throw new ErreurPont("parametre_manquant", "i");
+        if (i < 0 || i >= a.Stats.Count) throw new BridgeError("parametre_manquant", "i");
         return Modifier(a.Stats[i].Noeud, Txt(m, "valeur"));
     }
 
     private object ModifierNoeud(JsonObject m)
     {
-        if (!_noeuds.TryGetValue((int)Lng(m, "id"), out var n)) throw new ErreurPont("noeud_inconnu");
+        if (!_noeuds.TryGetValue((int)Lng(m, "id"), out var n)) throw new BridgeError("noeud_inconnu");
         return Modifier(n, Txt(m, "valeur"));
     }
 
-    private object Modifier(NoeudJson n, string valeur)
+    private object Modifier(JsonTreeNode n, string valeur)
     {
         try { Doc.Modifier(n, valeur); }
-        catch (FormatException ex) { throw new ErreurPont("valeur_invalide", ex.Message); }
-        catch (InvalidOperationException ex) { throw new ErreurPont("valeur_invalide", ex.Message); }
+        catch (FormatException ex) { throw new BridgeError("valeur_invalide", ex.Message); }
+        catch (InvalidOperationException ex) { throw new BridgeError("valeur_invalide", ex.Message); }
         return new { valeur = Doc.Texte(n), modifie = Doc.EstModifie(n), modifs = Modifs(), enAttente = E.ADesModifications };
     }
 
     private object AnnulerUn(JsonObject m)
     {
-        if (!_noeuds.TryGetValue((int)Lng(m, "id"), out var n)) throw new ErreurPont("noeud_inconnu");
+        if (!_noeuds.TryGetValue((int)Lng(m, "id"), out var n)) throw new BridgeError("noeud_inconnu");
         Doc.Annuler(n);
         return Etat();
     }
@@ -388,7 +388,7 @@ internal sealed class Pont
 
     private object Enfants(JsonObject m)
     {
-        if (!_noeuds.TryGetValue((int)Lng(m, "id"), out var n)) throw new ErreurPont("noeud_inconnu");
+        if (!_noeuds.TryGetValue((int)Lng(m, "id"), out var n)) throw new BridgeError("noeud_inconnu");
         int debut = m["debut"] == null ? 0 : (int)Lng(m, "debut");
         var enfants = n.Enfants ?? [];
         return new
@@ -399,7 +399,7 @@ internal sealed class Pont
             {
                 id = Id(c),
                 cle = c.Cle ?? $"[{c.Indice}]",
-                nom = Noms.Cle(c.Cle),
+                nom = Names.Cle(c.Cle),
                 g = Genre(c),
                 v = c.EstPrimitif ? Doc.Texte(c) : null,
                 n = c.Enfants?.Count ?? 0,
@@ -408,25 +408,25 @@ internal sealed class Pont
         };
     }
 
-    // ---- Inventaire, personnages, véhicules ----
+    // ---- Inventory, personnages, véhicules ----
 
     private object ModifierObjet(JsonObject m)
     {
         int i = (int)Lng(m, "i");
-        if (i < 0 || i >= _objets.Count) throw new ErreurPont("parametre_manquant", "i");
+        if (i < 0 || i >= _objets.Count) throw new BridgeError("parametre_manquant", "i");
         var o = _objets[i];
         long q = Lng(m, "valeur");
-        if (q < 0 || q > Objets.Max(o.Famille, o.Nom)) throw new ErreurPont("montant_hors_limite", o.Nom);
+        if (q < 0 || q > Items.Max(o.Famille, o.Nom)) throw new BridgeError("montant_hors_limite", o.Nom);
         return Modifier(o.Noeud, q.ToString(CultureInfo.InvariantCulture));
     }
 
     private object AjouterObjet(JsonObject m)
     {
-        try { Objets.Ajouter(E, (int)Lng(m, "inv"), (uint)Lng(m, "h"), Lng(m, "quantite")); }
-        catch (ArgumentOutOfRangeException) { throw new ErreurPont("montant_hors_limite"); }
-        catch (ArgumentException ex) { throw new ErreurPont("objet_refuse", ex.Message); }
-        catch (InvalidOperationException ex) { throw new ErreurPont("objet_" + ex.Message); }
-        catch (FormatException ex) { throw new ErreurPont("objet_refuse", ex.Message); }
+        try { Items.Ajouter(E, (int)Lng(m, "inv"), (uint)Lng(m, "h"), Lng(m, "quantite")); }
+        catch (ArgumentOutOfRangeException) { throw new BridgeError("montant_hors_limite"); }
+        catch (ArgumentException ex) { throw new BridgeError("objet_refuse", ex.Message); }
+        catch (InvalidOperationException ex) { throw new BridgeError("objet_" + ex.Message); }
+        catch (FormatException ex) { throw new BridgeError("objet_refuse", ex.Message); }
         Rafraichir();
         return Etat();
     }
@@ -434,34 +434,34 @@ internal sealed class Pont
     private object Accessoires(JsonObject m)
     {
         int i = (int)Lng(m, "i");
-        if (i < 0 || i >= _armes.Count) throw new ErreurPont("parametre_manquant", "i");
-        return Armes.Accessoires(_armes[i].Cle, Txt(m, "partie")).Select(a => new { h = a.Hash, l = a.Libelle }).ToList();
+        if (i < 0 || i >= _armes.Count) throw new BridgeError("parametre_manquant", "i");
+        return Weapons.Accessoires(_armes[i].Cle, Txt(m, "partie")).Select(a => new { h = a.Hash, l = a.Libelle }).ToList();
     }
 
     private object ChangerAccessoire(JsonObject m)
     {
         int i = (int)Lng(m, "i");
-        if (i < 0 || i >= _armes.Count) throw new ErreurPont("parametre_manquant", "i");
-        NoeudJson n;
-        try { n = Armes.AccessoireAChanger(Doc, _armes[i].Inv, (int)Lng(m, "ligne"), (uint)Lng(m, "h")); }
-        catch (ArgumentException ex) { throw new ErreurPont("objet_refuse", ex.Message); }
+        if (i < 0 || i >= _armes.Count) throw new BridgeError("parametre_manquant", "i");
+        JsonTreeNode n;
+        try { n = Weapons.AccessoireAChanger(Doc, _armes[i].Inv, (int)Lng(m, "ligne"), (uint)Lng(m, "h")); }
+        catch (ArgumentException ex) { throw new BridgeError("objet_refuse", ex.Message); }
         return Modifier(n, ((uint)Lng(m, "h")).ToString(CultureInfo.InvariantCulture));
     }
 
     private object DonnerArme(JsonObject m)
     {
-        try { Armes.Donner(E, (int)Lng(m, "inv"), (uint)Lng(m, "h")); }
-        catch (ArgumentException ex) { throw new ErreurPont("objet_refuse", ex.Message); }
-        catch (InvalidOperationException ex) { throw new ErreurPont("objet_" + ex.Message); }
-        catch (FormatException ex) { throw new ErreurPont("objet_refuse", ex.Message); }
+        try { Weapons.Donner(E, (int)Lng(m, "inv"), (uint)Lng(m, "h")); }
+        catch (ArgumentException ex) { throw new BridgeError("objet_refuse", ex.Message); }
+        catch (InvalidOperationException ex) { throw new BridgeError("objet_" + ex.Message); }
+        catch (FormatException ex) { throw new BridgeError("objet_refuse", ex.Message); }
         Rafraichir();
         return Etat();
     }
 
     private string ModeleDe(JsonObject m)
     {
-        var v = (_analyse ?? throw new ErreurPont("aucune_sauvegarde")).Vehicules.ElementAtOrDefault((int)Lng(m, "i")) ?? throw new ErreurPont("parametre_manquant", "i");
-        return Garage.Modele(v.ModeleHash) ?? throw new ErreurPont("objet_refuse", "modele");
+        var v = (_analyse ?? throw new BridgeError("aucune_sauvegarde")).Vehicles.ElementAtOrDefault((int)Lng(m, "i")) ?? throw new BridgeError("parametre_manquant", "i");
+        return Garage.Model(v.ModeleHash) ?? throw new BridgeError("objet_refuse", "modele");
     }
 
     private object PiecesVehicule(JsonObject m)
@@ -483,24 +483,24 @@ internal sealed class Pont
         var posee = Garage.Lire(Doc, modele).FirstOrDefault(x => x.Piece.Partie == partie).Piece;
         if (posee?.Noeud != null)
         {
-            NoeudJson n;
+            JsonTreeNode n;
             try { n = Garage.PieceAChanger(Doc, modele, partie, h); }
-            catch (ArgumentException ex) { throw new ErreurPont("objet_refuse", ex.Message); }
+            catch (ArgumentException ex) { throw new BridgeError("objet_refuse", ex.Message); }
             return Modifier(n, h.ToString(CultureInfo.InvariantCulture));
         }
         try { Garage.Poser(E, modele, partie, h); }
-        catch (ArgumentException ex) { throw new ErreurPont("objet_refuse", ex.Message); }
-        catch (InvalidOperationException ex) { throw new ErreurPont("objet_" + ex.Message); }
-        catch (FormatException ex) { throw new ErreurPont("objet_refuse", ex.Message); }
+        catch (ArgumentException ex) { throw new BridgeError("objet_refuse", ex.Message); }
+        catch (InvalidOperationException ex) { throw new BridgeError("objet_" + ex.Message); }
+        catch (FormatException ex) { throw new BridgeError("objet_refuse", ex.Message); }
         Rafraichir();
         return Etat();
     }
 
     private object ModifierPlaque(JsonObject m)
     {
-        try { Vehicules.ModifierPlaque(Doc, (int)Lng(m, "i"), Txt(m, "plaque")); }
-        catch (FormatException) { throw new ErreurPont("plaque_invalide"); }
-        catch (Exception ex) when (ex is ArgumentException or InvalidOperationException) { throw new ErreurPont("valeur_invalide", ex.Message); }
+        try { Vehicles.ModifierPlaque(Doc, (int)Lng(m, "i"), Txt(m, "plaque")); }
+        catch (FormatException) { throw new BridgeError("plaque_invalide"); }
+        catch (Exception ex) when (ex is ArgumentException or InvalidOperationException) { throw new BridgeError("valeur_invalide", ex.Message); }
         Rafraichir();
         return Etat();
     }
@@ -509,7 +509,7 @@ internal sealed class Pont
     private List<object> Perso()
     {
         var r = new List<object>();
-        var code = Lecture.Blocs(Doc, "CodeSaveBlocks");
+        var code = SaveReader.Blocs(Doc, "CodeSaveBlocks");
         void Ajouter(string bloc, string cle, string id, double min, double max)
         {
             if (!code.TryGetValue(bloc, out var b) || b[cle] is not { EstPrimitif: true } n) return;
@@ -529,12 +529,12 @@ internal sealed class Pont
     private object Enregistrer()
     {
         var e = E;
-        if (!e.ADesModifications) throw new ErreurPont("rien_a_enregistrer");
-        if (e.DansConteneur && RecherchePc.JeuOuvert()) throw new ErreurPont("jeu_ouvert");
+        if (!e.ADesModifications) throw new BridgeError("rien_a_enregistrer");
+        if (e.DansConteneur && PcSearch.JeuOuvert()) throw new BridgeError("jeu_ouvert");
         string copie;
-        try { copie = e.Enregistrer(Parametres.DossierCopies); }
-        catch (InvalidOperationException ex) { throw new ErreurPont("ecriture_refusee", ex.Message); }
-        catch (IOException ex) { throw new ErreurPont("ecriture_impossible", ex.Message); }
+        try { copie = e.Enregistrer(AppSettings.DossierCopies); }
+        catch (InvalidOperationException ex) { throw new BridgeError("ecriture_refusee", ex.Message); }
+        catch (IOException ex) { throw new BridgeError("ecriture_impossible", ex.Message); }
         Rafraichir();
         return new { copie, etat = Etat() };
     }

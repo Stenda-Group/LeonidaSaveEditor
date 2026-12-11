@@ -1,3 +1,4 @@
+using LeonidaSaveEditor.Format;
 namespace LeonidaSaveEditor;
 
 internal static class Program
@@ -6,25 +7,30 @@ internal static class Program
     private static int Main(string[] args)
     {
         if (args.Length == 3 && args[0] == "--essai")
-            return Essais.Lancer(args[1], args[2]);
+            return DevTests.Lancer(args[1], args[2]);
+        if (args.Length == 3 && args[0] == "--json")
+        {
+            SaveSlot.Ouvrir(args[1]).ExporterJson(args[2]);
+            return 0;
+        }
         if (args.Length == 3 && args[0] == "--inventaires")
-            return Essais.Inventaires(args[1], args[2]);
+            return DevTests.Inventaires(args[1], args[2]);
         if (args.Length == 3 && args[0] == "--appels")
-            return Essais.Appels(args[1], args[2]);
+            return DevTests.Appels(args[1], args[2]);
         if (args.Length == 3 && args[0] == "--pont")
-            return Essais.Pont(args[1], args[2]);
+            return DevTests.Bridge(args[1], args[2]);
 
         // Mode démo (pour filmer le README) : la page fait défiler ses onglets toute seule.
         if (args.Length == 2 && args[0] == "--demo" && File.Exists(args[1]))
         {
             ApplicationConfiguration.Initialize();
-            Application.Run(new FenetrePrincipale(Path.GetFullPath(args[1]), demo: true));
+            Application.Run(new MainWindow(Path.GetFullPath(args[1]), demo: true));
             return 0;
         }
 
         ApplicationConfiguration.Initialize();
         // Un fichier passé au lancement (« Ouvrir avec », glisser sur l'icône) s'ouvre d'emblée.
-        Application.Run(new FenetrePrincipale(args.Length == 1 && File.Exists(args[0]) ? Path.GetFullPath(args[0]) : null));
+        Application.Run(new MainWindow(args.Length == 1 && File.Exists(args[0]) ? Path.GetFullPath(args[0]) : null));
         return 0;
     }
 }

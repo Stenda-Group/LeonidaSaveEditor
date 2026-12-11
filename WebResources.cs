@@ -6,11 +6,11 @@ namespace LeonidaSaveEditor;
 /// L'interface rangée dans l'exécutable : chaque fichier de wwwroot est une ressource
 /// « www/&lt;chemin&gt; ». Rien n'est écrit à côté du .exe.
 /// </summary>
-internal static class Ressources
+internal static class WebResources
 {
-    private static readonly Assembly Moi = typeof(Ressources).Assembly;
+    private static readonly Assembly Moi = typeof(WebResources).Assembly;
 
-    /// <summary>Noms des ressources, rangés par chemin avec des « / » (MSBuild peut écrire des « \ »).</summary>
+    /// <summary>Names des ressources, rangés par chemin avec des « / » (MSBuild peut écrire des « \ »).</summary>
     private static readonly Lazy<Dictionary<string, string>> Index = new(() => Moi.GetManifestResourceNames()
         .Where(n => n.StartsWith("www/") || n.StartsWith("www\\"))
         .ToDictionary(n => n[4..].Replace('\\', '/'), n => n, StringComparer.OrdinalIgnoreCase));

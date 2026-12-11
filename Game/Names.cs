@@ -1,14 +1,14 @@
 using System.Globalization;
 using System.Reflection;
 
-namespace LeonidaSaveEditor.Jeu;
+namespace LeonidaSaveEditor.Game;
 
 /// <summary>
-/// Noms en clair des hachages de la sauvegarde, tirés de
-/// NotHGM/gta6-hash-database (licence MIT, Noms/LICENSE). Tout ce qui n'y est
+/// Names en clair des hachages de la sauvegarde, tirés de
+/// NotHGM/gta6-hash-database (licence MIT, Names/LICENSE). Tout ce qui n'y est
 /// pas reste affiché sous sa forme « $0x… ».
 /// </summary>
-internal static class Noms
+internal static class Names
 {
     private static readonly Lazy<Dictionary<uint, string>> _cles = new(() =>
     {
@@ -76,7 +76,7 @@ internal static class Noms
     public static string? Ecran(uint b, uint q, uint o) => _ecran.Value.GetValueOrDefault((b, q, o));
 
     private static Stream Ouvrir(string nom) =>
-        Assembly.GetExecutingAssembly().GetManifestResourceStream($"Noms.{nom}.tsv")
+        Assembly.GetExecutingAssembly().GetManifestResourceStream($"Names.{nom}.tsv")
         ?? throw new FileNotFoundException("Table de noms absente : " + nom);
 
     /// <summary>Charge hachage → nom ; prend la première colonne non vide parmi celles données.</summary>

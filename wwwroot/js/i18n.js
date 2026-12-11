@@ -670,7 +670,7 @@ const RANG = { fr: 0, es: 1, it: 2, ru: 3 };
 export function nomObjet(l) { return RANG[langue] != null && OBJETS[l] ? OBJETS[l][RANG[langue]] : l; }
 
 // Libellés des statistiques du menu du jeu (data/stats.tsv : clé, en, fr, es, it, ru).
-// Les autres statistiques sont « base · sujet » : data/noms.tsv traduit les bases (« b:kills »)
+// Les autres statistiques sont « base · sujet » : data/names.tsv traduit les bases (« b:kills »)
 // et les sujets (« s:benchpress », « s:canada goose »…). Un « # » tient la place d'un numéro.
 const STATS = new Map();
 const NOMS = new Map();
@@ -684,7 +684,7 @@ async function lireTable(fichier, f) {
 export async function chargerStats() {
   await Promise.all([
     lireTable('data/stats.tsv', c => STATS.set(c[0], c)),
-    lireTable('data/noms.tsv', c => NOMS.set(c[0].toLowerCase(), c))
+    lireTable('data/names.tsv', c => NOMS.set(c[0].toLowerCase(), c))
   ]);
 }
 /** Libellé du jeu sans son suffixe de personnage (« … (Jason) »). */

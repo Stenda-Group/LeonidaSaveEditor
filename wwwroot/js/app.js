@@ -745,7 +745,7 @@ function rendreVehicules() {
   p.innerHTML = `<div class="tete-panneau"><span class="surtitre-panneau">${esc(t('nav.vehicules'))}</span><h3>${esc(t('veh.titre'))}</h3>
     <p class="aide">${esc(t('veh.texte'))}</p></div>` + (etat.vehicules.length ? `<div class="vehicules">${etat.vehicules.map((v, i) => `
     <article class="vehicule${v.perso ? ' perso' : ''}" style="animation-delay:${i * 90}ms">
-      <div class="vehicule-scene">${PHOTOS.has(v.h) ? `<img class="photo-veh" src="img/vehicules/${v.h}.jpg" alt="" loading="lazy">` : ''}<svg class="silhouette" viewBox="0 0 120 44"><path d="M8 32c0-6 4-9 10-10l14-8c4-2 8-3 13-3h24c6 0 10 2 14 6l8 6c8 1 14 3 17 6 2 2 2 4 2 7v2h-8a9 9 0 00-18 0H40a9 9 0 00-18 0H10c-1-2-2-4-2-6z"/><circle cx="31" cy="34" r="7"/><circle cx="92" cy="34" r="7"/></svg></div>
+      <div class="vehicule-scene">${PHOTOS.has(v.h) ? `<img class="photo-veh" src="img/vehicles/${v.h}.jpg" alt="" loading="lazy">` : ''}<svg class="silhouette" viewBox="0 0 120 44"><path d="M8 32c0-6 4-9 10-10l14-8c4-2 8-3 13-3h24c6 0 10 2 14 6l8 6c8 1 14 3 17 6 2 2 2 4 2 7v2h-8a9 9 0 00-18 0H40a9 9 0 00-18 0H10c-1-2-2-4-2-6z"/><circle cx="31" cy="34" r="7"/><circle cx="92" cy="34" r="7"/></svg></div>
       <div class="vehicule-corps">
         <span class="etiquette">${esc(v.perso ? t('veh.perso') : t('veh.suivi'))}</span>
         <strong>${esc(v.modele)}</strong>

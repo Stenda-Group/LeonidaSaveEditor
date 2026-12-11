@@ -7,7 +7,7 @@ namespace LeonidaSaveEditor.Format;
 /// calcule son HMAC, la clé étant déjà absorbée dans les états fournis.
 /// .NET ne permet pas d'amorcer son SHA256 avec un état : on le refait ici.
 /// </summary>
-internal static class Sha256Suite
+internal static class Sha256Chain
 {
     private static readonly uint[] K =
     [
@@ -68,7 +68,7 @@ internal static class Sha256Suite
 
     /// <summary>Empreinte d'intégrité d'un fichier ASAV : HMAC (interne puis externe).</summary>
     public static byte[] EmpreinteAsav(ReadOnlySpan<byte> sansEmpreinte)
-        => Reprendre(Constantes.EtatExterne, Reprendre(Constantes.EtatInterne, sansEmpreinte));
+        => Reprendre(Constants.EtatExterne, Reprendre(Constants.EtatInterne, sansEmpreinte));
 
     private static uint Rot(uint x, int n) => (x >> n) | (x << (32 - n));
 }

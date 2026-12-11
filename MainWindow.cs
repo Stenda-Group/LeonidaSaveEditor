@@ -8,18 +8,18 @@ namespace LeonidaSaveEditor;
 
 /// <summary>
 /// Fenêtre unique : un WebView2 qui affiche l'interface (wwwroot) et lui relaie
-/// les demandes vers le <see cref="Pont"/>. Les messages vont par paires :
+/// les demandes vers le <see cref="Bridge"/>. Les messages vont par paires :
 /// { id, action, … } de la page, { id, ok, donnees | code, detail } en retour.
 /// </summary>
-internal sealed class FenetrePrincipale : Form
+internal sealed class MainWindow : Form
 {
     private readonly WebView2 _vue = new() { Dock = DockStyle.Fill, DefaultBackgroundColor = Color.FromArgb(18, 12, 28) };
-    private readonly Pont _pont = new();
+    private readonly Bridge _pont = new();
     private readonly SemaphoreSlim _file = new(1, 1);
 
     private static readonly JsonSerializerOptions Json = new() { PropertyNamingPolicy = null };
 
-    public FenetrePrincipale(string? fichier = null, bool demo = false)
+    public MainWindow(string? fichier = null, bool demo = false)
     {
         _pont.FichierDepart = fichier;
         _pont.Demo = demo;
@@ -28,7 +28,7 @@ internal sealed class FenetrePrincipale : Form
         MinimumSize = new Size(1000, 680);
         Size = new Size(1360, 860);
         StartPosition = FormStartPosition.CenterScreen;
-        using (var icone = Ressources.Ouvrir("img/icone.ico")) if (icone != null) Icon = new Icon(icone);
+        using (var icone = WebResources.Ouvrir("img/icon.ico")) if (icone != null) Icon = new Icon(icone);
         Controls.Add(_vue);
 
         _pont.ChoisirDossier = () => SurInterface(() =>
@@ -67,7 +67,7 @@ internal sealed class FenetrePrincipale : Form
     {
         try
         {
-            var donnees = Path.Combine(Parametres.DossierApp, "WebView2");
+            var donnees = Path.Combine(AppSettings.DossierApp, "WebView2");
             var env = await CoreWebView2Environment.CreateAsync(null, donnees);
             await _vue.EnsureCoreWebView2Async(env);
         }
@@ -86,11 +86,11 @@ internal sealed class FenetrePrincipale : Form
         cw.WebResourceRequested += (_, e) =>
         {
             var chemin = Uri.UnescapeDataString(new Uri(e.Request.Uri).AbsolutePath.TrimStart('/'));
-            var flux = Ressources.Ouvrir(chemin);
+            var flux = WebResources.Ouvrir(chemin);
             e.Response = flux == null
                 ? cw.Environment.CreateWebResourceResponse(null, 404, "Not Found", "")
                 : cw.Environment.CreateWebResourceResponse(flux, 200, "OK",
-                    $"Content-Type: {Ressources.Type(chemin)}\r\nCache-Control: no-store");
+                    $"Content-Type: {WebResources.Type(chemin)}\r\nCache-Control: no-store");
         };
         cw.Settings.AreDefaultContextMenusEnabled = false;
         cw.Settings.IsStatusBarEnabled = false;
@@ -132,7 +132,7 @@ internal sealed class FenetrePrincipale : Form
         if (action == "deposer")
         {
             var fichier = e.AdditionalObjects?.OfType<CoreWebView2File>().FirstOrDefault();
-            if (fichier == null) { Repondre(id, null, new ErreurPont("fichier_illisible")); return; }
+            if (fichier == null) { Repondre(id, null, new BridgeError("fichier_illisible")); return; }
             m["action"] = action = "ouvrir";
             m["chemin"] = fichier.Path;
         }
@@ -143,12 +143,12 @@ internal sealed class FenetrePrincipale : Form
             var resultat = await Task.Run(() => _pont.Traiter(action, m));
             Repondre(id, resultat, null);
         }
-        catch (ErreurPont ex) { Repondre(id, null, ex); }
-        catch (Exception ex) { Repondre(id, null, new ErreurPont("erreur_inattendue", ex.GetType().Name + " : " + ex.Message)); }
+        catch (BridgeError ex) { Repondre(id, null, ex); }
+        catch (Exception ex) { Repondre(id, null, new BridgeError("erreur_inattendue", ex.GetType().Name + " : " + ex.Message)); }
         finally { _file.Release(); }
     }
 
-    private void Repondre(long id, object? donnees, ErreurPont? erreur)
+    private void Repondre(long id, object? donnees, BridgeError? erreur)
     {
         string json = erreur == null
             ? JsonSerializer.Serialize(new { rid = id, ok = true, donnees }, Json)

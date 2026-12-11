@@ -3,7 +3,7 @@ using System.Text.Json;
 namespace LeonidaSaveEditor;
 
 /// <summary>Réglages de l'application, gardés dans « Documents\Leonida Save Editor ».</summary>
-internal sealed class Parametres
+internal sealed class AppSettings
 {
     public string? Langue { get; set; }
     public List<string> Dossiers { get; set; } = [];
@@ -16,12 +16,12 @@ internal sealed class Parametres
 
     private static string Fichier => Path.Combine(DossierApp, "settings.json");
 
-    public static Parametres Charger()
+    public static AppSettings Charger()
     {
         try
         {
             if (File.Exists(Fichier))
-                return JsonSerializer.Deserialize<Parametres>(File.ReadAllText(Fichier)) ?? new();
+                return JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(Fichier)) ?? new();
         }
         catch (Exception) { /* réglages illisibles : on repart des défauts */ }
         return new();

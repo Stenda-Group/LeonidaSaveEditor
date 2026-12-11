@@ -3,7 +3,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using LeonidaSaveEditor.Format;
 
-namespace LeonidaSaveEditor.Jeu;
+namespace LeonidaSaveEditor.Game;
 
 /// <summary>
 /// Véhicules enregistrés (bloc « Vehicles »). Chaque véhicule est un bloc
@@ -13,7 +13,7 @@ namespace LeonidaSaveEditor.Jeu;
 /// pièces de l'ancien (inventaire « vmod_&lt;modèle&gt; ») et, pour un véhicule
 /// suivi, un nom de modèle 64 bits qu'on ne sait pas recalculer.
 /// </summary>
-internal static partial class Vehicules
+internal static partial class Vehicles
 {
     private const string Bloc = "$0x7e56d644", Liste = "$0x74b31be3", Donnees = "$0x08ccb621",
         Crc = "$0x5405a4f4", Cle = "$0x1b60404d", Suivi = "$0x39f9d084", CleSuivie = "$0x044dcf59";
@@ -24,20 +24,20 @@ internal static partial class Vehicules
     [GeneratedRegex("^[A-Z0-9 ]{1,8}$")]
     public static partial Regex PlaqueValide();
 
-    private static NoeudJson? Enregistrements(DocumentJson doc, Dictionary<string, NoeudJson>? code = null)
+    private static JsonTreeNode? Enregistrements(JsonTree doc, Dictionary<string, JsonTreeNode>? code = null)
     {
-        code ??= Lecture.Blocs(doc, "CodeSaveBlocks");
+        code ??= SaveReader.Blocs(doc, "CodeSaveBlocks");
         return code.TryGetValue(Bloc, out var b) ? b[Liste] : null;
     }
 
-    public static List<VehiculeJeu> Lire(DocumentJson doc, Dictionary<string, NoeudJson>? code = null)
+    public static List<GameVehicle> Lire(JsonTree doc, Dictionary<string, JsonTreeNode>? code = null)
     {
-        var r = new List<VehiculeJeu>();
+        var r = new List<GameVehicle>();
         var liste = Enregistrements(doc, code);
         if (liste?.Enfants == null) return r;
 
         // Les véhicules « suivis » (volés, laissés quelque part) sont repris par ScriptVehicleTracking.
-        var suivis = Lecture.Blocs(doc, "ScriptSaveBlocks").TryGetValue(Suivi, out var s)
+        var suivis = SaveReader.Blocs(doc, "ScriptSaveBlocks").TryGetValue(Suivi, out var s)
             ? doc.Tous().Where(n => n.Cle == CleSuivie && EstDans(n, s)).Select(n => doc.Entier(n)).ToHashSet()
             : [];
 
@@ -49,7 +49,7 @@ internal static partial class Vehicules
             uint modele = BitConverter.ToUInt32(octets, 16);
             var texte = Encoding.Latin1.GetString(octets);
             var plaques = PlaqueRegex().Matches(texte).Where(m => m.Value.Any(char.IsAsciiLetterUpper)).ToList();
-            var nom = Noms.Vehicule(modele) ?? "0x" + modele.ToString("x8", CultureInfo.InvariantCulture);
+            var nom = Names.Vehicule(modele) ?? "0x" + modele.ToString("x8", CultureInfo.InvariantCulture);
             bool perso = !suivis.Contains(doc.Entier(rec[Cle]));
             r.Add(plaques.Count == 1
                 ? new(i, modele, nom, plaques[0].Value.Trim(), plaques[0].Index, perso)
@@ -58,13 +58,13 @@ internal static partial class Vehicules
         return r;
     }
 
-    private static bool EstDans(NoeudJson n, NoeudJson parent)
+    private static bool EstDans(JsonTreeNode n, JsonTreeNode parent)
     {
         for (var x = n; x != null; x = x.Parent) if (x == parent) return true;
         return false;
     }
 
-    private static byte[]? Octets(DocumentJson doc, NoeudJson rec)
+    private static byte[]? Octets(JsonTree doc, JsonTreeNode rec)
     {
         var d = rec[Donnees]?["$data"];
         if (d?.Enfants == null) return null;
@@ -79,7 +79,7 @@ internal static partial class Vehicules
     }
 
     /// <summary>Change la plaque d'un véhicule (8 caractères au plus, A-Z, 0-9, espace) et recalcule son CRC.</summary>
-    public static void ModifierPlaque(DocumentJson doc, int index, string plaque)
+    public static void ModifierPlaque(JsonTree doc, int index, string plaque)
     {
         plaque = plaque.Trim().ToUpperInvariant();
         if (!PlaqueValide().IsMatch(plaque)) throw new FormatException("plaque_invalide");

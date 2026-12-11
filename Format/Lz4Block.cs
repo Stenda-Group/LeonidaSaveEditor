@@ -3,11 +3,11 @@ using System.Buffers.Binary;
 namespace LeonidaSaveEditor.Format;
 
 /// <summary>Compression LZ4 « bloc » brute (sans cadre), comme le jeu l'écrit.</summary>
-internal static class Lz4Bloc
+internal static class Lz4Block
 {
     public static byte[] Decompresser(ReadOnlySpan<byte> src, int taille)
     {
-        if (taille <= 0 || taille > Constantes.TailleMax)
+        if (taille <= 0 || taille > Constants.TailleMax)
             throw new FormatException("Taille décompressée non prise en charge.");
         var sortie = new byte[taille];
         int p = 0, q = 0;

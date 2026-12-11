@@ -1,7 +1,7 @@
 using System.Security.Cryptography;
 using LeonidaSaveEditor.Format;
 
-namespace LeonidaSaveEditor.Jeu;
+namespace LeonidaSaveEditor.Game;
 
 /// <summary>
 /// L'argent de la partie. Il n'est PAS dans une simple statistique : le jeu le
@@ -14,7 +14,7 @@ namespace LeonidaSaveEditor.Jeu;
 /// workshop/inventory-profile.cjs et expand-inventory.cjs), éprouvée en jeu :
 /// poche 19 999, courant 1 999 999, épargne 1 000 000.
 /// </summary>
-internal static class Argent
+internal static class Money
 {
     // Limites retenues par l'outil d'origine (vérifiées en jeu, pas des plafonds du jeu).
     public const long MaxPoche = 20_000, MaxCourant = 2_000_000, MaxEpargne = 1_000_000;
@@ -53,49 +53,49 @@ internal static class Argent
         return h;
     }
 
-    // ---- Lecture de l'inventaire ----
+    // ---- SaveReader de l'inventaire ----
 
-    internal sealed class Ligne
+    internal sealed class Line
     {
         public int N;
         public long Objet, Place, Quantite;
         public int? Parent;
         public bool Inscrite;
-        public NoeudJson NoeudQuantite = null!;
+        public JsonTreeNode NoeudQuantite = null!;
         public long Capacite;
     }
 
-    internal sealed class Inventaire
+    internal sealed class Inventory
     {
-        public NoeudJson Proprio = null!;
-        public List<Ligne> Lignes = [];
-        public Dictionary<string, NoeudJson> Colonnes = [];
+        public JsonTreeNode Proprio = null!;
+        public List<Line> Lignes = [];
+        public Dictionary<string, JsonTreeNode> Colonnes = [];
     }
 
-    internal sealed record Compte(string Nom, Inventaire Inv, Ligne Racine, List<Ligne> Boites, List<Ligne> Lignes, long Total);
-    internal sealed record Stat(long Id, long Perso, long Valeur, NoeudJson Noeud);
-    internal sealed record Livre(NoeudJson Derniere, long Solde, long Mouvement);
+    internal sealed record Account(string Nom, Inventory Inv, Line Racine, List<Line> Boites, List<Line> Lignes, long Total);
+    internal sealed record StatRow(long Id, long Perso, long Valeur, JsonTreeNode Noeud);
+    internal sealed record Ledger(JsonTreeNode Derniere, long Solde, long Mouvement);
 
     /// <summary>
     /// Colonne d'un inventaire. Une colonne vide s'écrit parfois
     /// { "$content": "int_array" } sans « $data » : on la lit comme un tableau
     /// vide (Debut = -1 : elle ne pourra pas être agrandie).
     /// </summary>
-    private static NoeudJson Col(NoeudJson? n)
+    private static JsonTreeNode Col(JsonTreeNode? n)
     {
         if (n?.Colonne is { } c) return c;
-        if (n is { Genre: GenreJson.Objet } && n["$content"] != null && n["$data"] == null)
-            return new NoeudJson { Genre = GenreJson.Tableau, Debut = -1, Fin = -1, Parent = n, Enfants = [] };
+        if (n is { Genre: JsonKind.Objet } && n["$content"] != null && n["$data"] == null)
+            return new JsonTreeNode { Genre = JsonKind.Tableau, Debut = -1, Fin = -1, Parent = n, Enfants = [] };
         throw new FormatException("Colonne d'inventaire non prise en charge.");
     }
 
-    internal static List<Inventaire> Inventaires(DocumentJson doc)
+    internal static List<Inventory> Inventaires(JsonTree doc)
     {
-        var liste = new List<Inventaire>();
+        var liste = new List<Inventory>();
         foreach (var main in doc.Chercher(Principal))
         {
             var proprio = main.Parent!;
-            var inv = new Inventaire { Proprio = proprio };
+            var inv = new Inventory { Proprio = proprio };
             foreach (var k in new[] { Guid, Parent, Objet, Place, Quantite, Equipe })
                 inv.Colonnes[k] = Col(main[k]);
             inv.Colonnes[Parents] = Col(proprio[Parents]);
@@ -111,7 +111,7 @@ internal static class Argent
             {
                 long ip = doc.Entier(inv.Colonnes[Parent][i]) ?? -1;
                 int? parent = ip >= 0 && ip < idsParents.Count ? ids.IndexOf(idsParents[(int)ip]) : null;
-                inv.Lignes.Add(new Ligne
+                inv.Lignes.Add(new Line
                 {
                     N = i,
                     Objet = doc.Entier(inv.Colonnes[Objet][i]) ?? -1,
@@ -130,15 +130,15 @@ internal static class Argent
     private static T Unique<T>(IEnumerable<T> l, string quoi)
     {
         var a = l.Take(2).ToList();
-        return a.Count == 1 ? a[0] : throw new FormatException($"Argent : {quoi} absent ou ambigu.");
+        return a.Count == 1 ? a[0] : throw new FormatException($"Money : {quoi} absent ou ambigu.");
     }
 
-    private static Compte LireCompte(List<Inventaire> invs, long racine, string nom)
+    private static Account LireCompte(List<Inventory> invs, long racine, string nom)
     {
         var (inv, r) = Unique(invs.SelectMany(i => i.Lignes.Where(l => l.Objet == racine).Select(l => (i, l))), "racine " + nom);
         var boites = inv.Lignes.Where(l => l.Parent == r.N && l.N != r.N).ToList();
         if (!r.Inscrite || boites.Any(b => !b.Inscrite || b.Place != Boite))
-            throw new FormatException($"Argent : boîtes du compte {nom} non reconnues.");
+            throw new FormatException($"Money : boîtes du compte {nom} non reconnues.");
         var lignes = inv.Lignes.Where(l => l.Objet == Billets && boites.Any(b => b.N == l.Parent)).ToList();
         foreach (var l in lignes)
         {
@@ -146,24 +146,24 @@ internal static class Argent
             if (Boites.TryGetValue(boite.Objet, out var spec))
             {
                 if (l.Place != spec.Place || l.Quantite > spec.Capacite)
-                    throw new FormatException($"Argent : boîte du compte {nom} inattendue.");
+                    throw new FormatException($"Money : boîte du compte {nom} inattendue.");
                 l.Capacite = spec.Capacite;
             }
             else l.Capacite = l.Quantite; // boîte inconnue : jamais remplie au-delà de ce qu'elle contient
         }
-        return new Compte(nom, inv, r, boites, lignes, lignes.Sum(l => l.Quantite));
+        return new Account(nom, inv, r, boites, lignes, lignes.Sum(l => l.Quantite));
     }
 
     // ---- Modèle complet ----
 
-    public sealed class Modele
+    public sealed class Model
     {
-        internal Compte Courant = null!, Epargne = null!;
-        internal Ligne Poche = null!;
+        internal Account Courant = null!, Epargne = null!;
+        internal Line Poche = null!;
         internal long Perso;
-        internal List<Stat> Stats = [];
-        internal Livre? LivreCourant, LivreEpargne;
-        internal List<Inventaire> Invs = [];
+        internal List<StatRow> Stats = [];
+        internal Ledger? LivreCourant, LivreEpargne;
+        internal List<Inventory> Invs = [];
 
         public long ValeurPoche => Poche.Quantite;
         public long ValeurCourant => Courant.Total;
@@ -173,11 +173,11 @@ internal static class Argent
     }
 
     /// <summary>Lit l'argent ; lève FormatException si la sauvegarde n'a pas la forme connue.</summary>
-    public static Modele Lire(DocumentJson doc)
+    public static Model Lire(JsonTree doc)
     {
         var invs = Inventaires(doc);
-        if (invs.Count == 0) throw new FormatException("Argent : aucun inventaire.");
-        var m = new Modele { Invs = invs };
+        if (invs.Count == 0) throw new FormatException("Money : aucun inventaire.");
+        var m = new Model { Invs = invs };
         m.Courant = LireCompte(invs, RacineCourant, "courant");
         m.Epargne = LireCompte(invs, RacineEpargne, "épargne");
 
@@ -190,14 +190,14 @@ internal static class Argent
         {
             long id = doc.Entier(ids[i]) ?? -1;
             if (id is 262 or 265 or 274 or 275)
-                m.Stats.Add(new Stat(id, doc.Entier(persos[i]) ?? -1, doc.Entier(vals[i]) ?? throw new FormatException("Statistique d'argent invalide."), vals[i]));
+                m.Stats.Add(new StatRow(id, doc.Entier(persos[i]) ?? -1, doc.Entier(vals[i]) ?? throw new FormatException("Statistique d'argent invalide."), vals[i]));
         }
 
-        Stat StatDe(long id, long perso) => Unique(m.Stats.Where(s => s.Id == id && s.Perso == perso), $"statistique {id}");
+        StatRow StatDe(long id, long perso) => Unique(m.Stats.Where(s => s.Id == id && s.Perso == perso), $"statistique {id}");
 
         // Portefeuille : celui dont les miroirs concordent avec un seul personnage.
         var portefeuilles = invs.SelectMany(i => i.Lignes.Where(l => l.Objet == Billets && l.Place == Portefeuille)).ToList();
-        var candidats = new List<(Ligne Poche, long Perso)>();
+        var candidats = new List<(Line Poche, long Perso)>();
         foreach (var p in portefeuilles)
             foreach (var code in m.Stats.Where(s => s.Id == 265).Select(s => s.Perso).Distinct())
             {
@@ -218,13 +218,13 @@ internal static class Argent
     }
 
     /// <summary>Quelles lignes de billets expliquent une valeur de miroir (tout le compte, ou un sous-ensemble unique).</summary>
-    private static List<Ligne>? Portee(Compte c, long valeur)
+    private static List<Line>? Portee(Account c, long valeur)
     {
         if (valeur == c.Total) return c.Lignes;
         var pos = c.Lignes.Where(l => l.Quantite > 0 && l.Quantite <= valeur).ToList();
         if (valeur <= 0 || pos.Count > 16) return null;
-        var trouves = new List<List<Ligne>>();
-        void Chercher(int i, long somme, List<Ligne> pris)
+        var trouves = new List<List<Line>>();
+        void Chercher(int i, long somme, List<Line> pris)
         {
             if (trouves.Count > 1) return;
             if (somme == valeur) { trouves.Add(pris); return; }
@@ -236,18 +236,18 @@ internal static class Argent
         return trouves.Count == 1 ? trouves[0] : null;
     }
 
-    private static Livre? LireLivre(DocumentJson doc, string cle, long total)
+    private static Ledger? LireLivre(JsonTree doc, string cle, long total)
     {
         var l = doc.Chercher(cle);
-        if (l.Count != 1 || l[0].Genre != GenreJson.Tableau || l[0].Enfants!.Count == 0) return null;
+        if (l.Count != 1 || l[0].Genre != JsonKind.Tableau || l[0].Enfants!.Count == 0) return null;
         var e = l[0].Enfants!;
         for (int i = 1; i < e.Count; i++)
             if (doc.Entier(e[i][Solde]) != doc.Entier(e[i - 1][Solde]) + doc.Entier(e[i][Mouvement]))
-                throw new FormatException("Argent : grand livre incohérent.");
+                throw new FormatException("Money : grand livre incohérent.");
         var der = e[^1];
         long solde = doc.Entier(der[Solde]) ?? -1;
-        if (solde != total) throw new FormatException("Argent : le grand livre ne correspond pas au compte.");
-        return new Livre(der, solde, doc.Entier(der[Mouvement]) ?? 0);
+        if (solde != total) throw new FormatException("Money : le grand livre ne correspond pas au compte.");
+        return new Ledger(der, solde, doc.Entier(der[Mouvement]) ?? 0);
     }
 
     // ---- Écriture ----
@@ -256,7 +256,7 @@ internal static class Argent
     /// Pose les nouveaux montants dans la sauvegarde (en attente d'enregistrement).
     /// Ajoute d'abord les boîtes manquantes si un compte doit dépasser leur capacité.
     /// </summary>
-    public static void Appliquer(Emplacement e, long poche, long courant, long epargne)
+    public static void Appliquer(SaveSlot e, long poche, long courant, long epargne)
     {
         if (poche < 0 || poche > MaxPoche) throw new ArgumentOutOfRangeException(nameof(poche));
         if (courant < 0 || courant > MaxCourant) throw new ArgumentOutOfRangeException(nameof(courant));
@@ -273,14 +273,14 @@ internal static class Argent
         }
 
         var doc = e.Jsav.Document;
-        var nouvelles = new Dictionary<NoeudJson, long>();
-        void Poser(NoeudJson n, long v, long ancien) { if (v != ancien) nouvelles[n] = v; }
+        var nouvelles = new Dictionary<JsonTreeNode, long>();
+        void Poser(JsonTreeNode n, long v, long ancien) { if (v != ancien) nouvelles[n] = v; }
 
         Poser(m.Poche.NoeudQuantite, poche, m.Poche.Quantite);
         var sp = m.Stats.Single(s => s.Id == 265 && s.Perso == m.Perso);
         Poser(sp.Noeud, poche, sp.Valeur);
 
-        void Repartir(Compte c, long total)
+        void Repartir(Account c, long total)
         {
             long reste = total;
             foreach (var l in c.Lignes)
@@ -294,7 +294,7 @@ internal static class Argent
         Repartir(m.Courant, courant);
         Repartir(m.Epargne, epargne);
 
-        long TotalPortee(List<Ligne> portee, Compte c, long cible) =>
+        long TotalPortee(List<Line> portee, Account c, long cible) =>
             portee == c.Lignes ? cible : portee.Sum(l => nouvelles.TryGetValue(l.NoeudQuantite, out var v) ? v : l.Quantite);
 
         foreach (var s in m.Stats.Where(s => s.Id == 262))
@@ -314,14 +314,14 @@ internal static class Argent
             if (portee != null) Poser(s.Noeud, TotalPortee(portee, m.Epargne, epargne), s.Valeur);
         }
 
-        void Livre(Livre? l, long cible)
+        void Ledger(Ledger? l, long cible)
         {
             if (l == null || cible == l.Solde) return;
             Poser(l.Derniere[Solde]!, cible, l.Solde);
             Poser(l.Derniere[Mouvement]!, l.Mouvement + cible - l.Solde, l.Mouvement);
         }
-        Livre(m.LivreCourant, courant);
-        Livre(m.LivreEpargne, epargne);
+        Ledger(m.LivreCourant, courant);
+        Ledger(m.LivreEpargne, epargne);
 
         foreach (var (n, v) in nouvelles)
             doc.Modifier(n, v.ToString(System.Globalization.CultureInfo.InvariantCulture));
@@ -333,24 +333,24 @@ internal static class Argent
     }
 
     /// <summary>Ajoute à l'inventaire les boîtes reconnues qui manquent (avec des billets à 0).</summary>
-    private static bool Agrandir(DocumentJson doc, Modele m, bool courant, bool epargne)
+    private static bool Agrandir(JsonTree doc, Model m, bool courant, bool epargne)
     {
-        var tableaux = new Dictionary<NoeudJson, List<string>>();
-        var pris = doc.Tous().Where(n => n.Genre == GenreJson.Nombre).Select(doc.Texte).ToHashSet();
+        var tableaux = new Dictionary<JsonTreeNode, List<string>>();
+        var pris = doc.Tous().Where(n => n.Genre == JsonKind.Nombre).Select(doc.Texte).ToHashSet();
         bool ajout = false;
 
-        List<string> Tab(NoeudJson col)
+        List<string> Tab(JsonTreeNode col)
         {
             if (!tableaux.TryGetValue(col, out var t))
             {
-                if (col.Genre != GenreJson.Tableau || col.Debut < 0) throw new FormatException("Colonne d'inventaire non prise en charge.");
+                if (col.Genre != JsonKind.Tableau || col.Debut < 0) throw new FormatException("Colonne d'inventaire non prise en charge.");
                 t = col.Enfants!.Select(doc.Texte).ToList();
                 tableaux[col] = t;
             }
             return t;
         }
 
-        int Ajouter(Inventaire inv, int ligneParent, long objet, long place, long quantite)
+        int Ajouter(Inventory inv, int ligneParent, long objet, long place, long quantite)
         {
             var guids = Tab(inv.Colonnes[Guid]);
             var parents = Tab(inv.Colonnes[Parents]);
@@ -379,7 +379,7 @@ internal static class Argent
             {
                 var spec = Boites[objet];
                 var existantes = c.Boites.Where(b => b.Objet == objet).ToList();
-                if (existantes.Count > 1) throw new FormatException("Argent : boîte en double.");
+                if (existantes.Count > 1) throw new FormatException("Money : boîte en double.");
                 int boite = existantes.Count == 1 ? existantes[0].N : Ajouter(c.Inv, c.Racine.N, objet, Boite, 1);
                 if (existantes.Count == 0 || !c.Inv.Lignes.Any(l => l.Parent == boite && l.Objet == Billets))
                     Ajouter(c.Inv, boite, Billets, spec.Place, 0);

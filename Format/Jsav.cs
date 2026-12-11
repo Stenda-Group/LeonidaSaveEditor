@@ -16,11 +16,11 @@ internal sealed class Jsav
     public int NombreCode { get; }
     public int NombreScript { get; }
     public int DebutCorps { get; }
-    public DocumentJson Document { get; }
+    public JsonTree Document { get; }
 
     private const int TailleEntree = 20;
 
-    private Jsav(byte[] octets, int nc, int ns, int debutCorps, DocumentJson doc)
+    private Jsav(byte[] octets, int nc, int ns, int debutCorps, JsonTree doc)
     {
         Octets = octets; NombreCode = nc; NombreScript = ns; DebutCorps = debutCorps; Document = doc;
     }
@@ -39,11 +39,11 @@ internal sealed class Jsav
         while (debut < j.Length && j[debut] != '{') debut++;
         int fin = j.Length;
         while (fin > debut && j[fin - 1] == 0) fin--;
-        var doc = new DocumentJson(j[debut..fin]);
+        var doc = new JsonTree(j[debut..fin]);
 
         var code = doc.Racine["CodeSaveBlocks"];
         var script = doc.Racine["ScriptSaveBlocks"];
-        if (code?.Genre != GenreJson.Tableau || script?.Genre != GenreJson.Tableau)
+        if (code?.Genre != JsonKind.Tableau || script?.Genre != JsonKind.Tableau)
             throw new FormatException("Blocs de jeu de GTA VI attendus.");
         if (code.Enfants!.Count != nc || script.Enfants!.Count != ns)
             throw new FormatException("Le nombre de blocs ne correspond pas à l'index.");

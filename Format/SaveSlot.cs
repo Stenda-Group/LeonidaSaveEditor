@@ -12,7 +12,7 @@ namespace LeonidaSaveEditor.Format;
 /// taille du « 0 » et ses deux tailles internes : on les tient à jour quand la
 /// sauvegarde change de longueur.
 /// </summary>
-internal sealed partial class Emplacement
+internal sealed partial class SaveSlot
 {
     public string Fichier0 { get; }
     public string Dossier => Path.GetDirectoryName(Fichier0)!;
@@ -28,7 +28,7 @@ internal sealed partial class Emplacement
     /// <summary>Remarque si le blob « 1 » ne correspond pas au « 0 » (sans être bloquant).</summary>
     public string? AvertissementEntete { get; private set; }
 
-    private Emplacement(string fichier0, Asav asav, Jsav jsav)
+    private SaveSlot(string fichier0, Asav asav, Jsav jsav)
     {
         Fichier0 = fichier0;
         Asav = asav;
@@ -40,12 +40,12 @@ internal sealed partial class Emplacement
     }
 
     /// <summary>Ouvre une sauvegarde à partir du fichier « 0 » ou de son dossier de version.</summary>
-    public static Emplacement Ouvrir(string chemin)
+    public static SaveSlot Ouvrir(string chemin)
     {
         string f0 = Directory.Exists(chemin) ? Path.Combine(chemin, "0") : chemin;
         var asav = Asav.Lire(File.ReadAllBytes(f0));
         var jsav = Jsav.Lire(asav.Jsav);
-        var e = new Emplacement(Path.GetFullPath(f0), asav, jsav);
+        var e = new SaveSlot(Path.GetFullPath(f0), asav, jsav);
         e.VerifierEntete();
         return e;
     }
@@ -167,7 +167,7 @@ internal sealed partial class Emplacement
         return liste;
     }
 
-    /// <summary>Lecture rapide de l'en-tête seul (titre et date), sans déchiffrer.</summary>
+    /// <summary>SaveReader rapide de l'en-tête seul (titre et date), sans déchiffrer.</summary>
     public static (string Titre, DateTime Date)? LireEntete(string fichier0)
     {
         try

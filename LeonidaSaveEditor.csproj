@@ -24,19 +24,19 @@
     <AllowedReferenceRelatedFileExtensions>none</AllowedReferenceRelatedFileExtensions>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
-    <ApplicationIcon>wwwroot\img\icone.ico</ApplicationIcon>
+    <ApplicationIcon>wwwroot\img\icon.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.*" />
   </ItemGroup>
 
-  <!-- Tables de noms de NotHGM/gta6-hash-database (licence MIT, voir Noms/LICENSE) -->
+  <!-- Tables de noms de NotHGM/gta6-hash-database (licence MIT, voir Names/LICENSE) -->
   <ItemGroup>
-    <EmbeddedResource Include="Noms\*.tsv" LogicalName="Noms.%(Filename).tsv" />
+    <EmbeddedResource Include="Names\*.tsv" LogicalName="Names.%(Filename).tsv" />
   </ItemGroup>
 
-  <!-- L'interface (HTML/CSS/JS, images) est rangée dans l'exécutable, servie par FenetrePrincipale. -->
+  <!-- L'interface (HTML/CSS/JS, images) est rangée dans l'exécutable, servie par MainWindow. -->
   <ItemGroup>
     <EmbeddedResource Include="wwwroot\**\*" LogicalName="www/%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>

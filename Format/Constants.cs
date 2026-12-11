@@ -1,10 +1,10 @@
 namespace LeonidaSaveEditor.Format;
 
 /// <summary>
-/// Constantes d'interopérabilité du format ASAV de GTA VI, reprises de
+/// Constants d'interopérabilité du format ASAV de GTA VI, reprises de
 /// alfizari/GTA-6-Save-decrypt (et du lecteur Leonida qui les cite).
 /// </summary>
-internal static class Constantes
+internal static class Constants
 {
     /// <summary>Taille de l'en-tête ASAV (0x170).</summary>
     public const int TailleEntete = 368;

@@ -1,6 +1,6 @@
 using System.Diagnostics;
 
-namespace LeonidaSaveEditor.Jeu;
+namespace LeonidaSaveEditor.Game;
 
 /// <summary>
 /// Trouve les sauvegardes sur le PC. Le jeu tourne sur PC dans l'émulateur
@@ -9,7 +9,7 @@ namespace LeonidaSaveEditor.Jeu;
 /// fixes sur quelques niveaux, en sautant les dossiers système, avec une limite
 /// de temps.
 /// </summary>
-internal static class RecherchePc
+internal static class PcSearch
 {
     /// <summary>Identifiant du titre GTA VI côté Xbox (dossier de l'émulateur).</summary>
     public const string IdTitre = "7952987A";
@@ -38,7 +38,7 @@ internal static class RecherchePc
             foreach (var s in SavesSous(c)) Retenir(s);
         }
 
-        // 2. Emplacement d'un émulateur en cours d'exécution.
+        // 2. SaveSlot d'un émulateur en cours d'exécution.
         foreach (var p in Process.GetProcesses())
         {
             try
