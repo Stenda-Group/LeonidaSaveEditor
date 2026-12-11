@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/banniere.svg" alt="Leonida Save Editor" width="100%">
+  <img src="docs/banner.svg" alt="Leonida Save Editor" width="100%">
 </p>
 
 <p align="center">
@@ -43,20 +43,6 @@ Xbox Series X|S and PC. No install, one file, five languages.</p>
 - *Beta* features (giving a weapon, vehicle parts) write things the game has not been seen to accept in every case: try in game before playing for long.
 - Not affiliated with Rockstar Games or Take-Two Interactive.
 
----
-
-<details>
-<summary><b>🇫🇷 En français</b></summary>
-
-**Ouvre ta sauvegarde de GTA VI, vois tout d'un coup d'œil, change ce que tu veux.** Xbox Series X|S et PC, sans installation, un seul fichier, cinq langues.
-
-1. **[Télécharge `LeonidaSaveEditor.exe`](https://github.com/Stenda-Group/LeonidaSaveEditor/releases/latest)** et double-clique dessus.
-2. Choisis ta plateforme. Sur PC, les sauvegardes sont trouvées toutes seules ; pour la Xbox, choisis le dossier copié.
-3. Modifie, puis **Enregistrer** (jeu fermé). Une copie de secours est faite avant chaque écriture.
-
-Résumé, argent, statistiques traduites, armes et accessoires, inventaire, garage avec photos et pièces *(bêta)*. Les fonctions *bêta* sont à essayer en jeu avant de jouer longtemps.
-
-</details>
 
 ## Credits
 
