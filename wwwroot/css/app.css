@@ -654,3 +654,34 @@ main { position: relative; z-index: 5; height: 100%; }
 .garage .piece { display: grid; grid-template-columns: 180px 1fr; gap: 12px; align-items: center; font-size: 13.5px; }
 .garage .piece span { color: var(--pale); text-transform: none; letter-spacing: 0; }
 .garage .piece select { padding: 7px 10px; }
+
+/* Cartes d'armes compactes : un clic ouvre la fenêtre de l'arme. */
+button.arme { text-align: left; color: inherit; font: inherit; cursor: pointer; width: 100%; transition: border-color .2s, transform .2s var(--ease), background .2s; }
+button.arme:hover { border-color: var(--filet-fort); transform: translateY(-2px); background: linear-gradient(160deg, rgba(255,255,255,.08), rgba(255,255,255,.02)); }
+button.arme header { margin-bottom: 0; }
+button.arme header > div { flex: 1; min-width: 0; }
+button.arme header strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+button.arme.modifiee { box-shadow: 0 0 0 1px var(--or); }
+.arme .chevron { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--pale); stroke-width: 2; }
+.lieu { flex: none; font: 600 11px var(--corps); letter-spacing: .04em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+.lieu-soi { color: var(--turquoise); background: rgba(45,226,201,.12); box-shadow: inset 0 0 0 1px rgba(45,226,201,.35); }
+.lieu-range { color: #ffb08a; background: rgba(255,140,90,.12); box-shadow: inset 0 0 0 1px rgba(255,140,90,.35); }
+.lieu-vehicule { color: #c9a7ff; background: rgba(170,120,255,.14); box-shadow: inset 0 0 0 1px rgba(170,120,255,.4); }
+.lieu-inconnu { color: var(--pale); background: rgba(255,255,255,.06); }
+.fiche-arme { display: grid; gap: 10px; }
+.modale-boite:has(.fiche-arme) { width: min(680px, calc(100% - 40px)); }
+.modale-boite:has(.fiche-arme) > h3 { display: none; }
+.fiche-arme h6 { margin: 8px 0 0; font: 600 11px var(--corps); letter-spacing: .12em; text-transform: uppercase; color: var(--pale); }
+.fiche-arme-tete { display: flex; gap: 12px; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--filet); }
+.fiche-arme-tete > div { flex: 1; }
+.fiche-arme-tete strong { display: block; font: 600 20px var(--titre); }
+.fiche-arme-tete small { color: var(--pale); font-size: 12.5px; }
+.lieux { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.lieu-choix { text-align: left; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--filet-fort); background: rgba(255,255,255,.03); color: var(--texte); cursor: pointer; font: inherit; transition: border-color .2s, background .2s; }
+.lieu-choix strong { display: block; font: 600 14px var(--corps); }
+.lieu-choix small { color: var(--pale); font-size: 12px; }
+.lieu-choix:hover:not(:disabled) { border-color: var(--or); }
+.lieu-choix.actif { border-color: var(--or); background: rgba(255,200,90,.1); box-shadow: inset 0 0 0 1px var(--or); }
+.lieu-choix:disabled { opacity: .4; cursor: not-allowed; }
+.fiche-arme .piece { grid-template-columns: 170px 1fr; }
+.modale-boite:has(.fiche-arme) { max-height: calc(100vh - 40px); overflow-y: auto; }

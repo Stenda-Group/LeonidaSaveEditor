@@ -23,7 +23,7 @@ Xbox Series X|S and PC. No install, one file, five languages.</p>
 | 📊 **Summary** | Story and completion, play time for Jason and Lucia, money, distance, highlights, favorites. Read only. |
 | 💵 **Money** | Pocket cash, checking and savings accounts. |
 | 🏆 **Activity & stats** | The menu stats of the game and 23,000 hidden ones, all with readable names. |
-| 🔫 **Weapons** | See what each inventory carries, swap suppressors, magazines, sights… give a weapon *(beta)*. |
+| 🔫 **Weapons** | See what Jason and Lucia carry and where each weapon is (on them, stored, in a vehicle); move a handgun or a knife onto the character, swap suppressors, magazines, sights… give a weapon *(beta)*. |
 | 🎒 **Inventory** | Ammo, drinks, food, pocket items: change the amount or add new ones. |
 | 🚗 **Garage** | Photos of your cars, change the plate, change parts *(beta)*. |
 | 🛡️ **Safe** | A backup copy of your save is made **before every change**. One click opens the backup folder. |

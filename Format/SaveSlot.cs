@@ -75,10 +75,33 @@ internal sealed partial class SaveSlot
         AvertissementEntete = null;
         if (!DansConteneur) return;
         var b = File.ReadAllBytes(Fichier1);
-        var a = Asav.Brut;
-        if (b.Length < 0x24 ||
-            U32(b, 4) != a.Length || U32(b, 0x1c) != U32(a, 24) || U32(b, 0x20) != U32(a, 28))
+        if (b.Length != TailleEnteteConteneur || !b.AsSpan().SequenceEqual(EnteteConteneur(Asav.Brut, b)))
             AvertissementEntete = "entete_decale";
+    }
+
+    private const int TailleEnteteConteneur = 296;
+
+    /// <summary>
+    /// Le blob « 1 » (Save Game Header) tel que le jeu le déduit du « 0 » : taille
+    /// et somme Jenkins du « 0 » entier, date, valeur de liste, tailles internes
+    /// et titre recopiés de l'en-tête ASAV, puis une somme Jenkins enchaînée sur
+    /// ces champs. Sans ces deux sommes à jour, le jeu ignore la sauvegarde.
+    /// </summary>
+    internal static byte[] EnteteConteneur(byte[] donnees, byte[] ancien)
+    {
+        var b = new byte[TailleEnteteConteneur];
+        BinaryPrimitives.WriteUInt32LittleEndian(b, U32(ancien, 0));
+        BinaryPrimitives.WriteUInt32LittleEndian(b.AsSpan(4), (uint)donnees.Length);
+        BinaryPrimitives.WriteUInt32LittleEndian(b.AsSpan(8), Asav.Joaat(donnees, 0));
+        donnees.AsSpan(0x20, 8).CopyTo(b.AsSpan(0x10));
+        donnees.AsSpan(0x154, 4).CopyTo(b.AsSpan(0x18));
+        donnees.AsSpan(0x18, 8).CopyTo(b.AsSpan(0x1c));
+        donnees.AsSpan(0x28, 0x100).CopyTo(b.AsSpan(0x24));
+        uint h = 0;
+        foreach (var (debut, fin) in new[] { (0x10, 0x18), (0x24, 0x124), (0x18, 0x1c), (0x1c, 0x20), (0x20, 0x24), (0x08, 0x0c) })
+            h = Asav.Joaat(b.AsSpan(debut, fin - debut), h);
+        BinaryPrimitives.WriteUInt32LittleEndian(b.AsSpan(0x0c), h);
+        return b;
     }
 
     private static uint U32(byte[] a, int i) => BinaryPrimitives.ReadUInt32LittleEndian(a.AsSpan(i));
@@ -100,13 +123,8 @@ internal sealed partial class SaveSlot
         if (DansConteneur)
         {
             var b = File.ReadAllBytes(Fichier1);
-            if (b.Length >= 0x24)
-            {
-                BinaryPrimitives.WriteUInt32LittleEndian(b.AsSpan(4), (uint)nouveau.Length);
-                BinaryPrimitives.WriteUInt32LittleEndian(b.AsSpan(0x1c), U32(nouveau, 24));
-                BinaryPrimitives.WriteUInt32LittleEndian(b.AsSpan(0x20), U32(nouveau, 28));
-                EcrireSur(Fichier1, b);
-            }
+            if (b.Length == TailleEnteteConteneur)
+                EcrireSur(Fichier1, EnteteConteneur(nouveau, b));
         }
 
         // 3. La sauvegarde elle-même, écrite à côté puis substituée.

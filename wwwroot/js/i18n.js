@@ -532,6 +532,12 @@ for (const [l, cles] of Object.entries(RESUME)) Object.assign(T[l], cles);
 // Armes de l'inventaire : pièces, familles, don d'une arme (bêta).
 const ARMES = {
   fr: {
+    'arm.lieu': 'Emplacement', 'arm.accessoires': 'Accessoires', 'arm.lieu.soi': 'Sur soi', 'arm.lieu.range': 'Rangée', 'arm.lieu.vehicule': 'Dans un véhicule', 'arm.lieu.?': 'Emplacement inconnu',
+    'arm.lieu.soi.aide': 'Dans la roue des armes du personnage', 'arm.lieu.range.aide': 'Gardée hors de ses mains, à récupérer en jeu',
+    'arm.lieu.long': 'Le jeu ne laisse sur le personnage que les armes de poing, les armes blanches et les outils : une arme longue est rangée.',
+    'arm.lieu.fixe': 'Cette arme est rangée dans un véhicule : son emplacement ne se change pas ici.', 'arm.lieu.change': 'Emplacement changé',
+    'err.objet_trop_grande': 'Le jeu ne laisse pas cette arme sur le personnage : elle reste rangée.', 'err.objet_dans_vehicule': 'Cette arme est dans un véhicule : son emplacement ne se change pas ici.',
+    'err.objet_sans_liste_armes': 'La liste des armes de ce personnage est introuvable dans la sauvegarde.',
     'arm.titre': 'Armes', 'arm.donner': 'Donner une arme', 'arm.beta': 'Bêta', 'arm.donner.titre': 'Donner une arme (bêta)',
     'arm.donner.texte': "L'arme est ajoutée avec ses pièces d'origine. Essaie-la en jeu avant de jouer longtemps sur cette sauvegarde : la copie de secours permet de revenir en arrière.",
     'arm.arme': 'Arme', 'arm.donnee': 'Arme ajoutée', 'arm.rien': 'Toutes les armes connues sont déjà dans cet inventaire.',
@@ -545,6 +551,12 @@ const ARMES = {
     'arm.p.accessory': 'Accessoire', 'arm.p.accs': 'Accessoire', 'arm.p.dcover': 'Couvre-culasse', 'arm.p.?': 'Pièce inconnue'
   },
   en: {
+    'arm.lieu': 'Location', 'arm.accessoires': 'Attachments', 'arm.lieu.soi': 'On you', 'arm.lieu.range': 'Stored', 'arm.lieu.vehicule': 'In a vehicle', 'arm.lieu.?': 'Unknown location',
+    'arm.lieu.soi.aide': "In the character's weapon wheel", 'arm.lieu.range.aide': 'Kept out of their hands, to collect in game',
+    'arm.lieu.long': 'The game only lets the character carry handguns, melee weapons and tools: a long gun stays stored.',
+    'arm.lieu.fixe': 'This weapon is stored in a vehicle: its location cannot be changed here.', 'arm.lieu.change': 'Location changed',
+    'err.objet_trop_grande': 'The game does not let the character carry this weapon: it stays stored.', 'err.objet_dans_vehicule': 'This weapon is in a vehicle: its location cannot be changed here.',
+    'err.objet_sans_liste_armes': "This character's weapon list was not found in the save.",
     'arm.titre': 'Weapons', 'arm.donner': 'Give a weapon', 'arm.beta': 'Beta', 'arm.donner.titre': 'Give a weapon (beta)',
     'arm.donner.texte': 'The weapon is added with its stock parts. Try it in game before playing long on this save: the backup copy lets you roll back.',
     'arm.arme': 'Weapon', 'arm.donnee': 'Weapon added', 'arm.rien': 'Every known weapon is already in this inventory.',
@@ -558,6 +570,12 @@ const ARMES = {
     'arm.p.accessory': 'Accessory', 'arm.p.accs': 'Accessory', 'arm.p.dcover': 'Dust cover', 'arm.p.?': 'Unknown part'
   },
   es: {
+    'arm.lieu': 'Ubicación', 'arm.accessoires': 'Accesorios', 'arm.lieu.soi': 'Encima', 'arm.lieu.range': 'Guardada', 'arm.lieu.vehicule': 'En un vehículo', 'arm.lieu.?': 'Ubicación desconocida',
+    'arm.lieu.soi.aide': 'En la rueda de armas del personaje', 'arm.lieu.range.aide': 'Fuera de sus manos, para recoger en el juego',
+    'arm.lieu.long': 'El juego solo deja llevar encima pistolas, armas cuerpo a cuerpo y herramientas: un arma larga queda guardada.',
+    'arm.lieu.fixe': 'Esta arma está guardada en un vehículo: su ubicación no se cambia aquí.', 'arm.lieu.change': 'Ubicación cambiada',
+    'err.objet_trop_grande': 'El juego no deja llevar esta arma encima: queda guardada.', 'err.objet_dans_vehicule': 'Esta arma está en un vehículo: su ubicación no se cambia aquí.',
+    'err.objet_sans_liste_armes': 'No se encuentra la lista de armas de este personaje en la partida.',
     'arm.titre': 'Armas', 'arm.donner': 'Dar un arma', 'arm.beta': 'Beta', 'arm.donner.titre': 'Dar un arma (beta)',
     'arm.donner.texte': 'El arma se añade con sus piezas de serie. Pruébala en el juego antes de jugar mucho con esta partida: la copia de seguridad permite volver atrás.',
     'arm.arme': 'Arma', 'arm.donnee': 'Arma añadida', 'arm.rien': 'Todas las armas conocidas ya están en este inventario.',
@@ -571,6 +589,12 @@ const ARMES = {
     'arm.p.accessory': 'Accesorio', 'arm.p.accs': 'Accesorio', 'arm.p.dcover': 'Tapa antipolvo', 'arm.p.?': 'Pieza desconocida'
   },
   it: {
+    'arm.lieu': 'Posizione', 'arm.accessoires': 'Accessori', 'arm.lieu.soi': 'Addosso', 'arm.lieu.range': 'Riposta', 'arm.lieu.vehicule': 'In un veicolo', 'arm.lieu.?': 'Posizione sconosciuta',
+    'arm.lieu.soi.aide': 'Nella ruota delle armi del personaggio', 'arm.lieu.range.aide': 'Fuori dalle sue mani, da recuperare in gioco',
+    'arm.lieu.long': "Il gioco lascia addosso al personaggio solo pistole, armi bianche e attrezzi: un'arma lunga resta riposta.",
+    'arm.lieu.fixe': "Quest'arma è riposta in un veicolo: la sua posizione non si cambia qui.", 'arm.lieu.change': 'Posizione cambiata',
+    'err.objet_trop_grande': "Il gioco non lascia quest'arma addosso al personaggio: resta riposta.", 'err.objet_dans_vehicule': "Quest'arma è in un veicolo: la sua posizione non si cambia qui.",
+    'err.objet_sans_liste_armes': 'La lista delle armi di questo personaggio non è nel salvataggio.',
     'arm.titre': 'Armi', 'arm.donner': "Dai un'arma", 'arm.beta': 'Beta', 'arm.donner.titre': "Dai un'arma (beta)",
     'arm.donner.texte': "L'arma viene aggiunta con i pezzi di serie. Provala in gioco prima di giocare a lungo su questo salvataggio: la copia di sicurezza permette di tornare indietro.",
     'arm.arme': 'Arma', 'arm.donnee': 'Arma aggiunta', 'arm.rien': 'Tutte le armi conosciute sono già in questo inventario.',
@@ -584,6 +608,12 @@ const ARMES = {
     'arm.p.accessory': 'Accessorio', 'arm.p.accs': 'Accessorio', 'arm.p.dcover': 'Copriotturatore', 'arm.p.?': 'Pezzo sconosciuto'
   },
   ru: {
+    'arm.lieu': 'Местоположение', 'arm.accessoires': 'Обвесы', 'arm.lieu.soi': 'При себе', 'arm.lieu.range': 'На хранении', 'arm.lieu.vehicule': 'В машине', 'arm.lieu.?': 'Неизвестно где',
+    'arm.lieu.soi.aide': 'В колесе оружия персонажа', 'arm.lieu.range.aide': 'Не в руках, забрать в игре',
+    'arm.lieu.long': 'Игра оставляет при персонаже только пистолеты, холодное оружие и инструменты: длинноствольное оружие остаётся на хранении.',
+    'arm.lieu.fixe': 'Это оружие лежит в машине: его место здесь не меняется.', 'arm.lieu.change': 'Место изменено',
+    'err.objet_trop_grande': 'Игра не даёт носить это оружие при себе: оно остаётся на хранении.', 'err.objet_dans_vehicule': 'Это оружие в машине: его место здесь не меняется.',
+    'err.objet_sans_liste_armes': 'Список оружия этого персонажа не найден в сохранении.',
     'arm.titre': 'Оружие', 'arm.donner': 'Выдать оружие', 'arm.beta': 'Бета', 'arm.donner.titre': 'Выдать оружие (бета)',
     'arm.donner.texte': 'Оружие добавляется со штатными деталями. Проверьте его в игре, прежде чем долго играть на этом сохранении: резервная копия позволит откатиться.',
     'arm.arme': 'Оружие', 'arm.donnee': 'Оружие добавлено', 'arm.rien': 'Всё известное оружие уже есть в этом инвентаре.',

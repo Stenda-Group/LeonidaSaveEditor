@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.0 — 2026-12-11
+
+- **Fix: the game now accepts the edited save.** Every change (money included) was ignored in game because the container header kept the old checksums. The editor now rewrites the 296-byte save header and bumps the save time, so *Continue* loads the edited save.
+- **Weapons know where they are:** on the character, stored, or in a vehicle. Each weapon opens in its own window with its location and its attachments.
+- A handgun, a knife or a tool can be moved onto the character (it shows up in the weapon wheel) or stored. The game only lets the character carry small weapons: a long gun stays stored, and the editor says so.
+- A given weapon is added to the character's real weapon list, with the location chosen.
+- Inventories are named after their character (Lucia, Jason).
+
 ## 1.1.0 — 2026-12-11
 
 First public release.

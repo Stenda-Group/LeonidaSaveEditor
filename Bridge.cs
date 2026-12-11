@@ -52,6 +52,7 @@ internal sealed class Bridge
         "accessoires" => Accessoires(m),
         "accessoire" => ChangerAccessoire(m),
         "catalogueArmes" => Weapons.Catalogue().Select(a => new { h = a.Hash, nom = a.Nom, cle = a.Cle, l = a.Libelle }).ToList(),
+        "lieuArme" => ChangerLieuArme(m),
         "donnerArme" => DonnerArme(m),
         "garage" => PiecesVehicule(m),
         "piece" => ChangerPiece(m),
@@ -251,9 +252,10 @@ internal sealed class Bridge
                 i, inv = o.Inv, nom = o.Nom, l = o.Libelle, f = o.Famille, q = Doc.Texte(o.Noeud), max = Items.Max(o.Famille, o.Nom), m = Doc.EstModifie(o.Noeud)
             }),
             inventaires = _objets.Select(o => o.Inv).Concat(_armes.Select(x => x.Inv)).Distinct().Order().ToList(),
+            persos = PersosInventaires(),
             armes = _armes.Select((x, i) => new
             {
-                i, inv = x.Inv, h = x.Hash, nom = x.Nom, cle = x.Cle, l = x.Libelle,
+                i, inv = x.Inv, h = x.Hash, nom = x.Nom, cle = x.Cle, l = x.Libelle, lieu = x.Lieu, porte = Weapons.PortableSurSoi(x.Cle),
                 mods = x.Mods.Select(md =>
                 {
                     uint h = uint.Parse(Doc.Texte(md.Noeud), CultureInfo.InvariantCulture);
@@ -448,9 +450,32 @@ internal sealed class Bridge
         return Modifier(n, ((uint)Lng(m, "h")).ToString(CultureInfo.InvariantCulture));
     }
 
+    private Dictionary<int, string> PersosInventaires()
+    {
+        try
+        {
+            var invs = Money.Inventaires(Doc);
+            return Enumerable.Range(0, invs.Count).Select(i => (i, n: Weapons.Personnage(Doc, invs[i])))
+                .Where(x => x.n != null).ToDictionary(x => x.i, x => x.n!);
+        }
+        catch (FormatException) { return []; }
+    }
+
+    private object ChangerLieuArme(JsonObject m)
+    {
+        int i = (int)Lng(m, "i");
+        if (i < 0 || i >= _armes.Count) throw new BridgeError("parametre_manquant", "i");
+        string lieu = Txt(m, "lieu");
+        JsonTreeNode n;
+        try { n = Weapons.LieuAChanger(Doc, _armes[i].Inv, _armes[i].Line, lieu); }
+        catch (ArgumentException ex) { throw new BridgeError("objet_refuse", ex.Message); }
+        catch (InvalidOperationException ex) { throw new BridgeError("objet_" + ex.Message); }
+        return Modifier(n, Weapons.ValeurLieu(Doc, _armes[i].Inv, lieu));
+    }
+
     private object DonnerArme(JsonObject m)
     {
-        try { Weapons.Donner(E, (int)Lng(m, "inv"), (uint)Lng(m, "h")); }
+        try { Weapons.Donner(E, (int)Lng(m, "inv"), (uint)Lng(m, "h"), m["lieu"]?.GetValue<string>() ?? "soi"); }
         catch (ArgumentException ex) { throw new BridgeError("objet_refuse", ex.Message); }
         catch (InvalidOperationException ex) { throw new BridgeError("objet_" + ex.Message); }
         catch (FormatException ex) { throw new BridgeError("objet_refuse", ex.Message); }

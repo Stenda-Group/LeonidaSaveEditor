@@ -13,6 +13,13 @@ internal static class Program
             SaveSlot.Ouvrir(args[1]).ExporterJson(args[2]);
             return 0;
         }
+        if (args.Length == 3 && args[0] == "--brut")
+        {
+            var a = SaveSlot.Ouvrir(args[1]).Asav;
+            File.WriteAllBytes(args[2] + ".jsav", a.Jsav);
+            File.WriteAllBytes(args[2] + ".lz4", LeonidaSaveEditor.Format.Lz4Block.Compresser(a.Jsav));
+            return 0;
+        }
         if (args.Length == 3 && args[0] == "--inventaires")
             return DevTests.Inventaires(args[1], args[2]);
         if (args.Length == 3 && args[0] == "--appels")

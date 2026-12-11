@@ -407,7 +407,7 @@ function rendreResume() {
   const armes = etat.armes ?? [];
   section('res.sec.inv', 'M6 7h12l-1 13H7zM9 7a3 3 0 016 0', (etat.objets?.length ?? 0) + armes.length,
     (fam.size || armes.length) ? `<div class="res-grille"><div class="res-bloc">${[...fam].map(([f, q]) => ligne(t('inv.f.' + f), fmtNombre(q))).join('')}</div>
-      ${armes.length ? `<div class="res-bloc">${armes.slice(0, 16).map(x => ligne(x.l, esc(t('arm.pieces', x.mods.filter(m => m.partie !== '?').length)), t('inv.inv', x.inv + 1))).join('')}</div>` : ''}</div>` : '');
+      ${armes.length ? `<div class="res-bloc">${armes.slice(0, 16).map(x => ligne(x.l, esc(t('arm.pieces', x.mods.filter(m => m.partie !== '?').length)), nomInv(x.inv))).join('')}</div>` : ''}</div>` : '');
 
   // Fiche technique.
   const ko = n => nf({ maximumFractionDigits: 1 }).format(n / 1024) + ' Ko';
@@ -816,15 +816,52 @@ const ICONES_FAMILLE = {
 const ICONE_ARME = 'M3 9h13l2-2h3v4h-3l-1 1v2l-2 1H9l-1 4H5l1-5H3z';
 const famArme = cle => cle.split('_')[0];
 const piecesCache = new Map();
+const nomInv = i => etat?.persos?.[i] ?? t('inv.inv', i + 1);
+const LIEUX = ['soi', 'range'];
+function badgeLieu(a) {
+  return `<span class="lieu lieu-${a.lieu === '?' ? 'inconnu' : a.lieu}">${esc(t('arm.lieu.' + a.lieu))}</span>`;
+}
 function carteArme(a, k) {
-  const c = document.createElement('article');
-  c.className = 'arme fam-' + famArme(a.cle);
+  const c = document.createElement('button');
+  c.type = 'button';
+  c.className = 'arme fam-' + famArme(a.cle) + (a.mods.some(m => m.m) || a.lieuModifie ? ' modifiee' : '');
   c.style.animationDelay = `${Math.min(k, 12) * 40}ms`;
   const pieces = a.mods.filter(m => m.partie !== '?');
   c.innerHTML = `<header><span class="arme-icone"><svg viewBox="0 0 24 24"><path d="${ICONE_ARME}"/></svg></span>
-      <div><strong title="${esc(a.nom)}">${esc(a.l)}</strong><small>${esc(t('arm.fam.' + famArme(a.cle)) || '')} · ${esc(t('arm.pieces', pieces.length))}</small></div></header>
-    <div class="arme-pieces">${pieces.length ? '' : `<p class="aide">${esc(t('arm.sans'))}</p>`}</div>`;
-  const z = c.querySelector('.arme-pieces');
+      <div><strong title="${esc(a.nom)}">${esc(a.l)}</strong><small>${esc(t('arm.fam.' + famArme(a.cle)) || '')} · ${esc(t('arm.pieces', pieces.length))}</small></div>
+      ${badgeLieu(a)}<svg class="chevron" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></header>`;
+  c.addEventListener('click', () => ouvrirArme(a));
+  return c;
+}
+
+// Fenêtre d'une arme : son emplacement (sur soi, rangée, dans un véhicule) et ses accessoires.
+async function ouvrirArme(a) {
+  const pieces = a.mods.filter(m => m.partie !== '?');
+  const lieuFixe = !['soi', 'range'].includes(a.lieu);
+  const choixLieu = lieuFixe ? `<p class="aide">${esc(t('arm.lieu.fixe'))}</p>`
+    : `<div class="lieux">${LIEUX.map(l => `<button type="button" class="lieu-choix${a.lieu === l ? ' actif' : ''}" data-lieu="${l}"${l === 'soi' && !a.porte ? ' disabled' : ''}>
+        <strong>${esc(t('arm.lieu.' + l))}</strong><small>${esc(t('arm.lieu.' + l + '.aide'))}</small></button>`).join('')}</div>
+      ${a.porte ? '' : `<p class="aide">${esc(t('arm.lieu.long'))}</p>`}`;
+  const fermee = modale(a.l, `<div class="fiche-arme fam-${famArme(a.cle)}">
+      <div class="fiche-arme-tete"><span class="arme-icone"><svg viewBox="0 0 24 24"><path d="${ICONE_ARME}"/></svg></span>
+        <div><strong>${esc(a.l)}</strong><small>${esc(t('arm.fam.' + famArme(a.cle)) || '')} · ${esc(nomInv(a.inv))}</small></div>${badgeLieu(a)}</div>
+      <h6>${esc(t('arm.lieu'))}</h6>${choixLieu}
+      <h6>${esc(t('arm.accessoires'))}</h6>
+      <div class="arme-pieces">${pieces.length ? '' : `<p class="aide">${esc(t('arm.sans'))}</p>`}</div></div>`,
+    [{ txt: t('fermer'), cls: 'principal', val: true }]);
+  const corps = $('#modale-corps');
+  corps.querySelectorAll('.lieu-choix').forEach(b => b.addEventListener('click', async () => {
+    if (b.disabled || b.classList.contains('actif')) return;
+    try {
+      const r = await appel('lieuArme', { i: a.i, lieu: b.dataset.lieu });
+      a.lieu = b.dataset.lieu; a.lieuModifie = r.modifie;
+      corps.querySelectorAll('.lieu-choix').forEach(x => x.classList.toggle('actif', x === b));
+      corps.querySelector('.fiche-arme-tete .lieu').outerHTML = badgeLieu(a);
+      majModifs(r);
+      toast(t('arm.lieu.change'), 'ok');
+    } catch (e) { erreur(e); }
+  }));
+  const z = corps.querySelector('.arme-pieces');
   for (const m of pieces) {
     const l = document.createElement('label');
     l.className = 'piece' + (m.m ? ' modifie' : '');
@@ -855,7 +892,8 @@ function carteArme(a, k) {
     });
     z.append(l);
   }
-  return c;
+  await fermee;
+  rendreInventaire();
 }
 
 let catalogueArmes = null;
@@ -877,17 +915,25 @@ async function donnerArme() {
   };
   const choix = modale(t('arm.donner.titre'), `<div class="formulaire">
       <p class="aide">${esc(t('arm.donner.texte'))}</p>
-      <label>${esc(t('inv.dans'))}<select id="da-inv">${invs.map(i => `<option value="${i}">${esc(t('inv.inv', i + 1))}</option>`).join('')}</select></label>
+      <label>${esc(t('inv.dans'))}<select id="da-inv">${invs.map(i => `<option value="${i}">${esc(nomInv(i))}</option>`).join('')}</select></label>
       <label>${esc(t('arm.arme'))}<select id="da-arme"></select></label>
+      <label>${esc(t('arm.lieu'))}<select id="da-lieu"></select></label>
       <p class="aide" id="da-aide"></p></div>`,
     [{ txt: t('annuler'), val: false }, { txt: t('arm.donner'), cls: 'principal', val: true }]);
-  const selInv = $('#da-inv'), selArme = $('#da-arme'), aide = $('#da-aide');
-  const maj = () => { selArme.innerHTML = options(Number(selInv.value)); aide.textContent = selArme.options.length ? '' : t('arm.rien'); };
+  const selInv = $('#da-inv'), selArme = $('#da-arme'), selLieu = $('#da-lieu'), aide = $('#da-aide');
+  const majLieu = () => {
+    const c = catalogueArmes.find(x => String(x.h) === selArme.value);
+    const porte = c && ['pistol', 'revolver', 'melee', 'tool', 'sports'].includes(famArme(c.cle));
+    selLieu.innerHTML = LIEUX.filter(l => porte || l !== 'soi').map(l => `<option value="${l}">${esc(t('arm.lieu.' + l))}</option>`).join('');
+    aide.textContent = !selArme.options.length ? t('arm.rien') : porte ? '' : t('arm.lieu.long');
+  };
+  const maj = () => { selArme.innerHTML = options(Number(selInv.value)); majLieu(); };
   selInv.onchange = maj;
+  selArme.onchange = majLieu;
   maj();
   if (!await choix || !selArme.value) return;
   try {
-    etat = await avecChargeur(t('chargement'), () => appel('donnerArme', { inv: Number(selInv.value), h: Number(selArme.value) }));
+    etat = await avecChargeur(t('chargement'), () => appel('donnerArme', { inv: Number(selInv.value), h: Number(selArme.value), lieu: selLieu.value }));
     rendreTout();
     toast(t('arm.donnee'), 'ok');
   } catch (e) { erreur(e); }
@@ -909,7 +955,7 @@ function rendreInventaire() {
   for (const inv of etat.inventaires ?? []) {
     const bloc = document.createElement('section');
     bloc.className = 'inventaire';
-    bloc.innerHTML = `<h4><span>${String(inv + 1).padStart(2, '0')}</span>${esc(t('inv.inv', inv + 1))}</h4>`;
+    bloc.innerHTML = `<h4><span>${String(inv + 1).padStart(2, '0')}</span>${esc(nomInv(inv))}</h4>`;
     const armes = (etat.armes ?? []).filter(x => x.inv === inv);
     if (armes.length) {
       const grp = document.createElement('div');
@@ -957,7 +1003,7 @@ async function ajouterObjet() {
     return l.length ? `<optgroup label="${esc(t('inv.f.' + f))}">${l.map(c => `<option value="${c.h}" data-max="${c.max}">${esc(nomObjet(c.l))}</option>`).join('')}</optgroup>` : '';
   }).join('');
   const choix = modale(t('inv.ajout.titre'), `<div class="formulaire">
-      <label>${esc(t('inv.dans'))}<select id="aj-inv">${invs.map(i => `<option value="${i}">${esc(t('inv.inv', i + 1))}</option>`).join('')}</select></label>
+      <label>${esc(t('inv.dans'))}<select id="aj-inv">${invs.map(i => `<option value="${i}">${esc(nomInv(i))}</option>`).join('')}</select></label>
       <label>${esc(t('inv.objet'))}<select id="aj-objet"></select></label>
       <label>${esc(t('inv.quantite'))}<input id="aj-q" class="champ" inputmode="numeric" value="1"></label>
       <p class="aide" id="aj-aide"></p></div>`,

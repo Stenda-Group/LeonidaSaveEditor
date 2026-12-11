@@ -22,16 +22,27 @@ internal sealed class Asav
         Brut = brut; Jsav = jsav; Titre = titre; EnregistreLe = enregistreLe; Version = version;
     }
 
+    /// <summary>Date de la sauvegarde (secondes Unix, 64 bits) dans l'en-tête.</summary>
+    public const int PositionDate = 0x20;
+
     private static uint U32(byte[] a, int i) => BinaryPrimitives.ReadUInt32LittleEndian(a.AsSpan(i));
 
     /// <summary>Somme de contrôle de l'en-tête (Jenkins « one at a time », octets signés).</summary>
     public static uint SommeEntete(ReadOnlySpan<byte> a)
     {
-        uint h = 0x4bf672ed;
-        for (int i = 0; i < Constants.TailleEntete; i++)
+        Span<byte> entete = stackalloc byte[Constants.TailleEntete];
+        a[..Constants.TailleEntete].CopyTo(entete);
+        entete.Slice(Constants.PositionSommeEntete, 4).Clear();
+        return Joaat(entete, 0x4bf672ed);
+    }
+
+    /// <summary>Jenkins « one at a time » sur des octets signés, à partir de la graine donnée (comme le jeu).</summary>
+    public static uint Joaat(ReadOnlySpan<byte> d, uint graine)
+    {
+        uint h = graine;
+        foreach (byte b in d)
         {
-            int octet = i >= Constants.PositionSommeEntete && i < Constants.PositionSommeEntete + 4 ? 0 : (sbyte)a[i];
-            h = unchecked((h + (uint)octet) * 1025);
+            h = unchecked((h + (uint)(sbyte)b) * 1025);
             h ^= h >> 6;
         }
         h = unchecked(h * 9);
@@ -90,6 +101,11 @@ internal sealed class Asav
         var sortie = new byte[H + complet.Length + 32];
         if (sortie.Length > Constants.TailleMax) throw new InvalidOperationException("Sauvegarde reconstruite trop grosse.");
         Brut.AsSpan(0, H).CopyTo(sortie);
+        // « Continuer » charge la sauvegarde la plus récente d'après cette date :
+        // on l'avance pour que le jeu reprenne bien la sauvegarde modifiée.
+        ulong avant = BinaryPrimitives.ReadUInt64LittleEndian(Brut.AsSpan(PositionDate));
+        ulong maintenant = (ulong)DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+        BinaryPrimitives.WriteUInt64LittleEndian(sortie.AsSpan(PositionDate), Math.Max(maintenant, avant + 1));
         BinaryPrimitives.WriteUInt32LittleEndian(sortie.AsSpan(24), (uint)(H + compresse.Length));
         BinaryPrimitives.WriteUInt32LittleEndian(sortie.AsSpan(28), (uint)(H + nouveauJsav.Length));
         BinaryPrimitives.WriteUInt32LittleEndian(sortie.AsSpan(Constants.PositionTailleFichier), (uint)sortie.Length);
