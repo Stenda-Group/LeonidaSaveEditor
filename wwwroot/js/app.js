@@ -760,6 +760,7 @@ function rendreStats() {
 // 7.6 Véhicules : plaque modifiable, photos du modèle sur internet.
 function rendreVehicules() {
   const p = $('#p-vehicules');
+  const sources = etat.vehicules.filter(v => v.remplace);
   p.innerHTML = `<div class="tete-panneau"><span class="surtitre-panneau">${esc(t('nav.vehicules'))}</span><h3>${esc(t('veh.titre'))}</h3>
     <p class="aide">${esc(t('veh.texte'))}</p></div>` + (etat.vehicules.length ? `<div class="filtres">
       <label class="recherche"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="veh-q" type="search" placeholder="${esc(t('veh.chercher'))}"></label>
@@ -770,8 +771,10 @@ function rendreVehicules() {
       <div class="vehicule-corps">
         <span class="etiquette">${esc(v.perso ? t('veh.perso') : t('veh.suivi'))}</span>
         <strong>${esc(v.modele)}</strong>
-        ${v.plaqueModifiable ? `<label class="plaque"><small>Leonida</small><input data-veh="${v.i}" maxlength="8" spellcheck="false" value="${esc(v.plaque)}" title="${esc(t('veh.plaque.aide'))}"><em>Sunshine State</em></label>`
+        ${v.plaque ? `<label class="plaque"><small>Leonida</small><input data-veh="${v.i}" maxlength="8" spellcheck="false" value="${esc(v.plaque)}" title="${esc(t(v.plaqueModifiable ? 'veh.plaque.aide' : 'veh.plaque.monde'))}"${v.plaqueModifiable ? '' : ' disabled'}><em>Sunshine State</em></label>`
           : `<span class="sans-plaque">${esc(t('veh.sansPlaque'))}</span>`}
+        ${v.actif && sources.length ? `<select class="champ" data-perso="${v.i}" title="${esc(t('veh.remplacer.titre'))}"><option value="">${esc(t('veh.remplacer'))}</option>
+          ${sources.map(x => `<option value="${x.i}">${esc(x.modele + (x.plaque ? ' · ' + x.plaque : ''))}</option>`).join('')}</select>` : ''}
         ${v.cle ? `<button class="btn petit" data-garage="${v.i}" type="button"><svg viewBox="0 0 24 24"><path d="M14 6l4 4-8 8H6v-4zM12 8l4 4"/></svg>${esc(t('gar.pieces'))}<em class="beta">${esc(t('arm.beta'))}</em></button>` : ''}
       </div>
     </article>`).join('')}</div>` : `<p class="aide">${esc(t('veh.aucun'))}</p>`);
@@ -792,6 +795,13 @@ function rendreVehicules() {
     filtrer();
   }));
   $$('#p-vehicules [data-garage]').forEach(b => b.addEventListener('click', () => ouvrirGarage(Number(b.dataset.garage))));
+  $$('#p-vehicules select[data-perso]').forEach(sel => sel.addEventListener('change', async () => {
+    const cible = etat.vehicules.find(x => x.i === Number(sel.dataset.perso));
+    const source = etat.vehicules.find(x => x.i === Number(sel.value));
+    if (!source || !await confirmer(t('veh.remplacer.titre'), t('veh.remplacer.texte', cible.modele, source.modele))) { sel.value = ''; return; }
+    try { etat = await appel('personnel', { i: cible.i, source: source.i }); rendreTout(); toast(t('veh.remplacer.ok'), 'ok'); }
+    catch (e) { sel.value = ''; erreur(e); }
+  }));
   $$('#p-vehicules .photo-veh').forEach(img => img.addEventListener('load', () => img.closest('.vehicule-scene').classList.add('avec-photo')));
   $$('#p-vehicules [data-veh]').forEach(c => {
     const avant = c.value;

@@ -667,7 +667,7 @@ main { position: relative; z-index: 5; height: 100%; }
 #version-app { font-style: normal; letter-spacing: .12em; color: var(--or); opacity: .85; margin-left: 4px; }
 
 /* Listes des pièces : texte clair sur fond sombre, options comprises. */
-.piece select, .garage select { background: #1a0f2c; color: var(--texte); border: 1px solid var(--filet-fort); border-radius: 9px; font: 500 13px var(--corps); outline: 0; }
+.piece select, .garage select, .vehicule-corps select { background: #1a0f2c; color: var(--texte); border: 1px solid var(--filet-fort); border-radius: 9px; font: 500 13px var(--corps); outline: 0; }
 .piece select:focus { border-color: var(--or); }
 .piece select:disabled { opacity: .6; }
 .piece option, .piece optgroup { background: #1a0f2c; color: var(--texte); }

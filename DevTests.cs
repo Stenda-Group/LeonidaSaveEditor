@@ -217,8 +217,11 @@ internal static class DevTests
             e.Jsav.Document.Modifier(biere.Noeud, "42");
             var pistolet = Names.TousLesObjets.First(kv => kv.Value == "ammo_pistol").Key;
             Items.Ajouter(e, objs.First(o => o.Famille == "munitions").Inv, pistolet, 250);
-            Vehicles.ModifierPlaque(e.Jsav.Document, 0, "LEONIDA");
-            foreach (var v in Vehicles.Lire(e.Jsav.Document)) Log($"  véhicule {v.Index} {v.Model} « {v.Plaque} » perso={v.Personnel}");
+            if (Vehicles.Lire(e.Jsav.Document).FirstOrDefault(Vehicles.PlaqueModifiable) is { } range)
+                Vehicles.ModifierPlaque(e.Jsav.Document, range.Index, "LEONIDA");
+            if (Vehicles.Lire(e.Jsav.Document) is var vs && vs.FirstOrDefault(v => v.Actif) is { } perso && vs.FirstOrDefault(Vehicles.PeutRemplacer) is { } autre)
+                Vehicles.RemplacerPersonnel(e, perso.Index, autre.Index);
+            foreach (var v in Vehicles.Lire(e.Jsav.Document)) Log($"  véhicule {v.Index} {v.Model} « {v.Plaque} » perso={v.Personnel} actif={v.Actif}");
 
             string copies = Path.Combine(Path.GetTempPath(), "LeonidaSaveEditor-essai-copies");
             string copie = e.Enregistrer(copies);

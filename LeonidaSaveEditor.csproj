@@ -9,7 +9,7 @@
     <AssemblyName>LeonidaSaveEditor</AssemblyName>
     <RootNamespace>LeonidaSaveEditor</RootNamespace>
     <Product>Leonida Save Editor</Product>
-    <Version>1.4.0</Version>
+    <Version>1.5.0</Version>
     <Authors>Stenda Group</Authors>
     <Copyright>© 2026 Stenda Group</Copyright>
     <Description>Éditeur de sauvegardes de GTA VI (Xbox Series X|S et PC)</Description>

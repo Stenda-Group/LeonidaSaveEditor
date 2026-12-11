@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.0 — 2026-12-11
+
+- **Replace your personal vehicle** with another vehicle from your save (for example a car you left in town): the personal vehicle takes its model, parts and plate, and stays parked where the old one was. Tested in game on PC: the game spawns it, shows it on the map and keeps it in its next save.
+- **Fix: plates of vehicles out in the world could not be changed for real.** Tested in game, the personal vehicle and the vehicles left in town got their old plate back at the next save. Their plate is now shown read-only; a parked vehicle's plate can still be changed.
+
 ## 1.4.0 — 2026-12-11
 
 - **New look:** a save header (mission, platform, date, play time, total money) on every page, pill tabs with the pending-change count, and a Summary that opens on "What do you want to change?" with one card per section.

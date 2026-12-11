@@ -9,8 +9,11 @@ namespace LeonidaSaveEditor.Game;
 /// <summary>Ecran : le libellé vient de l'écran des statistiques du jeu (sinon il est rebâti sur les noms internes).</summary>
 internal sealed record GameStat(string Libelle, string Personnage, uint Base, uint Qualif, uint Proprio, JsonTreeNode Noeud, bool Ecran);
 
-/// <summary>Un véhicule enregistré. Plaque à -1 : aucune plaque lisible (l'enregistrement n'en a pas, ou plusieurs candidates).</summary>
-internal sealed record GameVehicle(int Index, uint ModeleHash, string Model, string Plaque, int PositionPlaque, bool Personnel);
+/// <summary>
+/// Un véhicule enregistré. Plaque à -1 : aucune plaque lisible (l'enregistrement n'en a pas, ou plusieurs candidates).
+/// Actif : le véhicule personnel sorti dans le monde, celui que le jeu suit sur la carte.
+/// </summary>
+internal sealed record GameVehicle(int Index, uint ModeleHash, string Model, string Plaque, int PositionPlaque, bool Personnel, bool Actif = false);
 
 /// <summary>Un champ « résumé » éditable directement (activité du joueur…).</summary>
 internal sealed record GameField(string Id, string Libelle, JsonTreeNode Noeud, long Max);

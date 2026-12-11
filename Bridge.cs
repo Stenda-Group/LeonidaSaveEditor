@@ -49,6 +49,7 @@ internal sealed class Bridge
         "catalogue" => Items.Catalogue().Select(o => new { h = o.Hash, nom = o.Nom, l = o.Libelle, f = o.Famille, max = Items.Max(o.Famille, o.Nom) }).ToList(),
         "ajouterObjet" => AjouterObjet(m),
         "plaque" => ModifierPlaque(m),
+        "personnel" => RemplacerPersonnel(m),
         "accessoires" => Accessoires(m),
         "accessoire" => ChangerAccessoire(m),
         "catalogueArmes" => Weapons.Catalogue().Select(a => new { h = a.Hash, nom = a.Nom, cle = a.Cle, l = a.Libelle }).ToList(),
@@ -244,7 +245,8 @@ internal sealed class Bridge
             }),
             vehicules = a.Vehicles.Select(v => new
             {
-                i = v.Index, modele = v.Model, plaque = v.Plaque, plaqueModifiable = v.PositionPlaque >= 0, perso = v.Personnel,
+                i = v.Index, modele = v.Model, plaque = v.Plaque, plaqueModifiable = Vehicles.PlaqueModifiable(v), perso = v.Personnel,
+                actif = v.Actif, remplace = Vehicles.PeutRemplacer(v),
                 h = Garage.ModeleDe(v.ModeleHash).ToString("x8"), cle = Garage.Model(v.ModeleHash)
             }),
             objets = _objets.Select((o, i) => new
@@ -526,6 +528,15 @@ internal sealed class Bridge
         try { Vehicles.ModifierPlaque(Doc, (int)Lng(m, "i"), Txt(m, "plaque")); }
         catch (FormatException) { throw new BridgeError("plaque_invalide"); }
         catch (Exception ex) when (ex is ArgumentException or InvalidOperationException) { throw new BridgeError("valeur_invalide", ex.Message); }
+        Rafraichir();
+        return Etat();
+    }
+
+    private object RemplacerPersonnel(JsonObject m)
+    {
+        try { Vehicles.RemplacerPersonnel(E, (int)Lng(m, "i"), (int)Lng(m, "source")); }
+        catch (FormatException ex) { throw new BridgeError("ecriture_refusee", ex.Message); }
+        catch (Exception ex) when (ex is ArgumentException or InvalidOperationException) { throw new BridgeError("veh_" + ex.Message); }
         Rafraichir();
         return Etat();
     }
