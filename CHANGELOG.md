@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.1 — 2026-12-11
+
+- **PS5 saves decrypted by GarlicSaves now open.** They are the plain save data (no container): the editor reads and writes them as they are, and shows the save's title and date from `chives.dat`.
+- **Fix: checking money above $100,000 was put where the game can't spend it.** The editor added Family Savings' big boxes to the checking account; it now uses checking's own boxes ($15,000, $85,000, $400,000, $1,500,000), as the game does.
+- Extra cash rows the game never spends (left by other tools) no longer count in the balance, and are emptied when the money is edited.
+- An empty wallet (cash at 0) no longer stops the money page. When both Lucia and Jason have an empty wallet, cash stays at 0 and the editor says why.
+
 ## 1.3.0 — 2026-12-11
 
 - **PlayStation 5:** open and edit a decrypted PS5 save, a manual save (`SARC0000`) or the autosave (`memory.dat`). The autosave keeps its fixed 2 MiB size. Decrypt and re-encrypt it with GarlicSaves or a jailbroken PS5.

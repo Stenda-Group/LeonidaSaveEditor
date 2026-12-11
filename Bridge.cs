@@ -347,7 +347,7 @@ internal sealed class Bridge
         }
         catch (ArgumentOutOfRangeException ex) { throw new BridgeError("montant_hors_limite", ex.ParamName); }
         catch (FormatException ex) { throw new BridgeError("argent_non_reconnu", ex.Message); }
-        catch (InvalidOperationException ex) { throw new BridgeError("argent_refuse", ex.Message); }
+        catch (InvalidOperationException ex) { throw new BridgeError(ex.Message == "poche_ambigue" ? ex.Message : "argent_refuse", ex.Message); }
         Rafraichir();
         return Etat();
     }

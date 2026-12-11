@@ -424,7 +424,7 @@ function rendreResume() {
   const ko = n => nf({ maximumFractionDigits: 1 }).format(n / 1024) + ' Ko';
   section('res.sec.fichier', 'M6 3h9l4 4v14H6zM14 3v5h5', null, `<div class="res-grille"><div class="res-bloc">
       ${ligne(t('res.f.plateforme'), esc(r.plateforme === 'xbox' ? 'Xbox Series X|S · PC' : 'PlayStation 5'))}
-      ${ligne(t('res.f.format'), `ASAV v${esc(m.asav ?? '?')} · JSAV`)}
+      ${ligne(t('res.f.format'), m.asav === 0 ? 'JSAV' : `ASAV v${esc(m.asav ?? '?')} · JSAV`)}
       ${ligne(t('res.f.version'), esc(m.version ?? '—'))}
       ${ligne(t('res.f.taille'), m.taille ? ko(m.taille) : '—')}
       ${ligne(t('res.f.jsav'), m.jsav ? ko(m.jsav) : '—')}

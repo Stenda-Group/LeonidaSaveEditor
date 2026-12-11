@@ -19,7 +19,7 @@ internal static class Money
     // Limites retenues par l'outil d'origine (vérifiées en jeu, pas des plafonds du jeu).
     public const long MaxPoche = 20_000, MaxCourant = 2_000_000, MaxEpargne = 1_000_000;
 
-    private const long Billets = 2084597891, Boite = 1490883802, Portefeuille = 4163145158;
+    private const long Billets = 2084597891, Boite = 1490883802, Portefeuille = 4163145158, BoitePortefeuille = 0xed7f9a66;
     private const long RacineCourant = 869874572, RacineEpargne = 1019291102;
 
     internal const string Principal = "$0xfc8f2620", Guid = "$0xb4bfeab1", Parent = "$0xc5730137",
@@ -34,12 +34,17 @@ internal static class Money
         [0x26457c8e] = (6837455, 15_000),
         [0xcfefdcf1] = (Joaat("slotid_currency_cash_5000"), 5_000),
         [0x33894998] = (2177639769, 85_000),
+        [0x00fc0216] = (0x9e5f7b71, 400_000),
+        [0xdb44180c] = (0x33aff5cf, 1_500_000),
         [0xb84a2da6] = (Joaat("slotid_currency_cash_95000"), 95_000),
         [0xa61b8949] = (Joaat("slotid_currency_cash_400000"), 400_000),
         [0x6ab81283] = (Joaat("slotid_currency_cash_500000"), 500_000),
         [0x88e64edf] = (Joaat("slotid_currency_cash_1000000"), 1_000_000),
     };
-    private static readonly long[] BoitesCourant = [0x26457c8e, 0x33894998, 0xa61b8949, 0x6ab81283, 0x88e64edf];
+    // Les boîtes propres du compte courant, dans l'ordre où le jeu les remplit (15 000, 85 000, 400 000, 1 500 000).
+    // Les grosses boîtes 400 000 / 500 000 / 1 000 000 sont celles de l'épargne : sous le compte courant,
+    // l'argent s'y affiche mais le jeu ne le dépense pas (constat de save-garage, GPL : savoir seulement).
+    private static readonly long[] BoitesCourant = [0x26457c8e, 0x33894998, 0x00fc0216, 0xdb44180c];
     private static readonly long[] BoitesEpargne = [0xcfefdcf1, 0xb84a2da6, 0xa61b8949, 0x6ab81283];
 
     public static uint Joaat(string s)
@@ -63,6 +68,9 @@ internal static class Money
         public bool Inscrite;
         public JsonTreeNode NoeudQuantite = null!;
         public long Capacite;
+        public bool HorsSolde;
+        /// <summary>Portefeuille vide (N = -1) : l'inventaire où ajouter la ligne de billets.</summary>
+        public Inventory? Vide;
     }
 
     internal sealed class Inventory
@@ -139,19 +147,27 @@ internal static class Money
         var boites = inv.Lignes.Where(l => l.Parent == r.N && l.N != r.N).ToList();
         if (!r.Inscrite || boites.Any(b => !b.Inscrite || b.Place != Boite))
             throw new FormatException($"Money : boîtes du compte {nom} non reconnues.");
-        var lignes = inv.Lignes.Where(l => l.Objet == Billets && boites.Any(b => b.N == l.Parent)).ToList();
+        var propres = racine == RacineCourant ? BoitesCourant : BoitesEpargne;
+        // Les boîtes propres d'abord, dans l'ordre du jeu : c'est l'ordre où l'argent est réparti.
+        var lignes = inv.Lignes.Where(l => l.Objet == Billets && boites.Any(b => b.N == l.Parent))
+            .OrderBy(l => Array.IndexOf(propres, inv.Lignes[l.Parent!.Value].Objet) is var i and >= 0 ? i : propres.Length).ToList();
+        var vues = new HashSet<int>();
         foreach (var l in lignes)
         {
             var boite = inv.Lignes[l.Parent!.Value];
+            bool premiere = vues.Add(boite.N);
             if (Boites.TryGetValue(boite.Objet, out var spec))
             {
-                if (l.Place != spec.Place || l.Quantite > spec.Capacite)
+                if (l.Place != spec.Place || (premiere && l.Quantite > spec.Capacite))
                     throw new FormatException($"Money : boîte du compte {nom} inattendue.");
-                l.Capacite = spec.Capacite;
+                // Le jeu ne dépense que la première ligne de billets d'une boîte : les suivantes (laissées
+                // par des outils, 665 lignes de 1,5 M$ dans une sauvegarde « 100 % ») ne comptent pas et sont vidées.
+                l.Capacite = premiere ? spec.Capacite : 0;
+                if (!premiere) l.HorsSolde = true;
             }
             else l.Capacite = l.Quantite; // boîte inconnue : jamais remplie au-delà de ce qu'elle contient
         }
-        return new Account(nom, inv, r, boites, lignes, lignes.Sum(l => l.Quantite));
+        return new Account(nom, inv, r, boites, lignes, lignes.Where(l => !l.HorsSolde).Sum(l => l.Quantite));
     }
 
     // ---- Modèle complet ----
@@ -161,6 +177,7 @@ internal static class Money
         internal Account Courant = null!, Epargne = null!;
         internal Line Poche = null!;
         internal long Perso;
+        internal bool PocheAmbigue;
         internal List<StatRow> Stats = [];
         internal Ledger? LivreCourant, LivreEpargne;
         internal List<Inventory> Invs = [];
@@ -197,6 +214,10 @@ internal static class Money
 
         // Portefeuille : celui dont les miroirs concordent avec un seul personnage.
         var portefeuilles = invs.SelectMany(i => i.Lignes.Where(l => l.Objet == Billets && l.Place == Portefeuille)).ToList();
+        // Poche à 0 : le jeu retire la ligne de billets, la boîte du portefeuille reste vide.
+        foreach (var inv in invs)
+            foreach (var b in inv.Lignes.Where(b => b.Objet == BoitePortefeuille && !inv.Lignes.Any(l => l.Parent == b.N && l.Objet == Billets)))
+                portefeuilles.Add(new Line { N = -1, Objet = Billets, Place = Portefeuille, Parent = b.N, Vide = inv });
         var candidats = new List<(Line Poche, long Perso)>();
         foreach (var p in portefeuilles)
             foreach (var code in m.Stats.Where(s => s.Id == 265).Select(s => s.Perso).Distinct())
@@ -210,6 +231,13 @@ internal static class Money
                 }
                 catch (FormatException) { }
             }
+        // Plusieurs portefeuilles vides pour le même personnage (Lucia et Jason à 0) : rien ne dit lequel
+        // est le sien. La poche se lit à 0, mais on refuse d'y mettre de l'argent plutôt que de deviner.
+        if (candidats.Count > 1 && candidats.All(c => c.Poche.Vide != null && c.Perso == candidats[0].Perso))
+        {
+            candidats = [candidats[0]];
+            m.PocheAmbigue = true;
+        }
         (m.Poche, m.Perso) = Unique(candidats, "portefeuille du personnage");
 
         m.LivreCourant = LireLivre(doc, "$0x1e1e8a08", m.Courant.Total);
@@ -221,7 +249,7 @@ internal static class Money
     private static List<Line>? Portee(Account c, long valeur)
     {
         if (valeur == c.Total) return c.Lignes;
-        var pos = c.Lignes.Where(l => l.Quantite > 0 && l.Quantite <= valeur).ToList();
+        var pos = c.Lignes.Where(l => !l.HorsSolde && l.Quantite > 0 && l.Quantite <= valeur).ToList();
         if (valeur <= 0 || pos.Count > 16) return null;
         var trouves = new List<List<Line>>();
         void Chercher(int i, long somme, List<Line> pris)
@@ -246,7 +274,8 @@ internal static class Money
                 throw new FormatException("Money : grand livre incohérent.");
         var der = e[^1];
         long solde = doc.Entier(der[Solde]) ?? -1;
-        if (solde != total) throw new FormatException("Money : le grand livre ne correspond pas au compte.");
+        // Pas d'égalité exigée avec le compte : des lignes de billets en trop (jamais dépensées) gonflent ce miroir,
+        // alors que le jeu s'en tient à la statistique 262, déjà vérifiée. Le dernier solde est recalé à l'écriture.
         return new Ledger(der, solde, doc.Entier(der[Mouvement]) ?? 0);
     }
 
@@ -263,9 +292,11 @@ internal static class Money
         if (epargne < 0 || epargne > MaxEpargne) throw new ArgumentOutOfRangeException(nameof(epargne));
 
         var m = Lire(e.Jsav.Document);
-        if (courant > m.Courant.Total || epargne > m.Epargne.Total)
+        if (poche > 0 && m.PocheAmbigue) throw new InvalidOperationException("poche_ambigue");
+        bool plusCourant = courant > m.CapaciteCourant, plusEpargne = epargne > m.CapaciteEpargne, plusPoche = poche > 0 && m.Poche.Vide != null;
+        if (plusCourant || plusEpargne || plusPoche)
         {
-            if (Agrandir(e.Jsav.Document, m, courant > m.Courant.Total, epargne > m.Epargne.Total))
+            if (Agrandir(e.Jsav.Document, m, plusCourant, plusEpargne, plusPoche))
             {
                 e.Recomposer();
                 m = Lire(e.Jsav.Document);
@@ -276,7 +307,7 @@ internal static class Money
         var nouvelles = new Dictionary<JsonTreeNode, long>();
         void Poser(JsonTreeNode n, long v, long ancien) { if (v != ancien) nouvelles[n] = v; }
 
-        Poser(m.Poche.NoeudQuantite, poche, m.Poche.Quantite);
+        if (m.Poche.Vide == null) Poser(m.Poche.NoeudQuantite, poche, m.Poche.Quantite);
         var sp = m.Stats.Single(s => s.Id == 265 && s.Perso == m.Perso);
         Poser(sp.Noeud, poche, sp.Valeur);
 
@@ -333,7 +364,7 @@ internal static class Money
     }
 
     /// <summary>Ajoute à l'inventaire les boîtes reconnues qui manquent (avec des billets à 0).</summary>
-    private static bool Agrandir(JsonTree doc, Model m, bool courant, bool epargne)
+    private static bool Agrandir(JsonTree doc, Model m, bool courant, bool epargne, bool poche)
     {
         var tableaux = new Dictionary<JsonTreeNode, List<string>>();
         var pris = doc.Tous().Where(n => n.Genre == JsonKind.Nombre).Select(doc.Texte).ToHashSet();
@@ -372,6 +403,7 @@ internal static class Money
             return n;
         }
 
+        if (poche) Ajouter(m.Poche.Vide!, m.Poche.Parent!.Value, Billets, Portefeuille, 0);
         foreach (var (c, liste, actif) in new[] { (m.Courant, BoitesCourant, courant), (m.Epargne, BoitesEpargne, epargne) })
         {
             if (!actif) continue;

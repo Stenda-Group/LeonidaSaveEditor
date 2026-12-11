@@ -86,6 +86,30 @@ internal sealed class Asav
         return new Asav(a, jsav, titre, date, version);
     }
 
+    /// <summary>Vrai pour une sauvegarde déjà déchiffrée (PS5 par GarlicSaves) : le fichier est le JSAV lui-même.</summary>
+    public bool Nu => Version == 0;
+
+    /// <summary>
+    /// GarlicSaves rend la sauvegarde PS5 déchiffrée : le fichier est le JSAV, et le conteneur d'origine
+    /// est rangé à côté dans chives.dat (« SLAYER1 », nom, taille, ASAV) pour le rechiffrement.
+    /// Titre et date viennent de ce conteneur quand il est là.
+    /// </summary>
+    public static Asav LireNu(byte[] jsav, byte[]? chives, DateTime dateFichier)
+    {
+        if (jsav.Length > Constants.TailleMax * 8) throw new FormatException("Fichier trop gros pour un emplacement.");
+        string titre = ""; var date = dateFichier;
+        if (chives is { Length: > 24 } && Encoding.ASCII.GetString(chives, 0, 8) == "SLAYER1\0")
+        {
+            int i = 16 + (int)U32(chives, 12) + 8;
+            if (i + 300 <= chives.Length && Encoding.ASCII.GetString(chives, i, 4) == "ASAV")
+            {
+                titre = Encoding.Unicode.GetString(chives, i + 40, 256).Split('\0')[0];
+                date = DateTimeOffset.FromUnixTimeSeconds(U32(chives, i + 32)).LocalDateTime;
+            }
+        }
+        return new Asav(jsav, jsav, titre, date, 0);
+    }
+
     /// <summary>
     /// Reconstruit le fichier à partir d'un nouveau JSAV, en gardant l'en-tête
     /// d'origine (titre, identifiants, date) et en recalculant tailles,
@@ -95,6 +119,7 @@ internal sealed class Asav
     {
         const int H = Constants.TailleEntete;
         if (nouveauJsav.AsSpan().SequenceEqual(Jsav)) return (byte[])Brut.Clone();
+        if (Nu) return nouveauJsav;   // GarlicSaves le rechiffre avec le conteneur de chives.dat
 
         var compresse = Lz4Block.Compresser(nouveauJsav);
         int remplissage = 16 - compresse.Length % 16;

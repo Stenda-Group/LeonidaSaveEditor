@@ -43,11 +43,20 @@ internal sealed partial class SaveSlot
     public static SaveSlot Ouvrir(string chemin)
     {
         string f0 = Directory.Exists(chemin) ? Path.Combine(chemin, "0") : chemin;
-        var asav = Asav.Lire(File.ReadAllBytes(f0));
+        var asav = LireFichier(f0);
         var jsav = Jsav.Lire(asav.Jsav);
         var e = new SaveSlot(Path.GetFullPath(f0), asav, jsav);
         e.VerifierEntete();
         return e;
+    }
+
+    /// <summary>Un conteneur ASAV, ou un JSAV déjà déchiffré (PS5, GarlicSaves) avec son chives.dat à côté.</summary>
+    private static Asav LireFichier(string f0)
+    {
+        var octets = File.ReadAllBytes(f0);
+        if (!octets.AsSpan().StartsWith("JSAV"u8)) return Asav.Lire(octets);
+        string chives = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(f0))!, "chives.dat");
+        return Asav.LireNu(octets, File.Exists(chives) ? File.ReadAllBytes(chives) : null, File.GetLastWriteTime(f0));
     }
 
     /// <summary>Des modifications attendent d'être écrites (dans le document ou déjà recomposées).</summary>
@@ -139,7 +148,7 @@ internal sealed partial class SaveSlot
         EcrireSur(Fichier0, nouveau);
 
         // 4. Relecture depuis le disque : l'état affiché est celui du fichier.
-        Asav = Asav.Lire(File.ReadAllBytes(Fichier0));
+        Asav = LireFichier(Fichier0);
         Jsav = Jsav.Lire(Asav.Jsav);
         VerifierEntete();
         return copie;
