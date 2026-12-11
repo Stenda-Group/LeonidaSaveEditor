@@ -1,0 +1,387 @@
+hash	name	game_label
+9eee75df	accuracy	
+e3d3278c	acquired	
+f797cfa7	activity_distance_in	
+c748608f	ambientdestroyed	
+bb21d69f	attackedby	
+3e766b34	attemptedholdups	
+5a13ac35	attempts	
+fcca8b27	autosaved	
+889ddb3d	averageaccuracy	
+1bddb906	averagespeed	
+7b4b28be	bankmoneymax	
+7aee1fa5	bankvaultrobbed	
+6c7628d0	bestcompletiontime	
+28c2ae44	bestscore	
+8a04ad88	besttime	
+e5cfc0c8	biggestcaught	
+051410db	biggestcaughtid	
+09198816	brokefourthwall	
+53f5b035	buffs	
+d47646d8	bullseyes	
+91f9a755	busted	
+52e54a72	cabinetswithtopscore	
+69eea188	caloriesconsumed	
+eff35cf2	carjackings	
+647a7788	cashwon	
+5f1c67fb	challengecompleted	
+3a59f353	challengecompletedbits	
+a1a4b648	challengescompleted	
+10b73976	challengesunlocked	
+7b383fb1	chronoscollected	
+362e5b2f	completed	
+27b68360	completeinonelifenooptionaltuc	
+abaacd47	completepastusingonlypistol	
+35818f7b	completestagedespitekillingalldoes	
+1f82b353	completestagewith100percentaccuracy	
+f4950d43	completewithin20minutes	
+6a3259ea	completewithoutfailingpuzzle	
+9164bfef	completionstate	
+0b2d2f78	corecardsunlocked	
+2be39f79	cosmetics	
+1a10279d	coursecompleted	
+8278f5c3	cratesdiscovered	
+1e0053aa	creditseen	
+29bf0dee	currentlevel	
+48757301	damagedealt	
+1f53c8ef	damagereceived	
+c17af4b3	deaths	
+5534050d	destroyed	
+b10e5aad	destroyedvehiclesrepaired	
+257db572	diedinmission	
+03b84cfa	discoverablesfound	
+0f4a0603	discoveredmapregion	
+f917e217	dismembered	
+d27ac355	dist	
+2315af12	distdriving	
+5c287245	distpass	
+4f49a400	drawbridgejump	
+9be60922	drivebykills	
+86022ec8	driveduration	
+a628b460	droneracesfound	
+ed95c41d	droneracesroutescompleted	
+ccede0ac	earngradebusingonlyrifle	
+9bf9d562	endseen	
+b47f2eae	entereddoortobeyond	
+60d17e5d	evadedwantedlevel	
+89230bdc	exitedvehicles	
+aaac6cc5	exploded	
+077da106	explosivedamagehits	
+6a749120	explosivedamageshots	
+bc0e1529	extractions	
+685d701a	farthestdist	
+ea5d9ff6	fastestspeed	
+699a156c	favoriteheldduration	
+875b5e28	favoriteid	
+5762a638	favoritekills	
+70e5cd16	favoritelabel	
+18de1a0f	favoritetime	
+6bad79f2	feed	
+3a9437fc	fenced	
+1d053f1f	firstpersoncamtimems	
+1235c045	firstplacereached	
+66593d26	found	
+81ec0283	fullchallengecompleted	
+0583da02	furthestkill	
+52927b07	gamescompleted	
+7d58eafe	gameslost	
+07ad549e	gamesstarted	
+6bb7be88	gameswithinpar	
+2c56ce8d	gameswithpartner	
+232260d0	gameswon	
+7b9f9321	ganglocationcleared	
+c0e2f2f6	ganglocationdiscovered	
+66c83505	ganglocationscleared	
+da2d2c14	ganglocationsdiscovered	
+ef2d00a2	golfcoursescompleted	
+5cc85cb8	gymequipmentused	
+2becc89c	gymmembershipowned	
+5c9db8d7	gympersonalbest	
+6d78e0a1	gymused	
+52bc41fa	headshots	
+6464101c	heatcleared	
+2bacc26b	heldduration	
+a98728ea	highestcharacterlevel	
+b1deec32	highestjump	
+88b7a27f	highestmedal	
+bcb81c29	hits	
+25515669	hitsmission	
+151386ec	hitspeds	
+c278b779	hitspedsvehicles	
+74c692bb	hitsreceived	
+a4c912f9	holdupcash	
+b06021eb	holdups	
+57ad27a5	holesinone	
+5fd486e5	hoopfound	
+41f14d28	hoopscored	
+2a038a8b	hotwired	
+2e2b4701	huntinganimalssold	
+f11e63c6	huntingcashcollected	
+84bc7e6c	huntingmostsoldanimalspecies	
+a49f352b	huntingsetscompleted	
+993c7b64	incapacitations	
+9752184e	kills	
+b72095e7	killsknockoutsorincapacitations	
+c6f6a787	killsorknockouts	
+fb3e1dae	killspree	
+bb8d6a51	kitcollected	
+9afe26cc	kitscollected	
+0076aebf	knockouts	
+f26b06ba	largeaccidents	
+19b3058b	lastconsumed	
+2b48c234	lastdrivendate	
+702d5a0c	lastmissionname	
+9b521a7c	leastfavoritestation	
+4c54d4c8	lifetimeheatareaduration	
+66d53921	lifetimeheatduration	
+d5188146	lifetimemoneyearned	
+1ac5ed92	lifetimemoneylost	
+055577d5	lifetimemoneyrecovered	
+f5f071e8	lifetimemoneyspent	
+679f192c	litonfire	
+b1779a3c	loadoutduration	
+55060a7a	longestdist	
+ae030ec6	longestdrive	
+24b5dd5e	longestplayingtimems	
+a3a357a4	longestskydive	
+63090322	longestsurvivedfreefall	
+84362ca7	longestsurvivedfreefallfromejection	
+cee93e37	longesttime	
+a34c03a5	longesttimeinwantedlevel	
+c53cd33b	looted	
+3d76f5fa	manualsaved	
+a5efe1c5	maxairtime	
+a74bee3d	meditatedatspot	
+8366e723	meleecounters	
+dc68e96e	minorityreport	
+c55381f8	misses	
+fac57990	moneyownednow	
+f910bc27	moneyownednowbank	
+6cd9e9f2	moneyownednowpocket	
+76ec53b8	moneyownednowsavings	
+b2b08393	moneyownednowstash	
+93df68c5	mostfavoritestation	
+9abc6075	mostflips	
+8239ea99	mostflipsinonejump	
+953e94d3	mostheightgained	
+1415a172	mostrolls	
+526c347a	mostspinsinonejump	
+8c7af024	nearmisses	
+0d80c549	notebookpagediscovered	
+57e18f3a	numarcadegametypescompleted	
+40af8eca	numarcadegametypesstarted	
+b6cff7dd	numbercrashes	
+845acae3	numcollected	
+2c89e9c5	numcompleted	
+358351b9	numconsumed	
+725ce4e1	numfound	
+523f038c	numgoldmedals	
+ad7c68e4	numitemsimpounded	
+68cd5281	numitemslost	
+46a44d9d	numitemsrecovered	
+bc5bfe69	numleveldowns	
+6a2101ee	numlevelups	
+61f97681	nummessagesinabottlefound	
+a10a1181	nummods	
+1b53d367	numnegativetemperamentevents	
+2bd4360b	numownedpurchased	
+0921ad3c	numpartneractivities	
+ee121c54	numpickedup	
+08027dc6	numpositivetemperamentevents	
+348d8fa4	numpurchased	
+3d2e9e77	numrampages	
+f65ba7ad	numsold	
+6f7f6305	numtimescompleted	
+17ae107f	numtimesused	
+0213173c	numused	
+d283bea7	numvisits	
+166bbb86	numworkouts	
+0a5c48b6	numworkoutscompleted	
+952dd64d	obsidiancardsunlocked	
+e63546fd	opponentsdefeated	
+def0d42f	overpowers	
+84c98ecb	owneddestroyed	
+095d24e4	owneddrivedistance	
+bb210f95	owneddriveduration	
+77c40f64	ownednow	
+8cca7ddb	ownedpurchased	
+eda60da2	ownedstolen	
+cf5bf2fa	parachutedeployed	
+2afc18c0	partimecompleted	
+ca453a52	partimescompleted	
+24fee321	pat	
+5ebb4b3c	paynsprayed	
+10d74e3f	photographed	
+da887430	pickedup	
+c8a5dae3	planelandings	
+87f41b44	points	
+b4b91f82	praised	
+c11dbddf	propertiesowned	
+05a6c39d	purchased	
+a1f0627e	puzzlescompleted	
+14f8e067	puzzlesolved	
+c535bad5	racescompleted	
+4e653980	raceslost	
+793dfa4a	racesplayed	
+2984a514	raceswon	
+e118b47e	rank	
+8b6a3776	reachdatavaultandreturntoslums	
+f0be0038	reachedwantedlevel	
+dbf11358	recentscore	
+8939ab04	recognitionlost	
+23ef963e	repickedup	
+3cc7fbb1	robbed	
+8b09c198	robbedcabinets	
+802e8e07	robbedcashvalue	
+79f58149	robbedlockboxes	
+555be214	robbedsafes	
+c68d9b9d	robbedsafesunique	
+294bde17	robbedtills	
+891b81ed	robbedtillsunique	
+a3fcc411	robbedvaults	
+06907d0c	robbedvaultsunique	
+f70a8f87	routescompleted	
+3bf7aa25	scold	
+2223a326	screenheight	
+2946182e	screenwidth	
+f7ad66c4	secretscompleted	
+62f052c0	selfdamagereceived	
+7d03fcf4	shadowcreaturesighting	
+a740f858	shootingrangebronzemedals	
+44e36b1d	shootingrangechallengesunlocked	
+b39d03a1	shootingrangecoursesunlocked	
+3568f5fe	shootingrangegoldmedals	
+5f717f1a	shootingrangelocationsunlocked	
+27f23e0f	shootingrangesilvermedals	
+cc1c74f4	shootingrangetotalmedals	
+bac2b791	shots	
+2387f7c1	shotscombat	
+2494118a	sidetaskscompleted	
+f5766408	specialabilityactivenum	
+fdb62852	specialabilityactivetime	
+787d7bee	specialabilitydeactivenum	
+25bbb486	spendvehiclemods	
+be779349	spendvehicles	
+3e05e88b	spendweaponmods	
+a7f4ef5e	spendweapons	
+5f3b331d	stagecompleted	
+42c73302	stagecompletewithhighestgrade	
+0ecb9857	stagescompleted	
+561cf308	stagescompletedwithhighestgrade	
+d7a1767d	started	
+18a68431	stolen	
+a6528e58	stolendestroyed	
+99a5dc9c	stolendrivedistance	
+570a5bd9	stolendriveduration	
+24f4b38d	stolenvehiclesbymethod	
+2ca26a52	stolenvehicletype	
+8f8b4b2d	streakbest	
+7afe7032	studied	
+f3c2e93b	stuntjumpchallengescompleted	
+bc49b00d	stuntsattempted	
+278c5cfb	stuntscompleted	
+656f82ea	stuntsfailed	
+5ed90554	successfulhits	
+d358a521	suicides	
+403de8e8	survivedfreefalls	
+fcc85334	tablecompleted	
+e562f0fa	taskscompleted	
+d971ee40	thirdpersoncamtimems	
+f72929bf	throws	
+0f678e23	time	
+92ddc340	timeaimingdownsights	
+e0555cdd	timedriving	
+60fbb0e3	timeincarjacked	
+42cf676b	timeincombat	
+cfd9cb65	timeinhealthstate	
+b9fe008a	timeinstolen	
+f7ad2a83	timeinstolenorcarjacked	
+4771a1ee	timeinwantedlevel	
+5e5558db	timeinwater	
+9a78dc10	timepass	
+d0a17c70	timescancelled	
+86c74bd6	timescheated	
+6fb7dc51	timescompleted	
+8f831c79	timesentered	
+9859ee21	timespentinslow	
+50cc08d9	timesreloaded	
+42528a8e	timesscored	
+89ed7597	timetraveling	
+2b5d6907	timeused	
+a2038445	tirespoppedbygunshot	
+85715126	totalcaught	
+31c0cec0	totaldamage	
+712fecd6	totaldist	
+623eb74a	totalearnings	
+692ff164	totallost	
+75e82aea	totalmeditations	
+90739940	totalplayinggametimesec	
+fcf37417	totalplayingtimems	
+d3526971	totalprogressmade	
+51871bc9	totaltime	
+6b8c17a2	uniquecaught	
+5c2df7d1	uniquechallengescompleted	
+39e665be	uniqueencounters	
+03708456	uniqueequipmentacquired	
+9a32aa0a	uniquehits	
+b842cfe7	uniquehuntinganimalssold	
+76e7fda9	uniqueitemsfound	
+e07dddc2	uniquemeditations	
+0ef7b377	uniquephotographed	
+2dba991c	uniqueracescompleted	
+6df10691	uniqueracesplayed	
+d70bb3fc	uniqueraceswon	
+44c9b543	uniquestuntscompleted	
+e584afb2	uniqueworkouts	
+19759604	unlocked	
+dc6cb343	valuestolen	
+58418031	vehiclesimpounded	
+b8c33c74	vehiclesincapacitated	
+aca35019	weaponaccuracy	
+7023075a	weaponswitches	
+8c509200	windowsbroken	
+95e6fabe	zonecompleted	
+02076db6		
+09544ec5		
+0b275ac6		
+0e3a164e		
+1558568c		
+2395b4b5		
+29dd3497		
+2f267fd9		
+2fd044fc		
+39bd984e		
+487f1411		
+4a9631c8		
+53ccc733		
+583ca5b2		
+5bf45fbe		
+5e3a0c18		
+6112a557		
+61dddef7		
+68ea5b9f		
+6d8621f6		
+6e19e974		
+73cb6c05		
+7772c949		
+846c4e99		
+85209c63		
+87217f52		
+8c2fc9fc		
+933144c4		
+a53d61fe		
+ab0e57f4		
+b081d810		
+baf4b822		
+cc1794f6		
+cd0f9ad5		
+d00e0ce4		
+d5a6fb7a		
+d65ca49e		
+d7314e14		
+d7c0a41d		
+ecd8759c		
+ed878848		
+ed945a73		
+f9493ff6		
+fc9aa40d		

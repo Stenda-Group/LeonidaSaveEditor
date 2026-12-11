@@ -1,0 +1,1471 @@
+b:accuracy	Accuracy	Précision	Precisión	Precisione	Точность
+b:acquired	Acquired	Obtenus	Obtenidos	Ottenuti	Получено
+b:activity_distance_in	Activity distance	Distance d'activité	Distancia de actividad	Distanza attività	Дистанция активности
+b:ambientdestroyed	Destroyed (ambient)	Détruits (ambiance)	Destruidos (ambiente)	Distrutti (ambiente)	Уничтожено (фон)
+b:attackedby	Attacked by	Attaqué par	Atacado por	Attaccato da	Атакован
+b:attemptedholdups	Attempted holdups	Tentatives de braquage	Atracos intentados	Rapine tentate	Попытки ограбления
+b:attempts	Attempts	Tentatives	Intentos	Tentativi	Попытки
+b:autosaved	Autosaves	Sauvegardes auto	Autoguardados	Salvataggi automatici	Автосохранения
+b:averageaccuracy	Average accuracy	Précision moyenne	Precisión media	Precisione media	Средняя точность
+b:averagespeed	Average speed	Vitesse moyenne	Velocidad media	Velocità media	Средняя скорость
+b:bankmoneymax	Max bank balance	Solde bancaire max.	Saldo bancario máx.	Saldo bancario max	Макс. баланс в банке
+b:bankvaultrobbed	Bank vaults robbed	Chambres fortes braquées	Cámaras acorazadas robadas	Caveau rapinati	Ограблено хранилищ
+b:bestcompletiontime	Best completion time	Meilleur temps	Mejor tiempo	Miglior tempo	Лучшее время прохождения
+b:bestscore	Best score	Meilleur score	Mejor puntuación	Miglior punteggio	Лучший счёт
+b:besttime	Best time	Meilleur temps	Mejor tiempo	Miglior tempo	Лучшее время
+b:biggestcaught	Biggest catch	Plus grosse prise	Captura más grande	Cattura più grande	Крупнейший улов
+b:biggestcaughtid	Biggest catch (ID)	Plus grosse prise (ID)	Captura más grande (ID)	Cattura più grande (ID)	Крупнейший улов (ID)
+b:brokefourthwall	Broke the fourth wall	Quatrième mur brisé	Rompió la cuarta pared	Quarta parete rotta	Сломана четвёртая стена
+b:buffs	Buffs	Bonus	Mejoras	Potenziamenti	Усиления
+b:bullseyes	Bullseyes	Dans le mille	Dianas	Centri perfetti	Попадания в яблочко
+b:busted	Busted	Arrestations	Arrestos	Arresti	Аресты
+b:cabinetswithtopscore	Cabinets with top score	Bornes avec meilleur score	Máquinas con récord	Cabinati con record	Автоматы с рекордом
+b:caloriesconsumed	Calories consumed	Calories consommées	Calorías consumidas	Calorie consumate	Потреблено калорий
+b:carjackings	Carjackings	Carjackings	Robos de vehículos con violencia	Furti d'auto con violenza	Угоны с водителем
+b:cashwon	Cash won	Argent gagné	Dinero ganado	Soldi vinti	Выиграно денег
+b:challengecompleted	Challenge completed	Défi réussi	Desafío completado	Sfida completata	Испытание пройдено
+b:challengecompletedbits	Challenges completed (flags)	Défis réussis (indicateurs)	Desafíos completados (marcas)	Sfide completate (flag)	Пройденные испытания (флаги)
+b:challengescompleted	Challenges completed	Défis réussis	Desafíos completados	Sfide completate	Пройдено испытаний
+b:challengesunlocked	Challenges unlocked	Défis débloqués	Desafíos desbloqueados	Sfide sbloccate	Открыто испытаний
+b:chronoscollected	Chronos collected	Chronos récupérés	Chronos recogidos	Chronos raccolti	Собрано хроносов
+b:completed	Completed	Terminés	Completados	Completati	Завершено
+b:completeinonelifenooptionaltuc	Completed in one life, no optional tasks	Terminé en une vie, sans tâche facultative	Completado en una vida, sin tareas opcionales	Completato in una vita, senza compiti facoltativi	Пройдено за одну жизнь без доп. задач
+b:completepastusingonlypistol	Completed using only a pistol	Terminé au pistolet seul	Completado solo con pistola	Completato solo con la pistola	Пройдено только с пистолетом
+b:completestagedespitekillingalldoes	Stage completed despite killing all does	Étape terminée malgré toutes les biches tuées	Fase completada pese a matar a todas las ciervas	Fase completata nonostante tutte le cerve uccise	Этап пройден, несмотря на убийство всех ланей
+b:completestagewith100percentaccuracy	Stage completed with 100% accuracy	Étape terminée à 100 % de précision	Fase completada con 100 % de precisión	Fase completata con il 100% di precisione	Этап пройден со 100% точностью
+b:completewithin20minutes	Completed within 20 minutes	Terminé en moins de 20 minutes	Completado en menos de 20 minutos	Completato entro 20 minuti	Пройдено за 20 минут
+b:completewithoutfailingpuzzle	Completed without failing a puzzle	Terminé sans rater d'énigme	Completado sin fallar un puzle	Completato senza fallire un enigma	Пройдено без ошибок в головоломке
+b:completionstate	Completion state	État d'avancement	Estado de finalización	Stato di completamento	Состояние прохождения
+b:corecardsunlocked	Core cards unlocked	Cartes de base débloquées	Cartas básicas desbloqueadas	Carte base sbloccate	Открыто базовых карт
+b:cosmetics	Cosmetics	Cosmétiques	Cosméticos	Cosmetici	Косметика
+b:coursecompleted	Course completed	Parcours terminé	Recorrido completado	Percorso completato	Трасса пройдена
+b:cratesdiscovered	Crates discovered	Caisses découvertes	Cajas descubiertas	Casse scoperte	Найдено ящиков
+b:creditseen	Credits seen	Générique vu	Créditos vistos	Titoli di coda visti	Титры просмотрены
+b:currentlevel	Current level	Niveau actuel	Nivel actual	Livello attuale	Текущий уровень
+b:damagedealt	Damage dealt	Dégâts infligés	Daño causado	Danni inflitti	Нанесённый урон
+b:damagereceived	Damage received	Dégâts subis	Daño recibido	Danni subiti	Полученный урон
+b:deaths	Deaths	Morts	Muertes	Morti	Смерти
+b:destroyed	Destroyed	Détruits	Destruidos	Distrutti	Уничтожено
+b:destroyedvehiclesrepaired	Destroyed vehicles repaired	Véhicules détruits réparés	Vehículos destruidos reparados	Veicoli distrutti riparati	Отремонтировано уничтоженного транспорта
+b:diedinmission	Died in mission	Morts en mission	Muertes en misión	Morti in missione	Смерти на заданиях
+b:discoverablesfound	Discoverables found	Découvertes trouvées	Descubrimientos encontrados	Scoperte trovate	Найдено находок
+b:discoveredmapregion	Map regions discovered	Régions découvertes	Regiones descubiertas	Regioni scoperte	Открыто регионов
+b:dismembered	Dismembered	Démembrés	Desmembrados	Smembrati	Расчленено
+b:dist	Distance	Distance	Distancia	Distanza	Расстояние
+b:distdriving	Distance driven	Distance en conduisant	Distancia conduciendo	Distanza alla guida	Пройдено за рулём
+b:distpass	Distance as passenger	Distance en passager	Distancia como pasajero	Distanza da passeggero	Пройдено пассажиром
+b:drawbridgejump	Drawbridge jumps	Sauts de pont-levis	Saltos de puente levadizo	Salti del ponte levatoio	Прыжки через разводной мост
+b:drivebykills	Drive-by kills	Éliminations en voiture	Muertes desde vehículo	Uccisioni dal veicolo	Убийства из машины
+b:driveduration	Drive duration	Durée de conduite	Tiempo de conducción	Durata di guida	Время вождения
+b:droneracesfound	Drone races found	Courses de drone trouvées	Carreras de dron encontradas	Gare di droni trovate	Найдено гонок дронов
+b:droneracesroutescompleted	Drone race routes completed	Parcours de drone terminés	Rutas de dron completadas	Percorsi droni completati	Пройдено маршрутов дронов
+b:earngradebusingonlyrifle	Grade B earned using only a rifle	Note B obtenue au fusil seul	Nota B solo con fusil	Voto B solo con il fucile	Оценка B только с винтовкой
+b:endseen	Ending seen	Fin vue	Final visto	Finale visto	Концовка просмотрена
+b:entereddoortobeyond	Entered the door to beyond	Porte de l'au-delà franchie	Entró en la puerta al más allá	Varcata la porta dell'aldilà	Вход в дверь в потустороннее
+b:evadedwantedlevel	Wanted levels evaded	Recherches semées	Búsquedas evadidas	Ricerche seminate	Уходов от розыска
+b:exitedvehicles	Vehicles exited	Sorties de véhicule	Salidas de vehículo	Uscite dal veicolo	Выходы из транспорта
+b:exploded	Exploded	Explosés	Explotados	Esplosi	Взорвано
+b:explosivedamagehits	Explosive hits	Touches explosives	Impactos explosivos	Colpi esplosivi a segno	Попадания взрывом
+b:explosivedamageshots	Explosive shots	Tirs explosifs	Disparos explosivos	Colpi esplosivi sparati	Взрывные выстрелы
+b:extractions	Extractions	Extractions	Extracciones	Estrazioni	Эвакуации
+b:farthestdist	Farthest distance	Distance max.	Distancia máx.	Distanza max	Макс. расстояние
+b:fastestspeed	Fastest speed	Vitesse max.	Velocidad máx.	Velocità max	Макс. скорость
+b:favoriteheldduration	Favorite (time held)	Favori (durée en main)	Favorito (tiempo empuñado)	Preferito (tempo impugnato)	Любимое (время в руках)
+b:favoriteid	Favorite (ID)	Favori (ID)	Favorito (ID)	Preferito (ID)	Любимое (ID)
+b:favoritekills	Favorite (kills)	Favori (éliminations)	Favorito (muertes)	Preferito (uccisioni)	Любимое (убийства)
+b:favoritelabel	Favorite (label)	Favori (libellé)	Favorito (etiqueta)	Preferito (etichetta)	Любимое (метка)
+b:favoritetime	Favorite (time)	Favori (durée)	Favorito (tiempo)	Preferito (tempo)	Любимое (время)
+b:feed	Fed	Nourris	Alimentados	Nutriti	Покормлено
+b:fenced	Fenced	Revendus au receleur	Vendidos al perista	Ricettati	Сбыто скупщику
+b:firstpersoncamtimems	First-person camera time	Temps en vue subjective	Tiempo en primera persona	Tempo in prima persona	Время от первого лица
+b:firstplacereached	First place reached	Première place atteinte	Primer puesto alcanzado	Primo posto raggiunto	Первое место
+b:found	Found	Trouvés	Encontrados	Trovati	Найдено
+b:fullchallengecompleted	Full challenge completed	Défi complet réussi	Desafío completo superado	Sfida completa superata	Испытание пройдено полностью
+b:furthestkill	Furthest kill	Élimination la plus lointaine	Muerte más lejana	Uccisione più lontana	Самое дальнее убийство
+b:gamescompleted	Games completed	Parties terminées	Partidas completadas	Partite completate	Завершено игр
+b:gameslost	Games lost	Parties perdues	Partidas perdidas	Partite perse	Проиграно игр
+b:gamesstarted	Games started	Parties lancées	Partidas iniciadas	Partite iniziate	Начато игр
+b:gameswithinpar	Games within par	Parties dans le par	Partidas dentro del par	Partite entro il par	Игр в пределах пара
+b:gameswithpartner	Games with partner	Parties avec partenaire	Partidas con compañero	Partite con il partner	Игр с напарником
+b:gameswon	Games won	Parties gagnées	Partidas ganadas	Partite vinte	Выиграно игр
+b:ganglocationcleared	Gang hideout cleared	Repaire de gang nettoyé	Guarida de banda despejada	Covo di gang ripulito	Логово банды зачищено
+b:ganglocationdiscovered	Gang hideout discovered	Repaire de gang découvert	Guarida de banda descubierta	Covo di gang scoperto	Логово банды найдено
+b:ganglocationscleared	Gang hideouts cleared	Repaires de gang nettoyés	Guaridas de banda despejadas	Covi di gang ripuliti	Зачищено логов банд
+b:ganglocationsdiscovered	Gang hideouts discovered	Repaires de gang découverts	Guaridas de banda descubiertas	Covi di gang scoperti	Найдено логов банд
+b:golfcoursescompleted	Golf courses completed	Parcours de golf terminés	Campos de golf completados	Campi da golf completati	Пройдено полей для гольфа
+b:gymequipmentused	Gym equipment used	Appareils de sport utilisés	Aparatos usados	Attrezzi usati	Использовано тренажёров
+b:gymmembershipowned	Gym membership owned	Abonnement de salle	Abono de gimnasio	Abbonamento in palestra	Абонемент в спортзал
+b:gympersonalbest	Gym personal best	Record perso en salle	Récord personal en el gimnasio	Record personale in palestra	Личный рекорд в спортзале
+b:gymused	Gym visits	Séances en salle	Visitas al gimnasio	Visite in palestra	Посещения спортзала
+b:headshots	Headshots	Tirs à la tête	Disparos a la cabeza	Colpi alla testa	Выстрелы в голову
+b:heatcleared	Heat cleared	Recherche levée	Búsqueda eliminada	Ricerca annullata	Розыск снят
+b:heldduration	Time held	Durée en main	Tiempo empuñado	Tempo impugnato	Время в руках
+b:highestcharacterlevel	Highest character level	Niveau de perso max.	Nivel máx. del personaje	Livello max personaggio	Макс. уровень персонажа
+b:highestjump	Highest jump	Saut le plus haut	Salto más alto	Salto più alto	Самый высокий прыжок
+b:highestmedal	Highest medal	Meilleure médaille	Mejor medalla	Medaglia migliore	Лучшая медаль
+b:hits	Hits	Touches	Impactos	Colpi a segno	Попадания
+b:hitsmission	Hits (missions)	Touches (missions)	Impactos (misiones)	Colpi a segno (missioni)	Попадания (задания)
+b:hitspeds	Pedestrians hit	Piétons touchés	Peatones alcanzados	Pedoni colpiti	Попаданий по прохожим
+b:hitspedsvehicles	Pedestrians run over	Piétons percutés	Peatones atropellados	Pedoni investiti	Сбито прохожих
+b:hitsreceived	Hits received	Touches reçues	Impactos recibidos	Colpi subiti	Полученные попадания
+b:holdupcash	Holdup cash	Butin des braquages	Botín de atracos	Bottino delle rapine	Добыча с ограблений
+b:holdups	Holdups	Braquages	Atracos	Rapine	Ограбления
+b:holesinone	Holes in one	Trous en un	Hoyos en uno	Buche in uno	Лунки с одного удара
+b:hoopfound	Hoops found	Paniers trouvés	Canastas encontradas	Canestri trovati	Найдено колец
+b:hoopscored	Hoops scored	Paniers marqués	Canastas anotadas	Canestri segnati	Забито в кольцо
+b:hotwired	Hotwired	Démarrés aux fils	Puenteados	Avviati coi fili	Заведено без ключа
+b:huntinganimalssold	Hunted animals sold	Animaux chassés vendus	Animales cazados vendidos	Animali cacciati venduti	Продано добычи
+b:huntingcashcollected	Hunting cash earned	Gains de chasse	Dinero de caza	Guadagni di caccia	Доход от охоты
+b:huntingmostsoldanimalspecies	Most sold species	Espèce la plus vendue	Especie más vendida	Specie più venduta	Самый продаваемый вид
+b:huntingsetscompleted	Hunting sets completed	Collections de chasse terminées	Colecciones de caza completadas	Collezioni di caccia completate	Собрано охотничьих наборов
+b:incapacitations	Incapacitations	Neutralisations	Incapacitaciones	Neutralizzazioni	Обезвреживания
+b:kills	Kills	Éliminations	Muertes	Uccisioni	Убийства
+b:killsknockoutsorincapacitations	Kills, KOs or incapacitations	Éliminations, K.-O. ou neutralisations	Muertes, KO o incapacitaciones	Uccisioni, KO o neutralizzazioni	Убийства, нокауты или обезвреживания
+b:killsorknockouts	Kills or KOs	Éliminations ou K.-O.	Muertes o KO	Uccisioni o KO	Убийства или нокауты
+b:killspree	Killing spree	Série d'éliminations	Racha de muertes	Serie di uccisioni	Серия убийств
+b:kitcollected	Kit collected	Kit récupéré	Kit recogido	Kit raccolto	Набор собран
+b:kitscollected	Kits collected	Kits récupérés	Kits recogidos	Kit raccolti	Собрано наборов
+b:knockouts	Knockouts	K.-O.	KO	KO	Нокауты
+b:largeaccidents	Major crashes	Gros accidents	Accidentes graves	Incidenti gravi	Крупные аварии
+b:lastconsumed	Last consumed	Dernière conso.	Último consumo	Ultimo consumo	Последнее употребление
+b:lastdrivendate	Last driven	Dernière conduite	Última conducción	Ultima guida	Последняя поездка
+b:lastmissionname	Last mission	Dernière mission	Última misión	Ultima missione	Последнее задание
+b:leastfavoritestation	Least favorite station	Station la moins écoutée	Emisora menos favorita	Stazione meno amata	Нелюбимая радиостанция
+b:lifetimeheatareaduration	Total time in search area	Temps total en zone de recherche	Tiempo total en zona de búsqueda	Tempo totale in zona di ricerca	Всего в зоне поиска
+b:lifetimeheatduration	Total time wanted	Temps total recherché	Tiempo total buscado	Tempo totale da ricercato	Всего в розыске
+b:lifetimemoneyearned	Total money earned	Argent gagné (total)	Dinero ganado (total)	Soldi guadagnati (totale)	Всего заработано
+b:lifetimemoneylost	Total money lost	Argent perdu (total)	Dinero perdido (total)	Soldi persi (totale)	Всего потеряно денег
+b:lifetimemoneyrecovered	Total money recovered	Argent récupéré (total)	Dinero recuperado (total)	Soldi recuperati (totale)	Всего возвращено
+b:lifetimemoneyspent	Total money spent	Argent dépensé (total)	Dinero gastado (total)	Soldi spesi (totale)	Всего потрачено
+b:litonfire	Set on fire	Incendiés	Incendiados	Dati alle fiamme	Подожжено
+b:loadoutduration	Time in loadout	Durée dans l'équipement	Tiempo en el equipamiento	Tempo nell'equipaggiamento	Время в снаряжении
+b:longestdist	Longest distance	Plus longue distance	Distancia más larga	Distanza più lunga	Наибольшее расстояние
+b:longestdrive	Longest drive	Plus long trajet	Trayecto más largo	Viaggio più lungo	Самая долгая поездка
+b:longestplayingtimems	Longest session	Plus longue session	Sesión más larga	Sessione più lunga	Самая долгая сессия
+b:longestskydive	Longest skydive	Plus longue chute libre	Caída libre más larga	Caduta libera più lunga	Самый долгий прыжок с парашютом
+b:longestsurvivedfreefall	Longest survived fall	Plus longue chute survécue	Caída más larga superada	Caduta più lunga superata	Самое долгое выжившее падение
+b:longestsurvivedfreefallfromejection	Longest survived fall after ejection	Plus longue chute survécue après éjection	Caída más larga tras salir despedido	Caduta più lunga dopo essere stato sbalzato	Самое долгое падение после вылета
+b:longesttime	Longest time	Plus longue durée	Tiempo más largo	Tempo più lungo	Наибольшее время
+b:longesttimeinwantedlevel	Longest time wanted	Plus longue recherche	Búsqueda más larga	Ricerca più lunga	Самый долгий розыск
+b:looted	Looted	Fouillés	Saqueados	Saccheggiati	Обыскано
+b:manualsaved	Manual saves	Sauvegardes manuelles	Guardados manuales	Salvataggi manuali	Ручные сохранения
+b:maxairtime	Max air time	Temps en l'air max.	Tiempo en el aire máx.	Tempo in aria max	Макс. время в воздухе
+b:meditatedatspot	Meditated at spot	Méditation sur le lieu	Meditó en el lugar	Meditato sul posto	Медитация на месте
+b:meleecounters	Melee counters	Contres au corps à corps	Contraataques cuerpo a cuerpo	Contrattacchi corpo a corpo	Контрудары в ближнем бою
+b:minorityreport	Minority report	Minority Report	Minority Report	Minority Report	Особое мнение
+b:misses	Misses	Tirs ratés	Fallos	Colpi mancati	Промахи
+b:moneyownednow	Money owned	Argent possédé	Dinero actual	Soldi posseduti	Деньги сейчас
+b:moneyownednowbank	Money in bank	Argent en banque	Dinero en el banco	Soldi in banca	Деньги в банке
+b:moneyownednowpocket	Money in pocket	Argent en poche	Dinero en el bolsillo	Soldi in tasca	Деньги в кармане
+b:moneyownednowsavings	Money in savings	Argent épargné	Dinero ahorrado	Soldi risparmiati	Деньги на сбережениях
+b:moneyownednowstash	Money in stash	Argent planqué	Dinero escondido	Soldi nascosti	Деньги в тайнике
+b:mostfavoritestation	Favorite station	Station préférée	Emisora favorita	Stazione preferita	Любимая радиостанция
+b:mostflips	Most flips	Plus de saltos	Más volteretas	Più capriole	Больше всего переворотов
+b:mostflipsinonejump	Most flips in one jump	Plus de saltos en un saut	Más volteretas en un salto	Più capriole in un salto	Больше всего сальто за прыжок
+b:mostheightgained	Most height gained	Plus grande hauteur	Mayor altura ganada	Maggiore altezza raggiunta	Наибольший набор высоты
+b:mostrolls	Most rolls	Plus de tonneaux	Más giros	Più avvitamenti	Больше всего бочек
+b:mostspinsinonejump	Most spins in one jump	Plus de vrilles en un saut	Más giros en un salto	Più rotazioni in un salto	Больше всего вращений за прыжок
+b:nearmisses	Near misses	Frôlements	Roces	Sfiorate	Почти столкновения
+b:notebookpagediscovered	Notebook pages found	Pages de carnet trouvées	Páginas de cuaderno halladas	Pagine del taccuino trovate	Найдено страниц блокнота
+b:numarcadegametypescompleted	Arcade game types completed	Types de jeux d'arcade terminés	Tipos de arcade completados	Tipi di arcade completati	Пройдено типов аркад
+b:numarcadegametypesstarted	Arcade game types started	Types de jeux d'arcade lancés	Tipos de arcade iniciados	Tipi di arcade iniziati	Начато типов аркад
+b:numbercrashes	Crashes	Accidents	Choques	Incidenti	Аварии
+b:numcollected	Collected	Collectés	Recogidos	Raccolti	Собрано
+b:numcompleted	Completed	Terminés	Completados	Completati	Завершено
+b:numconsumed	Times consumed	Fois consommé	Veces consumido	Volte consumato	Употреблено раз
+b:numfound	Found	Trouvés	Encontrados	Trovati	Найдено
+b:numgoldmedals	Gold medals	Médailles d'or	Medallas de oro	Medaglie d'oro	Золотые медали
+b:numitemsimpounded	Items impounded	Objets confisqués	Objetos confiscados	Oggetti sequestrati	Конфисковано предметов
+b:numitemslost	Items lost	Objets perdus	Objetos perdidos	Oggetti persi	Потеряно предметов
+b:numitemsrecovered	Items recovered	Objets récupérés	Objetos recuperados	Oggetti recuperati	Возвращено предметов
+b:numleveldowns	Levels lost	Niveaux perdus	Niveles perdidos	Livelli persi	Потеряно уровней
+b:numlevelups	Levels gained	Niveaux gagnés	Niveles ganados	Livelli guadagnati	Получено уровней
+b:nummessagesinabottlefound	Messages in a bottle found	Bouteilles à la mer trouvées	Mensajes en una botella hallados	Messaggi in bottiglia trovati	Найдено посланий в бутылках
+b:nummods	Mods	Modifications	Modificaciones	Modifiche	Модификации
+b:numnegativetemperamentevents	Negative mood events	Réactions négatives	Reacciones negativas	Reazioni negative	Негативные реакции
+b:numownedpurchased	Owned (purchased)	Possédés (achetés)	En propiedad (comprados)	Posseduti (acquistati)	В собственности (куплено)
+b:numpartneractivities	Partner activities	Activités avec partenaire	Actividades con compañero	Attività col partner	Занятия с напарником
+b:numpickedup	Picked up	Ramassés	Recogidos	Raccolti	Подобрано
+b:numpositivetemperamentevents	Positive mood events	Réactions positives	Reacciones positivas	Reazioni positive	Позитивные реакции
+b:numpurchased	Purchased	Achetés	Comprados	Acquistati	Куплено
+b:numrampages	Rampages	Carnages	Masacres	Stragi	Бойни
+b:numsold	Sold	Vendus	Vendidos	Venduti	Продано
+b:numtimescompleted	Times completed	Fois terminé	Veces completado	Volte completato	Пройдено раз
+b:numtimesused	Times used	Fois utilisé	Veces usado	Volte usato	Использовано раз
+b:numused	Used	Utilisés	Usados	Usati	Использовано
+b:numvisits	Visits	Visites	Visitas	Visite	Посещения
+b:numworkouts	Workouts	Séances	Entrenamientos	Allenamenti	Тренировки
+b:numworkoutscompleted	Workouts completed	Séances terminées	Entrenamientos completados	Allenamenti completati	Завершено тренировок
+b:obsidiancardsunlocked	Obsidian cards unlocked	Cartes obsidienne débloquées	Cartas de obsidiana desbloqueadas	Carte ossidiana sbloccate	Открыто обсидиановых карт
+b:opponentsdefeated	Opponents defeated	Adversaires vaincus	Rivales derrotados	Avversari sconfitti	Побеждено соперников
+b:overpowers	Overpowered	Maîtrisés	Reducidos	Sopraffatti	Обезврежено голыми руками
+b:owneddestroyed	Owned, destroyed	Possédés détruits	Propios destruidos	Posseduti distrutti	Своих уничтожено
+b:owneddrivedistance	Owned, distance driven	Possédés, distance parcourue	Propios, distancia recorrida	Posseduti, distanza percorsa	Свои, пробег
+b:owneddriveduration	Owned, drive time	Possédés, durée de conduite	Propios, tiempo de conducción	Posseduti, durata di guida	Свои, время вождения
+b:ownednow	Currently owned	Possédés actuellement	En propiedad actualmente	Posseduti attualmente	Во владении сейчас
+b:ownedpurchased	Owned, purchased	Possédés, achetés	Propios, comprados	Posseduti, acquistati	Своих куплено
+b:ownedstolen	Owned, stolen	Possédés, volés	Propios, robados	Posseduti, rubati	Своих угнано
+b:parachutedeployed	Parachutes deployed	Parachutes ouverts	Paracaídas abiertos	Paracadute aperti	Раскрыто парашютов
+b:partimecompleted	Par time beaten	Temps de référence battu	Tiempo par superado	Tempo par battuto	Контрольное время побито
+b:partimescompleted	Par times beaten	Temps de référence battus	Tiempos par superados	Tempi par battuti	Побито контрольных времён
+b:pat	Petted	Caresses	Caricias	Carezze	Поглажено
+b:paynsprayed	Pay 'n' Spray visits	Passages au Pay 'n' Spray	Visitas a Pay 'n' Spray	Visite al Pay 'n' Spray	Визиты в Pay 'n' Spray
+b:photographed	Photographed	Photographiés	Fotografiados	Fotografati	Сфотографировано
+b:pickedup	Picked up	Ramassés	Recogidos	Raccolti	Подобрано
+b:planelandings	Plane landings	Atterrissages	Aterrizajes	Atterraggi	Посадки самолёта
+b:points	Points	Points	Puntos	Punti	Очки
+b:praised	Praised	Félicités	Elogiados	Lodati	Похвалено
+b:propertiesowned	Properties owned	Propriétés possédées	Propiedades en posesión	Proprietà possedute	Владения
+b:purchased	Purchased	Achetés	Comprados	Acquistati	Куплено
+b:puzzlescompleted	Puzzles completed	Énigmes résolues	Puzles completados	Enigmi completati	Решено головоломок
+b:puzzlesolved	Puzzle solved	Énigme résolue	Puzle resuelto	Enigma risolto	Головоломка решена
+b:racescompleted	Races completed	Courses terminées	Carreras completadas	Gare completate	Пройдено гонок
+b:raceslost	Races lost	Courses perdues	Carreras perdidas	Gare perse	Проиграно гонок
+b:racesplayed	Races played	Courses disputées	Carreras disputadas	Gare disputate	Сыграно гонок
+b:raceswon	Races won	Courses gagnées	Carreras ganadas	Gare vinte	Выиграно гонок
+b:rank	Rank	Rang	Rango	Grado	Ранг
+b:reachdatavaultandreturntoslums	Reached the data vault and returned to the slums	Coffre de données atteint, retour aux taudis	Llegó a la cámara de datos y volvió a los suburbios	Raggiunto il caveau dati e tornato ai bassifondi	Добрался до хранилища данных и вернулся в трущобы
+b:reachedwantedlevel	Wanted level reached	Niveau de recherche atteint	Nivel de búsqueda alcanzado	Livello di ricerca raggiunto	Достигнут уровень розыска
+b:recentscore	Recent score	Score récent	Puntuación reciente	Punteggio recente	Недавний счёт
+b:recognitionlost	Recognition lost	Reconnaissance perdue	Reconocimiento perdido	Riconoscimento perso	Узнавание потеряно
+b:repickedup	Picked up again	Ramassés à nouveau	Recogidos de nuevo	Raccolti di nuovo	Подобрано повторно
+b:robbed	Robbed	Braqués	Robados	Rapinati	Ограблено
+b:robbedcabinets	Cabinets robbed	Vitrines braquées	Vitrinas robadas	Vetrine rapinate	Ограблено витрин
+b:robbedcashvalue	Cash stolen	Argent volé	Dinero robado	Soldi rubati	Украдено денег
+b:robbedlockboxes	Lockboxes robbed	Coffrets braqués	Cajas de seguridad robadas	Cassette di sicurezza rapinate	Ограблено сейфовых ящиков
+b:robbedsafes	Safes robbed	Coffres-forts braqués	Cajas fuertes robadas	Casseforti rapinate	Ограблено сейфов
+b:robbedsafesunique	Unique safes robbed	Coffres-forts uniques braqués	Cajas fuertes únicas robadas	Casseforti uniche rapinate	Ограблено разных сейфов
+b:robbedtills	Tills robbed	Caisses braquées	Cajas registradoras robadas	Casse rapinate	Ограблено касс
+b:robbedtillsunique	Unique tills robbed	Caisses uniques braquées	Cajas registradoras únicas robadas	Casse uniche rapinate	Ограблено разных касс
+b:robbedvaults	Vaults robbed	Chambres fortes braquées	Cámaras acorazadas robadas	Caveau rapinati	Ограблено хранилищ
+b:robbedvaultsunique	Unique vaults robbed	Chambres fortes uniques braquées	Cámaras acorazadas únicas robadas	Caveau unici rapinati	Ограблено разных хранилищ
+b:routescompleted	Routes completed	Itinéraires terminés	Rutas completadas	Percorsi completati	Пройдено маршрутов
+b:scold	Scolded	Grondés	Regañados	Sgridati	Отругано
+b:screenheight	Screen height	Hauteur d'écran	Altura de pantalla	Altezza schermo	Высота экрана
+b:screenwidth	Screen width	Largeur d'écran	Anchura de pantalla	Larghezza schermo	Ширина экрана
+b:secretscompleted	Secrets completed	Secrets trouvés	Secretos completados	Segreti completati	Найдено секретов
+b:selfdamagereceived	Self-inflicted damage	Dégâts auto-infligés	Daño autoinfligido	Danni autoinflitti	Урон себе
+b:shadowcreaturesighting	Shadow creature sightings	Créatures de l'ombre aperçues	Avistamientos de criaturas sombrías	Avvistamenti di creature d'ombra	Встречи с теневыми существами
+b:shootingrangebronzemedals	Shooting range bronze medals	Stand de tir, médailles de bronze	Galería de tiro, medallas de bronce	Poligono, medaglie di bronzo	Тир, бронзовые медали
+b:shootingrangechallengesunlocked	Shooting range challenges unlocked	Stand de tir, défis débloqués	Galería de tiro, desafíos desbloqueados	Poligono, sfide sbloccate	Тир, открыто испытаний
+b:shootingrangecoursesunlocked	Shooting range courses unlocked	Stand de tir, parcours débloqués	Galería de tiro, recorridos desbloqueados	Poligono, percorsi sbloccati	Тир, открыто трасс
+b:shootingrangegoldmedals	Shooting range gold medals	Stand de tir, médailles d'or	Galería de tiro, medallas de oro	Poligono, medaglie d'oro	Тир, золотые медали
+b:shootingrangelocationsunlocked	Shooting ranges unlocked	Stands de tir débloqués	Galerías de tiro desbloqueadas	Poligoni sbloccati	Открыто тиров
+b:shootingrangesilvermedals	Shooting range silver medals	Stand de tir, médailles d'argent	Galería de tiro, medallas de plata	Poligono, medaglie d'argento	Тир, серебряные медали
+b:shootingrangetotalmedals	Shooting range medals (total)	Stand de tir, médailles (total)	Galería de tiro, medallas (total)	Poligono, medaglie (totale)	Тир, всего медалей
+b:shots	Shots	Tirs	Disparos	Colpi sparati	Выстрелы
+b:shotscombat	Shots in combat	Tirs en combat	Disparos en combate	Colpi in combattimento	Выстрелы в бою
+b:sidetaskscompleted	Side tasks completed	Tâches annexes terminées	Tareas secundarias completadas	Compiti secondari completati	Выполнено побочных задач
+b:specialabilityactivenum	Special ability activations	Activations de capacité spéciale	Activaciones de habilidad especial	Attivazioni abilità speciale	Активации особой способности
+b:specialabilityactivetime	Special ability time	Durée de capacité spéciale	Tiempo de habilidad especial	Durata abilità speciale	Время особой способности
+b:specialabilitydeactivenum	Special ability deactivations	Désactivations de capacité spéciale	Desactivaciones de habilidad especial	Disattivazioni abilità speciale	Отключения особой способности
+b:spendvehiclemods	Spent on vehicle mods	Dépensé en modifs de véhicule	Gastado en mejoras de vehículos	Speso in modifiche veicoli	Потрачено на тюнинг
+b:spendvehicles	Spent on vehicles	Dépensé en véhicules	Gastado en vehículos	Speso in veicoli	Потрачено на транспорт
+b:spendweaponmods	Spent on weapon mods	Dépensé en modifs d'arme	Gastado en mejoras de armas	Speso in modifiche armi	Потрачено на модификации оружия
+b:spendweapons	Spent on weapons	Dépensé en armes	Gastado en armas	Speso in armi	Потрачено на оружие
+b:stagecompleted	Stage completed	Étape terminée	Fase completada	Fase completata	Этап пройден
+b:stagecompletewithhighestgrade	Stage completed with top grade	Étape terminée avec la meilleure note	Fase completada con la mejor nota	Fase completata col voto massimo	Этап пройден на высшую оценку
+b:stagescompleted	Stages completed	Étapes terminées	Fases completadas	Fasi completate	Пройдено этапов
+b:stagescompletedwithhighestgrade	Stages completed with top grade	Étapes terminées avec la meilleure note	Fases completadas con la mejor nota	Fasi completate col voto massimo	Этапов на высшую оценку
+b:started	Started	Lancés	Iniciados	Iniziati	Начато
+b:stolen	Stolen	Volés	Robados	Rubati	Украдено
+b:stolendestroyed	Stolen, destroyed	Volés détruits	Robados destruidos	Rubati distrutti	Угнанных уничтожено
+b:stolendrivedistance	Stolen, distance driven	Volés, distance parcourue	Robados, distancia recorrida	Rubati, distanza percorsa	Угнанные, пробег
+b:stolendriveduration	Stolen, drive time	Volés, durée de conduite	Robados, tiempo de conducción	Rubati, durata di guida	Угнанные, время вождения
+b:stolenvehiclesbymethod	Vehicles stolen by method	Véhicules volés par méthode	Vehículos robados por método	Veicoli rubati per metodo	Угнано по способу
+b:stolenvehicletype	Stolen vehicle type	Type de véhicule volé	Tipo de vehículo robado	Tipo di veicolo rubato	Тип угнанного транспорта
+b:streakbest	Best streak	Meilleure série	Mejor racha	Serie migliore	Лучшая серия
+b:studied	Studied	Étudiés	Estudiados	Studiati	Изучено
+b:stuntjumpchallengescompleted	Stunt jump challenges completed	Défis de sauts cascades réussis	Desafíos de saltos acrobáticos completados	Sfide di salti acrobatici completate	Пройдено испытаний трюковых прыжков
+b:stuntsattempted	Stunts attempted	Cascades tentées	Acrobacias intentadas	Acrobazie tentate	Попыток трюков
+b:stuntscompleted	Stunts completed	Cascades réussies	Acrobacias completadas	Acrobazie riuscite	Выполнено трюков
+b:stuntsfailed	Stunts failed	Cascades ratées	Acrobacias fallidas	Acrobazie fallite	Проваленных трюков
+b:successfulhits	Successful hits	Touches réussies	Impactos acertados	Colpi riusciti	Успешные попадания
+b:suicides	Suicides	Suicides	Suicidios	Suicidi	Самоубийства
+b:survivedfreefalls	Falls survived	Chutes survécues	Caídas superadas	Cadute superate	Пережито падений
+b:tablecompleted	Table completed	Table terminée	Mesa completada	Tavolo completato	Стол пройден
+b:taskscompleted	Tasks completed	Tâches terminées	Tareas completadas	Compiti completati	Выполнено задач
+b:thirdpersoncamtimems	Third-person camera time	Temps en vue à la 3e personne	Tiempo en tercera persona	Tempo in terza persona	Время от третьего лица
+b:throws	Throws	Lancers	Lanzamientos	Lanci	Броски
+b:time	Time	Durée	Tiempo	Tempo	Время
+b:timeaimingdownsights	Time aiming down sights	Temps en visée	Tiempo apuntando	Tempo in mira	Время прицеливания
+b:timedriving	Time driving	Temps au volant	Tiempo conduciendo	Tempo alla guida	Время за рулём
+b:timeincarjacked	Time in carjacked vehicles	Temps en véhicule braqué	Tiempo en vehículos robados con violencia	Tempo in veicoli rubati con violenza	Время в отнятом транспорте
+b:timeincombat	Time in combat	Temps en combat	Tiempo en combate	Tempo in combattimento	Время в бою
+b:timeinhealthstate	Time in health state	Temps par état de santé	Tiempo por estado de salud	Tempo per stato di salute	Время в состоянии здоровья
+b:timeinstolen	Time in stolen vehicles	Temps en véhicule volé	Tiempo en vehículos robados	Tempo in veicoli rubati	Время в угнанном транспорте
+b:timeinstolenorcarjacked	Time in stolen or carjacked vehicles	Temps en véhicule volé ou braqué	Tiempo en vehículos robados o asaltados	Tempo in veicoli rubati o sottratti	Время в угнанном или отнятом транспорте
+b:timeinwantedlevel	Time wanted	Temps recherché	Tiempo buscado	Tempo da ricercato	Время в розыске
+b:timeinwater	Time in water	Temps dans l'eau	Tiempo en el agua	Tempo in acqua	Время в воде
+b:timepass	Time as passenger	Temps en passager	Tiempo como pasajero	Tempo da passeggero	Время пассажиром
+b:timescancelled	Times cancelled	Fois annulé	Veces cancelado	Volte annullato	Отменено раз
+b:timescheated	Times cheated	Fois triché	Veces con trucos	Volte barato	Читов использовано
+b:timescompleted	Times completed	Fois terminé	Veces completado	Volte completato	Пройдено раз
+b:timesentered	Times entered	Fois entré	Veces entrado	Volte entrato	Входов
+b:timespentinslow	Time in slow motion	Temps au ralenti	Tiempo a cámara lenta	Tempo al rallentatore	Время в замедлении
+b:timesreloaded	Reloads	Rechargements	Recargas	Ricariche	Перезарядки
+b:timesscored	Times scored	Fois marqué	Veces anotado	Volte segnato	Забито раз
+b:timetraveling	Travel time	Temps de trajet	Tiempo de viaje	Tempo di viaggio	Время в пути
+b:timeused	Time used	Durée d'utilisation	Tiempo de uso	Tempo di utilizzo	Время использования
+b:tirespoppedbygunshot	Tires shot out	Pneus crevés par balle	Neumáticos reventados a tiros	Pneumatici forati a colpi	Прострелено шин
+b:totalcaught	Total caught	Prises (total)	Capturas (total)	Catture (totale)	Всего поймано
+b:totaldamage	Total damage	Dégâts (total)	Daño total	Danni totali	Общий урон
+b:totaldist	Total distance	Distance totale	Distancia total	Distanza totale	Общее расстояние
+b:totalearnings	Total earnings	Gains totaux	Ganancias totales	Guadagni totali	Общий доход
+b:totallost	Total lost	Pertes totales	Pérdidas totales	Perdite totali	Всего потеряно
+b:totalmeditations	Total meditations	Méditations (total)	Meditaciones (total)	Meditazioni (totale)	Всего медитаций
+b:totalplayinggametimesec	Total in-game clock time	Temps total (horloge du jeu)	Tiempo total (reloj del juego)	Tempo totale (orologio di gioco)	Всего игрового времени
+b:totalplayingtimems	Total play time	Temps de jeu total	Tiempo de juego total	Tempo di gioco totale	Общее время игры
+b:totalprogressmade	Total progress	Progression totale	Progreso total	Progresso totale	Общий прогресс
+b:totaltime	Total time	Durée totale	Tiempo total	Tempo totale	Общее время
+b:uniquecaught	Unique catches	Prises uniques	Capturas únicas	Catture uniche	Уникальных уловов
+b:uniquechallengescompleted	Unique challenges completed	Défis uniques réussis	Desafíos únicos completados	Sfide uniche completate	Пройдено разных испытаний
+b:uniqueencounters	Unique encounters	Rencontres uniques	Encuentros únicos	Incontri unici	Уникальные встречи
+b:uniqueequipmentacquired	Unique equipment acquired	Équipements uniques obtenus	Equipo único obtenido	Equipaggiamento unico ottenuto	Получено уникального снаряжения
+b:uniquehits	Unique hits	Touches uniques	Impactos únicos	Colpi unici	Уникальные попадания
+b:uniquehuntinganimalssold	Unique species sold	Espèces uniques vendues	Especies únicas vendidas	Specie uniche vendute	Продано разных видов
+b:uniqueitemsfound	Unique items found	Objets uniques trouvés	Objetos únicos encontrados	Oggetti unici trovati	Найдено уникальных предметов
+b:uniquemeditations	Unique meditations	Méditations uniques	Meditaciones únicas	Meditazioni uniche	Уникальные медитации
+b:uniquephotographed	Unique photographed	Uniques photographiés	Únicos fotografiados	Unici fotografati	Уникальных снимков
+b:uniqueracescompleted	Unique races completed	Courses uniques terminées	Carreras únicas completadas	Gare uniche completate	Пройдено разных гонок
+b:uniqueracesplayed	Unique races played	Courses uniques disputées	Carreras únicas disputadas	Gare uniche disputate	Сыграно разных гонок
+b:uniqueraceswon	Unique races won	Courses uniques gagnées	Carreras únicas ganadas	Gare uniche vinte	Выиграно разных гонок
+b:uniquestuntscompleted	Unique stunts completed	Cascades uniques réussies	Acrobacias únicas completadas	Acrobazie uniche riuscite	Выполнено разных трюков
+b:uniqueworkouts	Unique workouts	Séances uniques	Entrenamientos únicos	Allenamenti unici	Разных тренировок
+b:unlocked	Unlocked	Débloqués	Desbloqueados	Sbloccati	Открыто
+b:valuestolen	Value stolen	Valeur volée	Valor robado	Valore rubato	Стоимость украденного
+b:vehiclesimpounded	Vehicles impounded	Véhicules mis en fourrière	Vehículos incautados	Veicoli sequestrati	Транспорта на штрафстоянке
+b:vehiclesincapacitated	Vehicles disabled	Véhicules immobilisés	Vehículos inutilizados	Veicoli messi fuori uso	Обездвижено транспорта
+b:weaponaccuracy	Weapon accuracy	Précision de l'arme	Precisión del arma	Precisione dell'arma	Точность оружия
+b:weaponswitches	Weapon switches	Changements d'arme	Cambios de arma	Cambi d'arma	Смены оружия
+b:windowsbroken	Windows broken	Vitres brisées	Ventanas rotas	Finestrini rotti	Разбито окон
+b:zonecompleted	Zone completed	Zone terminée	Zona completada	Zona completata	Зона пройдена
+s:accomplice	Accomplice	Complice	Cómplice	Complice	Сообщник
+s:activities	Activities	Activités	Actividades	Attività	Занятия
+s:adrenaline	Adrenaline	Adrénaline	Adrenalina	Adrenalina	Адреналин
+s:advanced	Advanced	Avancé	Avanzado	Avanzato	Продвинутый
+s:aichi	Aichi	Aichi	Aichi	Aichi	Aichi
+s:aircraft	Aircraft	Aéronefs	Aeronaves	Aeromobili	Воздушный транспорт
+s:ajax	Ajax	Ajax	Ajax	Ajax	Ajax
+s:albany	Albany	Albany	Albany	Albany	Albany
+s:albino american alligator	Albino American Alligator	Alligator d'Amérique albinos	Aligátor americano albino	Alligatore americano albino	Миссисипский аллигатор-альбинос
+s:albino spectacled caiman	Albino Spectacled Caiman	Caïman à lunettes albinos	Caimán de anteojos albino	Caimano dagli occhiali albino	Очковый кайман-альбинос
+s:alcohol	Alcohol	Alcool	Alcohol	Alcol	Алкоголь
+s:alcoholicdrink	Alcoholic drink	Boisson alcoolisée	Bebida alcohólica	Bevanda alcolica	Алкогольный напиток
+s:allcriminals	All criminals	Tous les criminels	Todos los criminales	Tutti i criminali	Все преступники
+s:allgangs	All gangs	Tous les gangs	Todas las bandas	Tutte le gang	Все банды
+s:allsets	All sets	Toutes les collections	Todas las colecciones	Tutte le collezioni	Все наборы
+s:alpine goat	Alpine Goat	Chèvre alpine	Cabra alpina	Capra alpina	Альпийская коза
+s:ambrosiaambienttimetrial	Ambrosia time trial	Contre-la-montre d'Ambrosia	Contrarreloj de Ambrosia	Cronometro di Ambrosia	Гонка на время, Ambrosia
+s:ambrosiagroup	Ambrosia group	Groupe d'Ambrosia	Grupo de Ambrosia	Gruppo di Ambrosia	Группа Ambrosia
+s:american alligator	American Alligator	Alligator d'Amérique	Aligátor americano	Alligatore americano	Миссисипский аллигатор
+s:american anhinga	American Anhinga	Anhinga d'Amérique	Anhinga americana	Anhinga americana	Американская змеешейка
+s:american barn owl	American Barn Owl	Effraie d'Amérique	Lechuza común americana	Barbagianni americano	Американская сипуха
+s:american black bear	American Black Bear	Ours noir	Oso negro americano	Orso nero americano	Барибал
+s:american bullfrog	American Bullfrog	Grenouille-taureau	Rana toro americana	Rana toro americana	Американская лягушка-бык
+s:american crocodile	American Crocodile	Crocodile américain	Cocodrilo americano	Coccodrillo americano	Острорылый крокодил
+s:american crow	American Crow	Corneille d'Amérique	Cuervo americano	Cornacchia americana	Американская ворона
+s:american eel	American Eel	Anguille d'Amérique	Anguila americana	Anguilla americana	Американский угорь
+s:american flamingo	American Flamingo	Flamant des Caraïbes	Flamenco del Caribe	Fenicottero dei Caraibi	Красный фламинго
+s:american foxhound	American Foxhound	Foxhound américain	Foxhound americano	Foxhound americano	Американский фоксхаунд
+s:american goldfinch	American Goldfinch	Chardonneret jaune	Jilguero americano	Cardellino americano	Американский чиж
+s:american pekin duck	American Pekin Duck	Canard de Pékin	Pato Pekín	Anatra di Pechino	Пекинская утка
+s:american pit bull terrier	American Pit Bull Terrier	American Pit Bull Terrier	Pit bull terrier americano	American Pit Bull Terrier	Американский питбультерьер
+s:american quarter horse	American Quarter Horse	Quarter Horse	Caballo cuarto de milla	Quarter Horse	Квотерхорс
+s:american robin	American Robin	Merle d'Amérique	Petirrojo americano	Tordo americano	Странствующий дрозд
+s:american shorthair	American Shorthair	Américain à poil court	Americano de pelo corto	American Shorthair	Американская короткошёрстная кошка
+s:american white ibis	American White Ibis	Ibis blanc	Ibis blanco americano	Ibis bianco americano	Белый ибис
+s:american white pelican	American White Pelican	Pélican d'Amérique	Pelícano blanco americano	Pellicano bianco americano	Американский белый пеликан
+s:american yorkshire pig	American Yorkshire Pig	Porc Yorkshire américain	Cerdo Yorkshire americano	Maiale Yorkshire americano	Американская йоркширская свинья
+s:amloco	Amloco	Amloco	Amloco	Amloco	Amloco
+s:ammo	Ammo	Munitions	Munición	Munizioni	Боеприпасы
+s:ammo_launched_grenade	Grenade launcher ammo	Grenades de lance-grenades	Granadas de lanzagranadas	Granate per lanciagranate	Гранаты для гранатомёта
+s:ammo_launched_grenade_smoke	Smoke grenade launcher ammo	Grenades fumigènes de lance-grenades	Granadas de humo de lanzagranadas	Granate fumogene per lanciagranate	Дымовые гранаты для гранатомёта
+s:ammo_launched_homing	Homing missiles	Missiles à tête chercheuse	Misiles teledirigidos	Missili a ricerca	Самонаводящиеся ракеты
+s:ammo_launched_vehicle_homing	Vehicle homing missiles	Missiles à tête chercheuse (véhicule)	Misiles teledirigidos (vehículo)	Missili a ricerca (veicolo)	Самонаводящиеся ракеты (транспорт)
+s:ammo_launched_vehicle_rocket	Vehicle rockets	Roquettes (véhicule)	Cohetes (vehículo)	Razzi (veicolo)	Ракеты (транспорт)
+s:ammo_launched_vehicle_tank_shell	Tank shells	Obus de char	Proyectiles de tanque	Proiettili da carro armato	Танковые снаряды
+s:ammo_minigun	Minigun ammo	Munitions de minigun	Munición de minigun	Munizioni per minigun	Патроны для минигана
+s:ammo_molotov	Molotov cocktails	Cocktails Molotov	Cócteles molotov	Molotov	Коктейли Молотова
+s:ammo_pistol_rubber	Rubber pistol rounds	Balles en caoutchouc (pistolet)	Balas de goma (pistola)	Proiettili di gomma (pistola)	Резиновые пули (пистолет)
+s:ammo_proximity_mine	Proximity mines	Mines de proximité	Minas de proximidad	Mine di prossimità	Мины с датчиком приближения
+s:ammo_rifle_rubber	Rubber rifle rounds	Balles en caoutchouc (fusil)	Balas de goma (fusil)	Proiettili di gomma (fucile)	Резиновые пули (винтовка)
+s:ammo_shotgun_bag	Beanbag shotgun rounds	Cartouches à sac de billes	Cartuchos de saco (escopeta)	Cartucce a sacchetto (fucile a pompa)	Травматические патроны (дробовик)
+s:ammo_sniper_non_lethal	Non-lethal sniper rounds	Munitions de sniper non létales	Munición de francotirador no letal	Munizioni da cecchino non letali	Нелетальные снайперские патроны
+s:ammo_special_flare	Flares	Fusées éclairantes	Bengalas	Razzi di segnalazione	Сигнальные ракеты
+s:ammo_special_stun	Stun ammo	Munitions paralysantes	Munición aturdidora	Munizioni stordenti	Оглушающие боеприпасы
+s:ammo_thrown_flashbang	Flashbang ammo	Grenades aveuglantes	Granadas cegadoras	Granate accecanti	Светошумовые гранаты
+s:ammo_turret	Turret ammo	Munitions de tourelle	Munición de torreta	Munizioni della torretta	Боеприпасы турели
+s:ammunationrobberylocations	Ammu-Nation stores (robberies)	Ammu-Nation (braquages)	Ammu-Nation (atracos)	Ammu-Nation (rapine)	Ammu-Nation (ограбления)
+s:angel-os	Angel-Os	Angel-Os	Angel-Os	Angel-Os	Angel-Os
+s:animal	Animal	Animal	Animal	Animale	Животное
+s:annis	Annis	Annis	Annis	Annis	Annis
+s:any	Any	Tous	Cualquiera	Qualsiasi	Любой
+s:apple	Apple	Pomme	Manzana	Mela	Яблоко
+s:apple martini	Apple Martini	Martini pomme	Martini de manzana	Martini alla mela	Яблочный мартини
+s:archespuzzle	Arches puzzle	Énigme des arches	Puzle de los arcos	Enigma degli archi	Головоломка с арками
+s:armed	Armed	Armé	Armado	Armato	Вооружённый
+s:armor	Body armor	Gilet pare-balles	Chaleco antibalas	Giubbotto antiproiettile	Бронежилет
+s:armour	Armour	Blindage	Blindaje	Blindatura	Броня
+s:arms	Arms	Bras	Brazos	Braccia	Руки
+s:ascot	Ascot	Ascot	Ascot	Ascot	Ascot
+s:assault	Assault	Agression	Agresión	Aggressione	Нападение
+s:assaultanimal	Assault on an animal	Agression d'animal	Agresión a un animal	Aggressione a un animale	Нападение на животное
+s:assaultlaw	Assault on police	Agression de policier	Agresión a un policía	Aggressione a un agente	Нападение на полицейского
+s:assaultlivestock	Assault on livestock	Agression de bétail	Agresión al ganado	Aggressione al bestiame	Нападение на скот
+s:atgym	At the gym	À la salle	En el gimnasio	In palestra	В спортзале
+s:atlantic bluefin tuna	Atlantic Bluefin Tuna	Thon rouge de l'Atlantique	Atún rojo del Atlántico	Tonno rosso atlantico	Атлантический голубой тунец
+s:atlantic goliath grouper	Atlantic Goliath Grouper	Mérou géant de l'Atlantique	Mero guasa	Cernia gigante atlantica	Атлантический гигантский групер
+s:atlantic sailfish	Atlantic Sailfish	Voilier de l'Atlantique	Pez vela del Atlántico	Pesce vela atlantico	Атлантический парусник
+s:atlantic spadefish	Atlantic Spadefish	Disque portugais	Paguara	Pesce pala atlantico	Атлантический хетодиптерус
+s:atlantic spanish mackerel	Atlantic Spanish Mackerel	Thazard atlantique	Carite atlántico	Sgombro reale atlantico	Пятнистая королевская макрель
+s:atlantic stingray	Atlantic Stingray	Pastenague de l'Atlantique	Raya látigo del Atlántico	Pastinaca atlantica	Атлантический хвостокол
+s:atlantic tarpon	Atlantic Tarpon	Tarpon de l'Atlantique	Sábalo atlántico	Tarpone atlantico	Атлантический тарпон
+s:atlantic thread herring	Atlantic Thread Herring	Chardin fil	Machuelo hebra atlántico	Aringa filamentosa atlantica	Атлантическая нитчатая сельдь
+s:atm	ATM	Distributeur	Cajero automático	Bancomat	Банкомат
+s:atmrobbery	ATM robbery	Braquage de distributeur	Robo de cajero	Rapina al bancomat	Ограбление банкомата
+s:attemptedmurder	Attempted murder	Tentative de meurtre	Intento de asesinato	Tentato omicidio	Покушение на убийство
+s:attemptedmurderlaw	Attempted murder of police	Tentative de meurtre sur policier	Intento de asesinato de un policía	Tentato omicidio di un agente	Покушение на полицейского
+s:australian shepherd	Australian Shepherd	Berger australien	Pastor australiano	Pastore australiano	Австралийская овчарка
+s:bagel	Bagel	Bagel	Bagel	Bagel	Бейгл
+s:bald eagle	Bald Eagle	Pygargue à tête blanche	Águila calva	Aquila di mare testabianca	Белоголовый орлан
+s:balinese	Balinese	Balinais	Balinés	Balinese	Балинезийская кошка
+s:bam bams	Bam Bams	Bam Bams	Bam Bams	Bam Bams	Bam Bams
+s:bam's buns	Bam's Buns	Bam's Buns	Bam's Buns	Bam's Buns	Bam's Buns
+s:banana shake	Banana Shake	Milk-shake à la banane	Batido de plátano	Frappè alla banana	Банановый молочный коктейль
+s:bangforyourbuckstage#	Bang for Your Buck, stage #	Bang for Your Buck, étape #	Bang for Your Buck, fase #	Bang for Your Buck, fase #	Bang for Your Buck, этап #
+s:bankrobbery	Bank robbery	Braquage de banque	Atraco a un banco	Rapina in banca	Ограбление банка
+s:barber	Barber	Barbier	Barbería	Barbiere	Парикмахерская
+s:barberrobberylocations	Barbershops (robberies)	Barbiers (braquages)	Barberías (atracos)	Barbieri (rapine)	Парикмахерские (ограбления)
+s:barracho 6-pack	Barracho 6-Pack	Pack de 6 Barracho	Pack de 6 Barracho	Confezione da 6 Barracho	Упаковка Barracho (6 шт.)
+s:barracho beer	Barracho Beer	Bière Barracho	Cerveza Barracho	Birra Barracho	Пиво Barracho
+s:barracho beer 6-pack	Barracho Beer 6-Pack	Pack de 6 bières Barracho	Pack de 6 cervezas Barracho	Confezione da 6 birre Barracho	Упаковка пива Barracho (6 шт.)
+s:barracho beer can	Barracho Beer Can	Canette de bière Barracho	Lata de cerveza Barracho	Lattina di birra Barracho	Банка пива Barracho
+s:barrobberylocations	Bars (robberies)	Bars (braquages)	Bares (atracos)	Bar (rapine)	Бары (ограбления)
+s:basejumps	BASE jumps	Sauts BASE	Saltos BASE	Salti BASE	Бейсджампы
+s:basketball	Basketball	Basket	Baloncesto	Basket	Баскетбол
+s:basketballhoop#	Basketball hoop #	Panier de basket #	Canasta #	Canestro #	Баскетбольное кольцо #
+s:basketballhoopalllocations	Basketball hoops, all locations	Paniers de basket, tous les lieux	Canastas, todas las ubicaciones	Canestri, tutti i luoghi	Баскетбольные кольца, все места
+s:basketballhoopskellycounty	Basketball hoops, Kelly County	Paniers de basket, Kelly County	Canastas, Kelly County	Canestri, Kelly County	Баскетбольные кольца, Kelly County
+s:basketballhoopsleonardcounty	Basketball hoops, Leonard County	Paniers de basket, Leonard County	Canastas, Leonard County	Canestri, Leonard County	Баскетбольные кольца, Leonard County
+s:basketballhoopslummoxcounty	Basketball hoops, Lummox County	Paniers de basket, Lummox County	Canastas, Lummox County	Canestri, Lummox County	Баскетбольные кольца, Lummox County
+s:basketballhoopsmarianacounty	Basketball hoops, Mariana County	Paniers de basket, Mariana County	Canastas, Mariana County	Canestri, Mariana County	Баскетбольные кольца, Mariana County
+s:basketballhoopsvicedalecounty	Basketball hoops, Vicedale County	Paniers de basket, Vicedale County	Canastas, Vicedale County	Canestri, Vicedale County	Баскетбольные кольца, Vicedale County
+s:basketballlayup	Basketball layup	Lay-up	Bandeja	Terzo tempo	Лэй-ап
+s:basketballscore	Basketball score	Score au basket	Puntuación de baloncesto	Punteggio a basket	Счёт в баскетболе
+s:basketballshot	Basketball shot	Tir au basket	Tiro a canasta	Tiro a canestro	Бросок в кольцо
+s:bbq gator tail sandwich	BBQ Gator Tail Sandwich	Sandwich à la queue d'alligator barbecue	Sándwich de cola de caimán a la barbacoa	Panino con coda di alligatore al barbecue	Сэндвич с хвостом аллигатора барбекю
+s:beachslidingpuzzle#	Beach sliding puzzle #	Taquin de la plage #	Puzle deslizante de la playa #	Puzzle scorrevole della spiaggia #	Пятнашки на пляже #
+s:beginner	Beginner	Débutant	Principiante	Principiante	Новичок
+s:belgian malinois	Belgian Malinois	Malinois	Pastor belga malinois	Pastore belga malinois	Малинуа
+s:belial hot sauce	Belial Hot Sauce	Sauce piquante Belial	Salsa picante Belial	Salsa piccante Belial	Острый соус Belial
+s:benchpress	Bench press	Développé couché	Press de banca	Panca piana	Жим лёжа
+s:benefac	Benefactor	Benefactor	Benefactor	Benefactor	Benefactor
+s:bengal	Bengal	Bengal	Bengalí	Bengala	Бенгальская кошка
+s:bengal tiger	Bengal Tiger	Tigre du Bengale	Tigre de Bengala	Tigre del Bengala	Бенгальский тигр
+s:berry blitz slushsquatch	Berry Blitz Slushsquatch	Slushsquatch Berry Blitz	Slushsquatch Berry Blitz	Slushsquatch Berry Blitz	Slushsquatch Berry Blitz
+s:berry smoothie	Berry Smoothie	Smoothie aux fruits rouges	Smoothie de frutos rojos	Frullato ai frutti di bosco	Ягодный смузи
+s:bf	BF	BF	BF	BF	BF
+s:bicycle	Bicycle	Vélo	Bicicleta	Bicicletta	Велосипед
+s:big brown bat	Big Brown Bat	Grande chauve-souris brune	Murciélago marrón grande	Grande pipistrello bruno	Большой бурый кожан
+s:biggestchain	Biggest chain	Plus longue chaîne	Cadena más larga	Catena più lunga	Самая длинная цепочка
+s:bike	Motorcycle	Moto	Moto	Moto	Мотоцикл
+s:binoculars	Binoculars	Jumelles	Prismáticos	Binocolo	Бинокль
+s:bird	Bird	Oiseau	Pájaro	Uccello	Птица
+s:black	Black	Noir	Negro	Nero	Чёрный
+s:black drum	Black Drum	Grand tambour	Corvinón negro	Ombrina nera	Чёрный горбыль
+s:black fox	Black Fox	Renard noir	Zorro negro	Volpe nera	Чёрная лиса
+s:black grouper	Black Grouper	Mérou noir	Mero negro	Cernia nera	Чёрный групер
+s:black vulture	Black Vulture	Urubu noir	Zopilote negro	Avvoltoio nero americano	Чёрная катарта
+s:black-capped chickadee	Black-Capped Chickadee	Mésange à tête noire	Carbonero cabecinegro	Cincia capinera	Черношапочная гаичка
+s:blacktip shark	Blacktip Shark	Requin bordé	Tiburón macuira	Squalo pinnenere	Малая чернопёрая акула
+s:bleed	Bleeding	Saignement	Sangrado	Emorragia	Кровотечение
+s:blitz berry smoothie	Blitz Berry Smoothie	Smoothie Blitz Berry	Smoothie Blitz Berry	Frullato Blitz Berry	Смузи Blitz Berry
+s:blitz green smoothie	Blitz Green Smoothie	Smoothie vert Blitz	Smoothie verde Blitz	Frullato verde Blitz	Зелёный смузи Blitz
+s:bloody mary	Bloody Mary	Bloody Mary	Bloody Mary	Bloody Mary	Кровавая Мэри
+s:blotched tabby	Blotched Tabby	Tabby marbré	Atigrado jaspeado	Tabby marmorizzato	Мраморный табби
+s:blt bagel	BLT Bagel	Bagel BLT	Bagel BLT	Bagel BLT	Бейгл BLT
+s:blue	Blue	Bleu	Azul	Blu	Синий
+s:blue axanthic iguana	Blue Axanthic Iguana	Iguane bleu axanthique	Iguana azul axántica	Iguana blu axantica	Голубая аксантичная игуана
+s:blue buddy juice	Blue Buddy Juice	Jus Blue Buddy	Zumo Blue Buddy	Succo Blue Buddy	Сок Blue Buddy
+s:blue jay	Blue Jay	Geai bleu	Arrendajo azul	Ghiandaia azzurra	Голубая сойка
+s:blue lagoon	Blue Lagoon	Blue Lagoon	Blue Lagoon	Blue Lagoon	Голубая лагуна
+s:blue land crab	Blue Land Crab	Crabe terrestre bleu	Cangrejo azul de tierra	Granchio terrestre blu	Синий сухопутный краб
+s:blue-and-yellow macaw	Blue-and-Yellow Macaw	Ara bleu	Guacamayo azul y amarillo	Ara gialloblu	Сине-жёлтый ара
+s:blueberry	Blueberry	Myrtille	Arándano	Mirtillo	Черника
+s:bluegill	Bluegill	Crapet arlequin	Mojarra de agallas azules	Persico sole bluegill	Синежаберный солнечник
+s:bluestriped grunt	Bluestriped Grunt	Gorette catire	Ronco catire	Grugnitore a strisce blu	Синеполосая хемулона
+s:boat	Boat	Bateau	Barco	Barca	Лодка
+s:bocadillos chips	Bocadillos Chips	Chips Bocadillos	Patatas fritas Bocadillos	Patatine Bocadillos	Чипсы Bocadillos
+s:boiled peanuts	Boiled Peanuts	Cacahuètes bouillies	Cacahuetes hervidos	Arachidi bollite	Варёный арахис
+s:bombay	Bombay	Bombay	Bombay	Bombay	Бомбейская кошка
+s:boneless rib sandwich	Boneless Rib Sandwich	Sandwich aux côtes désossées	Sándwich de costilla deshuesada	Panino con costine disossate	Сэндвич с рёбрышками без костей
+s:border collie	Border Collie	Border collie	Border collie	Border collie	Бордер-колли
+s:bottcher	Bottcher	Bottcher	Bottcher	Bottcher	Bottcher
+s:bottlenose dolphin	Bottlenose Dolphin	Grand dauphin	Delfín mular	Tursiope	Афалина
+s:box turtle	Box Turtle	Tortue-boîte	Tortuga de caja	Tartaruga scatola	Коробчатая черепаха
+s:boxer	Boxer	Boxer	Bóxer	Boxer	Боксёр
+s:bravado	Bravado	Bravado	Bravado	Bravado	Bravado
+s:breakfast muffin	Breakfast Muffin	Muffin du petit-déjeuner	Muffin de desayuno	Muffin per colazione	Маффин на завтрак
+s:breakfast muffin and cappuccino	Breakfast Muffin and Cappuccino	Muffin du petit-déjeuner et cappuccino	Muffin de desayuno y capuchino	Muffin per colazione e cappuccino	Маффин на завтрак и капучино
+s:breakfast waffle and coffee	Breakfast Waffle and Coffee	Gaufre du petit-déjeuner et café	Gofre de desayuno y café	Waffle per colazione e caffè	Вафля на завтрак и кофе
+s:breakfast waffle sandwich	Breakfast Waffle Sandwich	Sandwich gaufre du petit-déjeuner	Sándwich de gofre de desayuno	Panino waffle per colazione	Вафельный сэндвич на завтрак
+s:brown rat	Brown Rat	Rat brun	Rata parda	Ratto grigio	Серая крыса
+s:brute	Brute	Brute	Brute	Brute	Brute
+s:bubblegum slushsquatch	Bubblegum Slushsquatch	Slushsquatch chewing-gum	Slushsquatch de chicle	Slushsquatch al gusto gomma da masticare	Slushsquatch со вкусом жвачки
+s:buck	Buck	Cerf mâle	Ciervo macho	Cervo maschio	Олень-самец
+s:buckingham	Buckingham	Buckingham	Buckingham	Buckingham	Buckingham
+s:buckme	BuckMe	BuckMe	BuckMe	BuckMe	BuckMe
+s:bull shark	Bull Shark	Requin bouledogue	Tiburón toro	Squalo leuca	Тупорылая акула
+s:bullworth longhair	Bullworth Longhair	Bullworth à poil long	Bullworth de pelo largo	Bullworth a pelo lungo	Буллворт длинношёрстный
+s:bunkerpuzzle	Bunker puzzle	Énigme du bunker	Puzle del búnker	Enigma del bunker	Головоломка бункера
+s:burglary	Burglary	Cambriolage	Robo con allanamiento	Furto con scasso	Кража со взломом
+s:burmese python	Burmese Python	Python birman	Pitón birmana	Pitone birmano	Бирманский питон
+s:bus2_bank_hiest_spec	Bank heist bus	Bus du braquage de banque	Autobús del atraco al banco	Autobus della rapina in banca	Автобус для ограбления банка
+s:busted	Busted	Arrêté	Arrestado	Arrestato	Арестован
+s:cablecrossover	Cable crossover	Écarté à la poulie	Cruce de poleas	Croci ai cavi	Кроссовер
+s:cafecito	Cafecito	Cafecito	Cafecito	Cafecito	Кафесито
+s:café con leche	Café Con Leche	Café con leche	Café con leche	Café con leche	Кафе-кон-лече
+s:calico	Calico	Chat calico	Gato calicó	Gatto calico	Трёхцветная кошка
+s:canada goose	Canada Goose	Bernache du Canada	Barnacla canadiense	Oca del Canada	Канадская казарка
+s:candy fish	Candy Fish	Poisson-bonbon	Pez caramelo	Pesce caramella	Рыба-конфета
+s:candy fish glaze donut	Candy Fish Glaze Donut	Donut glacé Candy Fish	Dónut glaseado Candy Fish	Ciambella glassata Candy Fish	Глазированный пончик Candy Fish
+s:candybox milk chocolate	Candybox Milk Chocolate	Chocolat au lait Candybox	Chocolate con leche Candybox	Cioccolato al latte Candybox	Молочный шоколад Candybox
+s:candyfish juice	Candyfish Juice	Jus Candyfish	Zumo Candyfish	Succo Candyfish	Сок Candyfish
+s:candyshot coffee	Candyshot Coffee	Café Candyshot	Café Candyshot	Caffè Candyshot	Кофе Candyshot
+s:cane toad	Cane Toad	Crapaud buffle	Sapo de caña	Rospo delle canne	Жаба-ага
+s:canis	Canis	Canis	Canis	Canis	Canis
+s:canoe	Canoe	Canoë	Canoa	Canoa	Каноэ
+s:cappuccino	Cappuccino	Cappuccino	Capuchino	Cappuccino	Капучино
+s:car	Car	Voiture	Coche	Auto	Автомобиль
+s:card	Card	Carte	Carta	Carta	Карта
+s:cardio	Cardio	Cardio	Cardio	Cardio	Кардио
+s:carjackedvehicle	Carjacked vehicle	Véhicule braqué	Vehículo robado con violencia	Veicolo rubato con violenza	Отнятый транспорт
+s:cartright	Cartright	Cartright	Cartright	Cartright	Cartright
+s:cash	Cash	Liquide	Efectivo	Contanti	Наличные
+s:caspian tern	Caspian Tern	Sterne caspienne	Pagaza piquirroja	Sterna maggiore	Чеграва
+s:catahoula cur	Catahoula Cur	Chien léopard catahoula	Perro leopardo de Catahoula	Cane leopardo Catahoula	Леопардовая собака катахулы
+s:catalan bay shrimp roll	Catalan Bay Shrimp Roll	Petit pain aux crevettes Catalan Bay	Bocadillo de gambas Catalan Bay	Panino con gamberi Catalan Bay	Ролл с креветками Catalan Bay
+s:cbd soda	CBD Soda	Soda au CBD	Refresco de CBD	Bibita al CBD	Газировка с CBD
+s:champagne	Champagne	Champagne	Champán	Champagne	Шампанское
+s:channel catfish	Channel Catfish	Barbue de rivière	Bagre de canal	Pesce gatto punteggiato	Канальный сом
+s:cheese pasta	Cheese Pasta	Pâtes au fromage	Pasta con queso	Pasta al formaggio	Паста с сыром
+s:cheeseburger	Cheeseburger	Cheeseburger	Hamburguesa con queso	Cheeseburger	Чизбургер
+s:cheesecake slushsquatch	Cheesecake Slushsquatch	Slushsquatch cheesecake	Slushsquatch de tarta de queso	Slushsquatch alla cheesecake	Slushsquatch со вкусом чизкейка
+s:chest	Chest	Torse	Pecho	Petto	Грудь
+s:chestfly	Chest fly	Écarté couché	Aperturas de pecho	Croci per il petto	Разведение рук
+s:chicken sandwich	Chicken Sandwich	Sandwich au poulet	Sándwich de pollo	Panino al pollo	Сэндвич с курицей
+s:chicken sandwich meal	Chicken Sandwich Meal	Menu sandwich au poulet	Menú de sándwich de pollo	Menu panino al pollo	Комбо с сэндвичем с курицей
+s:chicken waffle sandwich	Chicken Waffle Sandwich	Sandwich gaufre au poulet	Sándwich de gofre con pollo	Panino waffle al pollo	Вафельный сэндвич с курицей
+s:chicken waffle sandwich and oj	Chicken Waffle Sandwich and OJ	Sandwich gaufre au poulet et jus d'orange	Sándwich de gofre con pollo y zumo de naranja	Panino waffle al pollo e succo d'arancia	Вафельный сэндвич с курицей и апельсиновый сок
+s:chihuahua	Chihuahua	Chihuahua	Chihuahua	Chihuahua	Чихуахуа
+s:chocolate chip ice cream	Chocolate Chip Ice Cream	Glace aux pépites de chocolat	Helado con pepitas de chocolate	Gelato con gocce di cioccolato	Мороженое с шоколадной крошкой
+s:chocolate longhair	Chocolate Longhair	Chat à poil long chocolat	Gato de pelo largo chocolate	Gatto a pelo lungo cioccolato	Шоколадная длинношёрстная кошка
+s:chocolate shake	Chocolate Shake	Milk-shake au chocolat	Batido de chocolate	Frappè al cioccolato	Шоколадный молочный коктейль
+s:cigarettes	Cigarettes	Cigarettes	Cigarrillos	Sigarette	Сигареты
+s:cigars	Cigars	Cigares	Puros	Sigari	Сигары
+s:civilian	Civilian	Civil	Civil	Civile	Гражданский
+s:classique	Classique	Classique	Classique	Classique	Classique
+s:clean	Clean	Propre	Limpio	Pulito	Чисто
+s:closerange	Close range	Courte portée	Corto alcance	Corto raggio	Ближняя дистанция
+s:clothes	Clothes	Vêtements	Ropa	Vestiti	Одежда
+s:clothingitems	Clothing items	Articles vestimentaires	Prendas	Capi d'abbigliamento	Предметы одежды
+s:clothingstorerobberylocations	Clothing stores (robberies)	Magasins de vêtements (braquages)	Tiendas de ropa (atracos)	Negozi di abbigliamento (rapine)	Магазины одежды (ограбления)
+s:cluckless wonder	Cluckless Wonder	Cluckless Wonder	Cluckless Wonder	Cluckless Wonder	Cluckless Wonder
+s:cluckless wonder meal	Cluckless Wonder Meal	Menu Cluckless Wonder	Menú Cluckless Wonder	Menu Cluckless Wonder	Комбо Cluckless Wonder
+s:cobia	Cobia	Mafou	Cobia	Cobia	Кобия
+s:coconut slushie	Coconut Slushie	Granité à la noix de coco	Granizado de coco	Granita al cocco	Кокосовый слаш
+s:coconut water	Coconut Water	Eau de coco	Agua de coco	Acqua di cocco	Кокосовая вода
+s:coffee	Coffee	Café	Café	Caffè	Кофе
+s:coffee grounds	Coffee Grounds	Marc de café	Posos de café	Fondi di caffè	Кофейная гуща
+s:coil	Coil	Coil	Coil	Coil	Coil
+s:coke	Cocaine	Cocaïne	Cocaína	Cocaina	Кокаин
+s:collectiblecards	Collectible cards	Cartes à collectionner	Cartas coleccionables	Carte collezionabili	Коллекционные карточки
+s:collectibles	Collectibles	Objets à collectionner	Coleccionables	Collezionabili	Коллекционные предметы
+s:collectiblesetscompleted	Collectible sets completed	Collections terminées	Colecciones completadas	Collezioni completate	Собрано коллекций
+s:combat	Combat	Combat	Combate	Combattimento	Бой
+s:combatfocus	Combat focus	Concentration au combat	Concentración en combate	Concentrazione in combattimento	Концентрация в бою
+s:common loon	Common Loon	Plongeon huard	Colimbo grande	Strolaga maggiore	Черноклювая гагара
+s:common snook	Common Snook	Brochet de mer	Róbalo blanco	Centropomo comune	Обыкновенный снук
+s:consumable_drink_wine_glass_red_high_#	Glass of red wine (premium) #	Verre de vin rouge (premium) #	Copa de vino tinto (premium) #	Calice di vino rosso (premium) #	Бокал красного вина (премиум) #
+s:consumable_drink_wine_glass_rose_high_#	Glass of rosé wine (premium) #	Verre de rosé (premium) #	Copa de vino rosado (premium) #	Calice di rosato (premium) #	Бокал розового вина (премиум) #
+s:consumable_drink_wine_glass_white_high_#	Glass of white wine (premium) #	Verre de vin blanc (premium) #	Copa de vino blanco (premium) #	Calice di vino bianco (premium) #	Бокал белого вина (премиум) #
+s:consumable_food_noodles_#	Noodles #	Nouilles #	Fideos #	Noodles #	Лапша #
+s:conveniencestorerobberylocations	Convenience stores (robberies)	Supérettes (braquages)	Tiendas de conveniencia (atracos)	Minimarket (rapine)	Магазины у дома (ограбления)
+s:cop	Cop	Flic	Policía	Poliziotto	Коп
+s:copcar	Police car	Voiture de police	Coche patrulla	Auto della polizia	Полицейская машина
+s:copveh	Police vehicle	Véhicule de police	Vehículo policial	Veicolo della polizia	Полицейский транспорт
+s:corn snake	Corn Snake	Serpent des blés	Serpiente del maíz	Serpente del grano	Маисовый полоз
+s:cover	Cover	À couvert	Cobertura	Copertura	Из укрытия
+s:crate	Crate	Caisse	Caja	Cassa	Ящик
+s:crawfish po-boy	Crawfish Po-Boy	Po-boy aux écrevisses	Po-boy de cangrejos de río	Po-boy ai gamberi di fiume	По-бой с раками
+s:cream longhair	Cream Longhair	Chat à poil long crème	Gato de pelo largo crema	Gatto a pelo lungo crema	Кремовая длинношёрстная кошка
+s:crest	Crest	Crest	Crest	Crest	Crest
+s:crested caracara	Crested Caracara	Caracara huppé	Caracara norteño	Caracara crestato	Хохлатая каракара
+s:criminal	Criminal	Criminel	Criminal	Criminale	Преступник
+s:critter	Critter	Petit animal	Bicho	Animaletto	Зверёк
+s:croissant	Croissant	Croissant	Cruasán	Cornetto	Круассан
+s:cs_bret_vogel	Bret Vogel	Bret Vogel	Bret Vogel	Bret Vogel	Bret Vogel
+s:cubalaya chicken	Cubalaya Chicken	Poule cubalaya	Gallina cubalaya	Gallina cubalaya	Курица кубалайя
+s:cuban pizza	Cuban Pizza	Pizza cubaine	Pizza cubana	Pizza cubana	Кубинская пицца
+s:cuban sandwich	Cuban Sandwich	Sandwich cubain	Sándwich cubano	Panino cubano	Кубинский сэндвич
+s:cutofftool	Cut-off tool	Disqueuse	Amoladora	Smerigliatrice	Болгарка
+s:daiquiri	Daiquiri	Daïquiri	Daiquiri	Daiquiri	Дайкири
+s:dances	Dances	Danses	Bailes	Balli	Танцы
+s:dancing	Dancing	Danse	Baile	Ballo	Танец
+s:dangerousdriving	Dangerous driving	Conduite dangereuse	Conducción temeraria	Guida pericolosa	Опасное вождение
+s:deadlift	Deadlift	Soulevé de terre	Peso muerto	Stacco da terra	Становая тяга
+s:decker	Decker	Decker	Decker	Decker	Decker
+s:declasse	Declasse	Declasse	Declasse	Declasse	Declasse
+s:delistorerobberylocations	Delis (robberies)	Épiceries fines (braquages)	Charcuterías (atracos)	Gastronomie (rapine)	Закусочные (ограбления)
+s:delperro	Del Perro	Del Perro	Del Perro	Del Perro	Del Perro
+s:destructiblepinkflamingos	Destructible pink flamingos	Flamants roses destructibles	Flamencos rosas destructibles	Fenicotteri rosa distruttibili	Разрушаемые розовые фламинго
+s:dignity lager	Dignity Lager	Bière blonde Dignity	Cerveza lager Dignity	Birra lager Dignity	Лагер Dignity
+s:dingus	Dingus	Dingus	Dingus	Dingus	Dingus
+s:dinka	Dinka	Dinka	Dinka	Dinka	Dinka
+s:dips	Dips	Dips	Fondos	Dip	Отжимания на брусьях
+s:doberman pinscher	Doberman Pinscher	Dobermann	Dóberman	Dobermann	Доберман
+s:dodo	Dodo	Dodo	Dodo	Dodo	Додо
+s:doe	Doe	Biche	Cierva	Cerva	Лань
+s:double big ball meal	Double Big Ball Meal	Menu Big Ball double	Menú Big Ball doble	Menu Big Ball doppio	Комбо с двойным Big Ball
+s:double cheeseburger	Double Cheeseburger	Double cheeseburger	Hamburguesa doble con queso	Doppio cheeseburger	Двойной чизбургер
+s:double cheeseburger meal	Double Cheeseburger Meal	Menu double cheeseburger	Menú de hamburguesa doble con queso	Menu doppio cheeseburger	Комбо с двойным чизбургером
+s:double-crested cormorant	Double-Crested Cormorant	Cormoran à aigrettes	Cormorán orejudo	Cormorano dalle orecchie	Ушастый баклан
+s:doubloons	Doubloons	Doublons	Doblones	Dobloni	Дублоны
+s:dreich pilsner	Dreich Pilsner	Pilsner Dreich	Pilsner Dreich	Pilsner Dreich	Пилзнер Dreich
+s:driip vape	Driip Vape	Vapoteuse Driip	Vapeador Driip	Sigaretta elettronica Driip	Вейп Driip
+s:drink	Drink	Boisson	Bebida	Bevanda	Напиток
+s:driveby	Drive-by	Tir en voiture	Tiroteo desde vehículo	Sparatoria dal veicolo	Стрельба из машины
+s:drivingnocrash	Driving without crashing	Conduite sans accident	Conducción sin choques	Guida senza incidenti	Вождение без аварий
+s:drown	Drowning	Noyade	Ahogamiento	Annegamento	Утопление
+s:drugabuse	Drug abuse	Abus de drogue	Abuso de drogas	Abuso di droghe	Злоупотребление наркотиками
+s:dualwield	Dual wield	Deux armes	Doble arma	Doppia arma	С двух рук
+s:dufflebag	Duffel bag	Sac de sport	Bolsa de lona	Borsone	Спортивная сумка
+s:dumbbellcurls	Dumbbell curls	Curl haltères	Curl con mancuernas	Curl con manubri	Подъём гантелей на бицепс
+s:dumbbellshoulderpress	Dumbbell shoulder press	Développé épaules haltères	Press de hombros con mancuernas	Lento avanti con manubri	Жим гантелей сидя
+s:dundrear	Dundreary	Dundreary	Dundreary	Dundreary	Dundreary
+s:dyepackjammer	Dye pack jammer	Brouilleur de sacs encreurs	Inhibidor de bolsas de tinta	Disturbatore di pacchi di vernice	Глушилка ловушек с краской
+s:dynamix	Dynamix	Dynamix	Dynamix	Dynamix	Dynamix
+s:eastern brown pelican	Eastern Brown Pelican	Pélican brun	Pelícano pardo	Pellicano bruno	Бурый пеликан
+s:eastern coral snake	Eastern Coral Snake	Serpent corail de l'Est	Serpiente coral oriental	Serpente corallo orientale	Восточный коралловый аспид
+s:eastern cottontail rabbit	Eastern Cottontail Rabbit	Lapin à queue blanche	Conejo de cola de algodón oriental	Minilepre	Флоридский кролик
+s:eastern diamondback rattlesnake	Eastern Diamondback Rattlesnake	Crotale diamantin	Serpiente de cascabel diamantada del este	Crotalo diamante orientale	Ромбический гремучник
+s:eastern gray squirrel	Eastern Gray Squirrel	Écureuil gris	Ardilla gris oriental	Scoiattolo grigio	Каролинская белка
+s:eastern great horned owl	Eastern Great Horned Owl	Grand-duc d'Amérique	Búho real americano	Gufo della Virginia	Виргинский филин
+s:eastern spotted skunk	Eastern Spotted Skunk	Moufette tachetée de l'Est	Zorrillo manchado oriental	Moffetta maculata orientale	Восточный пятнистый скунс
+s:ecola	eCola	eCola	eCola	eCola	eCola
+s:ecola big chug	eCola Big Chug	eCola Big Chug	eCola Big Chug	eCola Big Chug	eCola Big Chug
+s:ecola ice cream big chug	eCola Ice Cream Big Chug	eCola Ice Cream Big Chug	eCola Ice Cream Big Chug	eCola Ice Cream Big Chug	eCola Ice Cream Big Chug
+s:ecola ice cream soda	eCola Ice Cream Soda	Soda eCola Ice Cream	Refresco eCola Ice Cream	Bibita eCola Ice Cream	Газировка eCola Ice Cream
+s:ecola lite soda	eCola Lite Soda	Soda eCola Lite	Refresco eCola Lite	Bibita eCola Lite	Газировка eCola Lite
+s:ecola multipack	eCola Multipack	Multipack eCola	Multipack eCola	Multipack eCola	Мультипак eCola
+s:ecola soda	eCola Soda	Soda eCola	Refresco eCola	Bibita eCola	Газировка eCola
+s:ecola sub zero	eCola Sub Zero	eCola Sub Zero	eCola Sub Zero	eCola Sub Zero	eCola Sub Zero
+s:electronicsstorerobberylocations	Electronics stores (robberies)	Magasins d'électronique (braquages)	Tiendas de electrónica (atracos)	Negozi di elettronica (rapine)	Магазины электроники (ограбления)
+s:elusive chicken sandwich	Elusive Chicken Sandwich	Sandwich Elusive Chicken	Sándwich Elusive Chicken	Panino Elusive Chicken	Сэндвич Elusive Chicken
+s:empanada	Empanada	Empanada	Empanada	Empanada	Эмпанада
+s:endurex	Endurex	Endurex	Endurex	Endurex	Endurex
+s:enemies	Enemies	Ennemis	Enemigos	Nemici	Враги
+s:enemy	Enemy	Ennemi	Enemigo	Nemico	Враг
+s:energy bar	Energy Bar	Barre énergétique	Barrita energética	Barretta energetica	Энергетический батончик
+s:espresso	Espresso	Expresso	Café expreso	Espresso	Эспрессо
+s:espresso martini	Espresso Martini	Espresso martini	Espresso martini	Espresso martini	Эспрессо-мартини
+s:execution	Execution	Exécution	Ejecución	Esecuzione	Казнь
+s:exercise	Exercise	Exercice	Ejercicio	Esercizio	Упражнение
+s:exercising	Exercising	Entraînement	Entrenamiento	Allenamento	Тренировка
+s:explosion	Explosion	Explosion	Explosión	Esplosione	Взрыв
+s:explosives	Explosives	Explosifs	Explosivos	Esplosivi	Взрывчатка
+s:failuretocomply	Failure to comply	Refus d'obtempérer	Desobediencia	Mancata obbedienza	Неподчинение
+s:fall	Fall	Chute	Caída	Caduta	Падение
+s:fastfood	Fast food	Fast-food	Comida rápida	Fast food	Фастфуд
+s:fastfoodjointrobberylocations	Fast food joints (robberies)	Fast-foods (braquages)	Locales de comida rápida (atracos)	Fast food (rapine)	Фастфуды (ограбления)
+s:fathom	Fathom	Fathom	Fathom	Fathom	Fathom
+s:fee_charge_base_consumable_menu_#	Menu item #	Article du menu #	Artículo del menú #	Voce del menu #	Позиция меню #
+s:fee_charge_club_fast_food_#	Club fast food #	Fast-food du club #	Comida rápida del club #	Fast food del club #	Фастфуд в клубе #
+s:fee_counter_drink_wine_bottle_red_high_#	Bottle of red wine (premium, counter) #	Bouteille de vin rouge (premium, comptoir) #	Botella de vino tinto (premium, barra) #	Bottiglia di vino rosso (premium, banco) #	Бутылка красного вина (премиум, стойка) #
+s:fee_counter_drink_wine_bottle_red_mid_#	Bottle of red wine (standard, counter) #	Bouteille de vin rouge (standard, comptoir) #	Botella de vino tinto (estándar, barra) #	Bottiglia di vino rosso (standard, banco) #	Бутылка красного вина (стандарт, стойка) #
+s:fee_counter_drink_wine_bottle_rose_high_#	Bottle of rosé wine (premium, counter) #	Bouteille de rosé (premium, comptoir) #	Botella de vino rosado (premium, barra) #	Bottiglia di rosato (premium, banco) #	Бутылка розового вина (премиум, стойка) #
+s:fee_counter_drink_wine_bottle_rose_mid_#	Bottle of rosé wine (standard, counter) #	Bouteille de rosé (standard, comptoir) #	Botella de vino rosado (estándar, barra) #	Bottiglia di rosato (standard, banco) #	Бутылка розового вина (стандарт, стойка) #
+s:fee_counter_drink_wine_bottle_white_high_#	Bottle of white wine (premium, counter) #	Bouteille de vin blanc (premium, comptoir) #	Botella de vino blanco (premium, barra) #	Bottiglia di vino bianco (premium, banco) #	Бутылка белого вина (премиум, стойка) #
+s:fee_counter_drink_wine_bottle_white_mid_#	Bottle of white wine (standard, counter) #	Bouteille de vin blanc (standard, comptoir) #	Botella de vino blanco (estándar, barra) #	Bottiglia di vino bianco (standard, banco) #	Бутылка белого вина (стандарт, стойка) #
+s:fee_counter_drink_wine_glass_rose_mid_#	Glass of rosé wine (standard, counter) #	Verre de rosé (standard, comptoir) #	Copa de vino rosado (estándar, barra) #	Calice di rosato (standard, banco) #	Бокал розового вина (стандарт, стойка) #
+s:fee_counter_food_mackerel_sandwich_#	Mackerel sandwich #	Sandwich au maquereau #	Bocadillo de caballa #	Panino allo sgombro #	Сэндвич со скумбрией #
+s:fee_counter_food_steak_sub_sandwich_milkshake_#	Steak sub and milkshake #	Sub au steak et milk-shake #	Bocadillo de filete y batido #	Panino con bistecca e frappè #	Сэндвич со стейком и молочный коктейль #
+s:fee_dispenser_drink_champagne_glass_mid_#	Glass of champagne (standard, dispenser) #	Coupe de champagne (standard, distributeur) #	Copa de champán (estándar, dispensador) #	Calice di champagne (standard, distributore) #	Бокал шампанского (стандарт, автомат) #
+s:fee_dispenser_drink_wine_bottle_red_high_#	Bottle of red wine (premium, dispenser) #	Bouteille de vin rouge (premium, distributeur) #	Botella de vino tinto (premium, dispensador) #	Bottiglia di vino rosso (premium, distributore) #	Бутылка красного вина (премиум, автомат) #
+s:fee_dispenser_drink_wine_bottle_red_mid_#	Bottle of red wine (standard, dispenser) #	Bouteille de vin rouge (standard, distributeur) #	Botella de vino tinto (estándar, dispensador) #	Bottiglia di vino rosso (standard, distributore) #	Бутылка красного вина (стандарт, автомат) #
+s:fee_dispenser_drink_wine_bottle_rose_mid_#	Bottle of rosé wine (standard, dispenser) #	Bouteille de rosé (standard, distributeur) #	Botella de vino rosado (estándar, dispensador) #	Bottiglia di rosato (standard, distributore) #	Бутылка розового вина (стандарт, автомат) #
+s:fee_dispenser_drink_wine_bottle_white_high_#	Bottle of white wine (premium, dispenser) #	Bouteille de vin blanc (premium, distributeur) #	Botella de vino blanco (premium, dispensador) #	Bottiglia di vino bianco (premium, distributore) #	Бутылка белого вина (премиум, автомат) #
+s:fee_dispenser_drink_wine_bottle_white_mid_#	Bottle of white wine (standard, dispenser) #	Bouteille de vin blanc (standard, distributeur) #	Botella de vino blanco (estándar, dispensador) #	Bottiglia di vino bianco (standard, distributore) #	Бутылка белого вина (стандарт, автомат) #
+s:fee_instant_drink_water_#	Water #	Eau #	Agua #	Acqua #	Вода #
+s:fencemissions	Fence missions	Missions de receleur	Misiones del perista	Missioni del ricettatore	Задания скупщика
+s:finalchapter	Final chapter	Dernier chapitre	Capítulo final	Capitolo finale	Последняя глава
+s:fire	Fire	Feu	Fuego	Fuoco	Огонь
+s:fish	Fish	Poisson	Pez	Pesce	Рыба
+s:fish tacos	Fish Tacos	Tacos au poisson	Tacos de pescado	Tacos di pesce	Тако с рыбой
+s:fizzazz soda	Fizzazz Soda	Soda Fizzazz	Refresco Fizzazz	Bibita Fizzazz	Газировка Fizzazz
+s:flaming o's chili chips	Flaming O's Chili Chips	Chips au piment Flaming O's	Patatas fritas de chile Flaming O's	Patatine al peperoncino Flaming O's	Чипсы с чили Flaming O's
+s:flashlight	Flashlight	Lampe torche	Linterna	Torcia	Фонарик
+s:fleecabanklocations	Fleeca banks	Banques Fleeca	Bancos Fleeca	Banche Fleeca	Банки Fleeca
+s:flyingbird	Flying bird	Oiseau en vol	Pájaro en vuelo	Uccello in volo	Птица в полёте
+s:focus	Focus	Concentration	Concentración	Concentrazione	Концентрация
+s:food	Food	Nourriture	Comida	Cibo	Еда
+s:fooddrinksnacks	Food, drinks and snacks	Nourriture, boissons et en-cas	Comida, bebidas y aperitivos	Cibo, bevande e snack	Еда, напитки и закуски
+s:frankenfish	Frankenfish	Frankenfish	Frankenfish	Frankenfish	Франкенфиш
+s:freeaim	Free aim	Visée libre	Apuntado libre	Mira libera	Свободное прицеливание
+s:french bulldog	French Bulldog	Bouledogue français	Bulldog francés	Bulldog francese	Французский бульдог
+s:french martini	French Martini	French martini	Martini francés	French martini	Французский мартини
+s:frombehind	From behind	Par derrière	Por la espalda	Alle spalle	Сзади
+s:fromhip	From the hip	Sans viser	Desde la cadera	Dal fianco	От бедра
+s:fromrecentpickup	From recent pickup	Ramassé récemment	Recogido recientemente	Raccolto di recente	Недавно подобранное
+s:frozen banana daiquiri	Frozen Banana Daiquiri	Daïquiri glacé à la banane	Daiquiri helado de plátano	Daiquiri frozen alla banana	Замороженный банановый дайкири
+s:frozen cherry daiquiri	Frozen Cherry Daiquiri	Daïquiri glacé à la cerise	Daiquiri helado de cereza	Daiquiri frozen alla ciliegia	Замороженный вишнёвый дайкири
+s:frozen mango daiquiri	Frozen Mango Daiquiri	Daïquiri glacé à la mangue	Daiquiri helado de mango	Daiquiri frozen al mango	Замороженный дайкири с манго
+s:fuel tank protein bar	Fuel Tank Protein Bar	Barre protéinée Fuel Tank	Barrita de proteínas Fuel Tank	Barretta proteica Fuel Tank	Протеиновый батончик Fuel Tank
+s:gallivan	Gallivanter	Gallivanter	Gallivanter	Gallivanter	Gallivanter
+s:ganglocation	Gang hideout	Repaire de gang	Guarida de banda	Covo di gang	Логово банды
+s:gellhornracewayambienttimetrial	Gellhorn Raceway time trial	Contre-la-montre du Gellhorn Raceway	Contrarreloj del Gellhorn Raceway	Cronometro del Gellhorn Raceway	Гонка на время, Gellhorn Raceway
+s:gellhornracewaygroup	Gellhorn Raceway group	Groupe du Gellhorn Raceway	Grupo del Gellhorn Raceway	Gruppo del Gellhorn Raceway	Группа Gellhorn Raceway
+s:german shepherd	German Shepherd	Berger allemand	Pastor alemán	Pastore tedesco	Немецкая овчарка
+s:giant oceanic manta ray	Giant Oceanic Manta Ray	Raie manta géante	Mantarraya gigante	Manta gigante	Гигантская манта
+s:gin and tonic	Gin and Tonic	Gin tonic	Gin tonic	Gin tonic	Джин-тоник
+s:gin martini	Gin Martini	Martini gin	Martini de ginebra	Martini al gin	Джин-мартини
+s:ginger longhair	Ginger Longhair	Chat roux à poil long	Gato naranja de pelo largo	Gatto rosso a pelo lungo	Рыжая длинношёрстная кошка
+s:ginger tabby	Ginger Tabby	Chat tigré roux	Gato atigrado naranja	Gatto tigrato rosso	Рыжий полосатый кот
+s:glazed donut	Glazed Donut	Donut glacé	Dónut glaseado	Ciambella glassata	Глазированный пончик
+s:gloriana dog	Gloriana Dog	Chien de Gloriana	Perro de Gloriana	Cane di Gloriana	Собака Глорианы
+s:gloriana opossum	Gloriana Opossum	Opossum de Gloriana	Zarigüeya de Gloriana	Opossum di Gloriana	Опоссум Глорианы
+s:glossy ibis	Glossy Ibis	Ibis falcinelle	Morito común	Mignattaio	Каравайка
+s:golden apple	Golden Apple	Pomme dorée	Manzana dorada	Mela dorata	Золотое яблоко
+s:golden eagle	Golden Eagle	Aigle royal	Águila real	Aquila reale	Беркут
+s:golden fox	Golden Fox	Renard doré	Zorro dorado	Volpe dorata	Золотистая лиса
+s:gopher tortoise	Gopher Tortoise	Tortue gaufrée	Tortuga gopher	Testuggine gopher	Гоферовая черепаха
+s:grandmajestic	Grand Majestic	Grand Majestic	Grand Majestic	Grand Majestic	Grand Majestic
+s:granforma	Granforma	Granforma	Granforma	Granforma	Granforma
+s:granola bar	Granola Bar	Barre de céréales	Barrita de granola	Barretta ai cereali	Злаковый батончик
+s:graverobbery	Grave robbery	Pillage de tombe	Profanación de tumbas	Profanazione di tombe	Разграбление могил
+s:gray fox	Gray Fox	Renard gris	Zorro gris	Volpe grigia	Серая лисица
+s:great barracuda	Great Barracuda	Grand barracuda	Barracuda gigante	Barracuda maggiore	Большая барракуда
+s:great blue heron	Great Blue Heron	Grand Héron	Garza azulada	Airone azzurro maggiore	Большая голубая цапля
+s:great egret	Great Egret	Grande Aigrette	Garceta grande	Airone bianco maggiore	Большая белая цапля
+s:great hammerhead shark	Great Hammerhead Shark	Grand requin-marteau	Pez martillo gigante	Squalo martello maggiore	Большая молот-рыба
+s:greater amberjack	Greater Amberjack	Sériole couronnée	Pez limón	Ricciola	Большая сериола
+s:green iguana	Green Iguana	Iguane vert	Iguana verde	Iguana verde	Обыкновенная игуана
+s:green moray eel	Green Moray Eel	Murène verte	Morena verde	Murena verde	Зелёная мурена
+s:green sea turtle	Green Sea Turtle	Tortue verte	Tortuga verde	Tartaruga verde	Зелёная черепаха
+s:green smoothie	Green Smoothie	Smoothie vert	Smoothie verde	Frullato verde	Зелёный смузи
+s:green tea	Green Tea	Thé vert	Té verde	Tè verde	Зелёный чай
+s:green tree frog	Green Tree Frog	Rainette verte	Ranita verde arborícola	Raganella verde americana	Американская зелёная квакша
+s:grill	Grill	Grill	Parrilla	Griglia	Гриль
+s:groin	Groin	Entrejambe	Entrepierna	Inguine	Пах
+s:gros poulet champagne	Gros Poulet Champagne	Champagne Gros Poulet	Champán Gros Poulet	Champagne Gros Poulet	Шампанское Gros Poulet
+s:grotti	Grotti	Grotti	Grotti	Grotti	Grotti
+s:group_heavy	Heavy weapons	Armes lourdes	Armas pesadas	Armi pesanti	Тяжёлое оружие
+s:group_launcher	Launchers	Lanceurs	Lanzadores	Lanciatori	Пусковые установки
+s:group_melee	Melee weapons	Armes de mêlée	Armas cuerpo a cuerpo	Armi corpo a corpo	Холодное оружие
+s:group_pistol	Pistols	Pistolets	Pistolas	Pistole	Пистолеты
+s:group_revolver	Revolvers	Revolvers	Revólveres	Revolver	Револьверы
+s:group_rifle	Rifles	Fusils	Fusiles	Fucili	Винтовки
+s:group_shotgun	Shotguns	Fusils à pompe	Escopetas	Fucili a pompa	Дробовики
+s:group_smg	SMGs	Mitraillettes	Subfusiles	Mitragliette	Пистолеты-пулемёты
+s:group_sniper	Sniper rifles	Fusils de précision	Fusiles de francotirador	Fucili di precisione	Снайперские винтовки
+s:group_sports	Sports equipment	Équipement sportif	Material deportivo	Attrezzatura sportiva	Спортивный инвентарь
+s:group_stungun	Stun guns	Pistolets paralysants	Pistolas eléctricas	Storditori	Электрошокеры
+s:group_thrown	Throwables	Armes de jet	Armas arrojadizas	Armi da lancio	Метательное оружие
+s:guarapo	Guarapo	Guarapo	Guarapo	Guarapo	Гуарапо
+s:guardiabrothers	Guardia Brothers	Guardia Brothers	Guardia Brothers	Guardia Brothers	Guardia Brothers
+s:gulf coast box turtle	Gulf Coast Box Turtle	Tortue-boîte de la côte du Golfe	Tortuga de caja de la costa del Golfo	Tartaruga scatola della costa del Golfo	Коробчатая черепаха побережья Мексиканского залива
+s:gulf coast ewe	Gulf Coast Ewe	Brebis Gulf Coast	Oveja Gulf Coast	Pecora Gulf Coast	Овца породы Галф-Кост
+s:gumball	Gumball	Boule de chewing-gum	Chicle de bola	Gomma da masticare a pallina	Жвачка-шарик
+s:gun	Gun	Arme à feu	Arma de fuego	Arma da fuoco	Огнестрельное оружие
+s:gut	Gut	Ventre	Vientre	Pancia	Живот
+s:guzzelle rosé	Guzzelle Rosé	Rosé Guzzelle	Rosado Guzzelle	Rosato Guzzelle	Розовое вино Guzzelle
+s:hair	Hair	Cheveux	Pelo	Capelli	Волосы
+s:hamburger	Hamburger	Hamburger	Hamburguesa	Hamburger	Гамбургер
+s:hamletambienttimetrial	Hamlet time trial	Contre-la-montre de Hamlet	Contrarreloj de Hamlet	Cronometro di Hamlet	Гонка на время, Hamlet
+s:hamletboonespeedwaygroup	Hamlet Boone Speedway group	Groupe du Boone Speedway de Hamlet	Grupo del Boone Speedway de Hamlet	Gruppo del Boone Speedway di Hamlet	Группа Boone Speedway (Hamlet)
+s:hands	Hands	Mains	Manos	Mani	Кисти рук
+s:hauners	Hauners	Hauners	Hauners	Hauners	Hauners
+s:headphones	Headphones	Casque audio	Auriculares	Cuffie	Наушники
+s:heads	Heads	Têtes	Cabezas	Teste	Головы
+s:headshot	Headshot	Tir à la tête	Disparo a la cabeza	Colpo alla testa	Выстрел в голову
+s:health	Health	Santé	Salud	Salute	Здоровье
+s:healthmax	Max health	Santé max.	Salud máx.	Salute max	Макс. здоровье
+s:healthy	Healthy	En bonne santé	Sano	In salute	Здоров
+s:heart	Heart	Cœur	Corazón	Cuore	Сердце
+s:heart & sole juice	Heart & Sole Juice	Jus Heart & Sole	Zumo Heart & Sole	Succo Heart & Sole	Сок Heart & Sole
+s:heli	Helicopter	Hélicoptère	Helicóptero	Elicottero	Вертолёт
+s:herbal tea	Herbal Tea	Tisane	Infusión	Tisana	Травяной чай
+s:herring gull	Herring Gull	Goéland argenté	Gaviota argéntea	Gabbiano reale nordico	Серебристая чайка
+s:hipthrust	Hip thrust	Hip thrust	Empuje de cadera	Hip thrust	Ягодичный мост
+s:hit	Hit	Touche	Impacto	Colpo	Попадание
+s:hitandrun	Hit and run	Délit de fuite	Atropello con fuga	Pirata della strada	Наезд с бегством
+s:hogfish	Hogfish	Labre capitaine	Doncella de pluma	Labride maiale	Свиной губан
+s:holdupsrobbery	Armed holdups	Braquages à main armée	Atracos a mano armada	Rapine a mano armata	Вооружённые ограбления
+s:holes#	Holes #	Trous #	Hoyos #	Buche #	Лунки #
+s:holstein cattle	Holstein Cattle	Vache Holstein	Vaca Holstein	Vacca Holstein	Голштинская корова
+s:hors d'oeuvres	Hors d'Oeuvres	Hors-d'œuvre	Entrantes	Antipasti	Закуски
+s:hot dog	Hot Dog	Hot-dog	Perrito caliente	Hot dog	Хот-дог
+s:house cat	House Cat	Chat domestique	Gato doméstico	Gatto domestico	Домашняя кошка
+s:house finch	House Finch	Roselin familier	Pinzón mexicano	Ciuffolotto messicano	Мексиканская чечевица
+s:house mouse	House Mouse	Souris domestique	Ratón doméstico	Topolino domestico	Домовая мышь
+s:house sparrow	House Sparrow	Moineau domestique	Gorrión común	Passera europea	Домовый воробей
+s:hulls	Hulls	Coques	Cascos	Scafi	Корпуса
+s:human	Human	Humain	Humano	Umano	Человек
+s:humans	Humans	Humains	Humanos	Umani	Люди
+s:humpback whale	Humpback Whale	Baleine à bosse	Ballena jorobada	Megattera	Горбатый кит
+s:hungry	Hungry	Affamé	Hambriento	Affamato	Голоден
+s:hurricane	Hurricane	Hurricane	Hurricane	Hurricane	Харрикейн
+s:hvy	HVY	HVY	HVY	HVY	HVY
+s:iced latte	Iced Latte	Latte glacé	Latte helado	Caffè latte freddo	Холодный латте
+s:iced tea	Iced Tea	Thé glacé	Té helado	Tè freddo	Холодный чай
+s:imponte	Imponte	Imponte	Imponte	Imponte	Imponte
+s:indian peacock	Indian Peacock	Paon bleu	Pavo real común	Pavone comune	Обыкновенный павлин
+s:interest	Interest	Intérêts	Intereses	Interessi	Проценты
+s:intermediate	Intermediate	Intermédiaire	Intermedio	Intermedio	Средний
+s:interstate	Interstate	Autoroute	Autopista interestatal	Autostrada	Межштатная трасса
+s:intimidation	Intimidation	Intimidation	Intimidación	Intimidazione	Запугивание
+s:invehicle	In vehicle	En véhicule	En vehículo	In veicolo	В транспорте
+s:inverto	Inverto	Inverto	Inverto	Inverto	Inverto
+s:jacksheepe	Jack Sheepe	Jack Sheepe	Jack Sheepe	Jack Sheepe	Jack Sheepe
+s:jailbreak	Jailbreak	Évasion	Fuga de prisión	Evasione	Побег из тюрьмы
+s:jewelrystorerobberylocations	Jewelry stores (robberies)	Bijouteries (braquages)	Joyerías (atracos)	Gioiellerie (rapine)	Ювелирные магазины (ограбления)
+s:jobuilt	JoBuilt	JoBuilt	JoBuilt	JoBuilt	JoBuilt
+s:jogging	Jogging	Jogging	Footing	Jogging	Бег трусцой
+s:joint	Joint	Joint	Porro	Spinello	Косяк
+s:junk big chug	Junk Big Chug	Junk Big Chug	Junk Big Chug	Junk Big Chug	Junk Big Chug
+s:junk soda	Junk Soda	Soda Junk	Refresco Junk	Bibita Junk	Газировка Junk
+s:karin	Karin	Karin	Karin	Karin	Karin
+s:karkinos	Karkinos	Karkinos	Karkinos	Karkinos	Каркинос
+s:kentonchartercoins	Kenton Charter coins	Pièces Kenton Charter	Monedas Kenton Charter	Monete Kenton Charter	Монеты Kenton Charter
+s:kettlebell	Kettlebell	Kettlebell	Pesa rusa	Kettlebell	Гиря
+s:keycloner	Key cloner	Cloneur de clés	Clonador de llaves	Clonatore di chiavi	Клонер ключей
+s:kidnapping	Kidnapping	Enlèvement	Secuestro	Rapimento	Похищение
+s:kidnappinglaw	Kidnapping of police	Enlèvement de policier	Secuestro de un policía	Rapimento di un agente	Похищение полицейского
+s:killdeer	Killdeer	Pluvier kildir	Chorlito tildío	Corriere vociferatore	Крикливый зуёк
+s:kills	Kills	Éliminations	Muertes	Uccisioni	Убийства
+s:killstreak666extraction	666 Extraction, kill streak	Extraction 666, série d'éliminations	Extracción 666, racha de muertes	Estrazione 666, serie di uccisioni	Эвакуация 666, серия убийств
+s:kingfishers	Kingfishers	Martins-pêcheurs	Martines pescadores	Martin pescatori	Зимородки
+s:knife	Knife	Couteau	Cuchillo	Coltello	Нож
+s:knifeflights	Knife Flights	Knife Flights	Knife Flights	Knife Flights	Knife Flights
+s:koi	Koi	Koï	Koi	Carpa koi	Кои
+s:koltandassociates	Kolt & Associates	Kolt & Associates	Kolt & Associates	Kolt & Associates	Kolt & Associates
+s:koppe pan	Koppe Pan	Koppe-pan	Koppe-pan	Koppe-pan	Коппэ-пан
+s:kunzite champagne	Kunzite Champagne	Champagne Kunzite	Champán Kunzite	Champagne Kunzite	Шампанское Kunzite
+s:la nuit étoilée champagne	La Nuit Étoilée Champagne	Champagne La Nuit Étoilée	Champán La Nuit Étoilée	Champagne La Nuit Étoilée	Шампанское La Nuit Étoilée
+s:labrador retriever	Labrador Retriever	Labrador retriever	Labrador retriever	Labrador retriever	Лабрадор-ретривер
+s:lake chubsucker	Lake Chubsucker	Sucet de lac	Chupador de lago	Erimyzon di lago	Озёрный эримизон
+s:landcraft	Land vehicles	Véhicules terrestres	Vehículos terrestres	Veicoli terrestri	Наземный транспорт
+s:lapolillanegra	La Polilla Negra	La Polilla Negra	La Polilla Negra	La Polilla Negra	La Polilla Negra
+s:lapwing	Lapwing	Lapwing	Lapwing	Lapwing	Lapwing
+s:large latte	Large Latte	Grand latte	Latte grande	Latte grande	Большой латте
+s:largemouth bass	Largemouth Bass	Achigan à grande bouche	Lobina negra	Persico trota	Большеротый окунь
+s:latpulldown	Lat pulldown	Tirage vertical	Jalón al pecho	Lat machine	Тяга верхнего блока
+s:laughing gull	Laughing Gull	Mouette atricille	Gaviota reidora americana	Gabbiano sghignazzante	Атлантическая чайка
+s:lavazas 6-pack	Lavazas 6-Pack	Pack de 6 Lavazas	Pack de 6 Lavazas	Confezione da 6 Lavazas	Упаковка Lavazas (6 шт.)
+s:lavazas beer	Lavazas Beer	Bière Lavazas	Cerveza Lavazas	Birra Lavazas	Пиво Lavazas
+s:lavazas beer 6-pack	Lavazas Beer 6-Pack	Pack de 6 bières Lavazas	Pack de 6 cervezas Lavazas	Confezione da 6 birre Lavazas	Упаковка пива Lavazas (6 шт.)
+s:lavazas beer can	Lavazas Beer Can	Canette de bière Lavazas	Lata de cerveza Lavazas	Lattina di birra Lavazas	Банка пива Lavazas
+s:law	Police	Police	Policía	Polizia	Полиция
+s:lcc	LCC	LCC	LCC	LCC	LCC
+s:lcgroup	LC group	Groupe LC	Grupo LC	Gruppo LC	Группа LC
+s:legextension	Leg extension	Leg extension	Extensión de piernas	Leg extension	Разгибание ног
+s:leghorn chicken	Leghorn Chicken	Poule Leghorn	Gallina Leghorn	Gallina livornese	Курица леггорн
+s:legpress	Leg press	Presse à cuisses	Prensa de piernas	Leg press	Жим ногами
+s:legs	Legs	Jambes	Piernas	Gambe	Ноги
+s:lemonade	Lemonade	Limonade	Limonada	Limonata	Лимонад
+s:leonida black bobcat	Leonida Black Bobcat	Lynx roux noir de Leonida	Lince rojo negro de Leonida	Lince rossa nera di Leonida	Чёрная рыжая рысь Леониды
+s:leonida black panther	Leonida Black Panther	Panthère noire de Leonida	Pantera negra de Leonida	Pantera nera di Leonida	Чёрная пантера Леониды
+s:leonida bobcat	Leonida Bobcat	Lynx roux de Leonida	Lince rojo de Leonida	Lince rossa di Leonida	Рыжая рысь Леониды
+s:leonida cottonmouth snake	Leonida Cottonmouth Snake	Mocassin d'eau de Leonida	Mocasín de agua de Leonida	Mocassino acquatico di Leonida	Водяной щитомордник Леониды
+s:leonida gar	Leonida Gar	Lépisosté de Leonida	Pejelagarto de Leonida	Lepisosteo di Leonida	Панцирная щука Леониды
+s:leonida kingsnake	Leonida Kingsnake	Serpent-roi de Leonida	Serpiente rey de Leonida	Serpente re di Leonida	Королевская змея Леониды
+s:leonida manatee	Leonida Manatee	Lamantin de Leonida	Manatí de Leonida	Lamantino di Leonida	Ламантин Леониды
+s:leonida panther	Leonida Panther	Panthère de Leonida	Pantera de Leonida	Pantera di Leonida	Пантера Леониды
+s:leonida stone crab	Leonida Stone Crab	Crabe de pierre de Leonida	Cangrejo moro de Leonida	Granchio di pietra di Leonida	Каменный краб Леониды
+s:leonida wild turkey	Leonida Wild Turkey	Dindon sauvage de Leonida	Pavo salvaje de Leonida	Tacchino selvatico di Leonida	Дикая индейка Леониды
+s:leonida wild white tom	Leonida Wild White Tom	Dindon sauvage blanc de Leonida	Pavo salvaje blanco de Leonida	Tacchino selvatico bianco di Leonida	Белый дикий индюк Леониды
+s:level#	Level #	Niveau #	Nivel #	Livello #	Уровень #
+s:liquorstorerobberylocations	Liquor stores (robberies)	Magasins d'alcool (braquages)	Licorerías (atracos)	Negozi di liquori (rapine)	Алкомаркеты (ограбления)
+s:littlehead porgy	Littlehead Porgy	Daubenet à petite tête	Pez pluma de cabeza pequeña	Pagro testa piccola	Малоголовый морской карась
+s:lockbox	Lockbox	Coffret	Caja de seguridad	Cassetta di sicurezza	Сейфовый ящик
+s:logger 6-pack	Logger 6-Pack	Pack de 6 Logger	Pack de 6 Logger	Confezione da 6 Logger	Упаковка Logger (6 шт.)
+s:logger beer	Logger Beer	Bière Logger	Cerveza Logger	Birra Logger	Пиво Logger
+s:logger beer (tall)	Logger Beer (Tall)	Bière Logger (grande)	Cerveza Logger (grande)	Birra Logger (grande)	Пиво Logger (большое)
+s:logger beer 6-pack	Logger Beer 6-Pack	Pack de 6 bières Logger	Pack de 6 cervezas Logger	Confezione da 6 birre Logger	Упаковка пива Logger (6 шт.)
+s:logger beer can	Logger Beer Can	Canette de bière Logger	Lata de cerveza Logger	Lattina di birra Logger	Банка пива Logger
+s:lombankbankrobberylocations	Lombank banks (robberies)	Banques Lombank (braquages)	Bancos Lombank (atracos)	Banche Lombank (rapine)	Банки Lombank (ограбления)
+s:longrange	Long range	Longue portée	Largo alcance	Lungo raggio	Дальняя дистанция
+s:lootedpeds	Looted pedestrians	Passants fouillés	Peatones saqueados	Passanti saccheggiati	Обысканные прохожие
+s:looting	Looting	Pillage	Saqueo	Saccheggio	Мародёрство
+s:lurepredato	Predator lure	Leurre à prédateur	Señuelo para depredadores	Esca per predatori	Приманка для хищников
+s:lurepredator_police_spec	Predator lure (police)	Leurre à prédateur (police)	Señuelo para depredadores (policía)	Esca per predatori (polizia)	Приманка для хищников (полиция)
+s:mac and cheese	Mac and Cheese	Macaroni au fromage	Macarrones con queso	Maccheroni al formaggio	Макароны с сыром
+s:macbeth whiskey	Macbeth Whiskey	Whisky Macbeth	Whisky Macbeth	Whisky Macbeth	Виски Macbeth
+s:macizo cigar	Macizo Cigar	Cigare Macizo	Puro Macizo	Sigaro Macizo	Сигара Macizo
+s:mackerel tabby	Mackerel Tabby	Tabby tigré	Atigrado caballa	Tabby tigrato	Тигровый табби
+s:magnificent frigatebird	Magnificent Frigatebird	Frégate superbe	Rabihorcado magno	Fregata magnifica	Великолепный фрегат
+s:mahi-mahi	Mahi-Mahi	Mahi-mahi	Dorado	Lampuga	Золотая макрель
+s:mai tai	Mai Tai	Mai Tai	Mai Tai	Mai Tai	Май-тай
+s:maibatsu	Maibatsu	Maibatsu	Maibatsu	Maibatsu	Maibatsu
+s:maize balls	Maize Balls	Boules de maïs	Bolitas de maíz	Palline di mais	Кукурузные шарики
+s:makeup	Makeup	Maquillage	Maquillaje	Trucco	Макияж
+s:maltese dog	Maltese Dog	Bichon maltais	Bichón maltés	Maltese	Мальтийская болонка
+s:mammoth	Mammoth	Mammoth	Mammoth	Mammoth	Mammoth
+s:mango	Mango	Mangue	Mango	Mango	Манго
+s:margarita	Margarita	Margarita	Margarita	Margarita	Маргарита
+s:margherita pizza	Margherita Pizza	Pizza Margherita	Pizza margarita	Pizza margherita	Пицца «Маргарита»
+s:marsh rabbit	Marsh Rabbit	Lapin des marais	Conejo de los pantanos	Silvilago palustre	Болотный кролик
+s:masks	Masks	Masques	Máscaras	Maschere	Маски
+s:master	Master	Maître	Maestro	Maestro	Мастер
+s:mediumrange	Medium range	Moyenne portée	Medio alcance	Medio raggio	Средняя дистанция
+s:melee	Melee	Corps à corps	Cuerpo a cuerpo	Corpo a corpo	Ближний бой
+s:meleestaminamax	Max melee stamina	Endurance max. au corps à corps	Resistencia máx. cuerpo a cuerpo	Resistenza max corpo a corpo	Макс. выносливость в ближнем бою
+s:meleeweapon	Melee weapon	Arme de mêlée	Arma cuerpo a cuerpo	Arma bianca	Холодное оружие
+s:mercan	Mercan	Mercan	Mercan	Mercan	Mercan
+s:metaldetector	Metal detector	Détecteur de métaux	Detector de metales	Metal detector	Металлоискатель
+s:meteorite bar	Meteorite Bar	Barre Meteorite	Barrita Meteorite	Barretta Meteorite	Батончик Meteorite
+s:meteorites	Meteorites	Météorites	Meteoritos	Meteoriti	Метеориты
+s:military	Military	Militaire	Militar	Militare	Военные
+s:milkshake	Milkshake	Milk-shake	Batido	Milkshake	Молочный коктейль
+s:mimosa	Mimosa	Mimosa	Mimosa	Mimosa	Мимоза
+s:minigun	Minigun	Minigun	Minigun	Minigun	Миниган
+s:misc	Miscellaneous	Divers	Varios	Varie	Разное
+s:mode666extraction	666 Extraction mode	Mode Extraction 666	Modo Extracción 666	Modalità Estrazione 666	Режим «Эвакуация 666»
+s:mode666trustingtheprocessextraction	666 Extraction, Trusting the Process	Extraction 666, Trusting the Process	Extracción 666, Trusting the Process	Estrazione 666, Trusting the Process	Эвакуация 666, Trusting the Process
+s:modshop	Mod shop	Garage de modifs	Taller de tuneo	Officina di modifiche	Тюнинг-ателье
+s:mojito	Mojito	Mojito	Mojito	Mojito	Мохито
+s:money	Money	Argent	Dinero	Soldi	Деньги
+s:monk parakeet	Monk Parakeet	Conure veuve	Cotorra argentina	Parrocchetto monaco	Попугай-монах
+s:moon jellyfish	Moon Jellyfish	Méduse aurélie	Medusa luna	Medusa quadrifoglio	Ушастая аурелия
+s:mosaic mottled duck	Mosaic Mottled Duck	Canard brun mosaïque	Ánade moteado mosaico	Germano maculato mosaico	Мозаичная флоридская кряква
+s:mottled duck	Mottled Duck	Canard brun	Ánade moteado	Germano maculato	Флоридская кряква
+s:mountedped	Mounted rider	Cavalier	Jinete	Cavaliere	Всадник
+s:mr enigma big chug	Mr Enigma Big Chug	Mr Enigma Big Chug	Mr Enigma Big Chug	Mr Enigma Big Chug	Mr Enigma Big Chug
+s:mr enigma soda	Mr Enigma Soda	Soda Mr Enigma	Refresco Mr Enigma	Bibita Mr Enigma	Газировка Mr Enigma
+s:mr enigma sub zero	Mr Enigma Sub Zero	Mr Enigma Sub Zero	Mr Enigma Sub Zero	Mr Enigma Sub Zero	Mr Enigma Sub Zero
+s:mtl	MTL	MTL	MTL	MTL	MTL
+s:mudclubairtime	Mud Club air time	Mud Club, temps en l'air	Mud Club, tiempo en el aire	Mud Club, tempo in aria	Mud Club, время в воздухе
+s:mudclubhillclimb	Mud Club hill climb	Mud Club, course de côte	Mud Club, subida de colina	Mud Club, cronoscalata	Mud Club, подъём на холм
+s:mudclubmudovalambienttimetrial	Mud Club Mud Oval time trial	Mud Club, contre-la-montre du Mud Oval	Mud Club, contrarreloj del Mud Oval	Mud Club, cronometro del Mud Oval	Mud Club, гонка на время Mud Oval
+s:mudclubmxambienttimetrial	Mud Club MX time trial	Mud Club, contre-la-montre MX	Mud Club, contrarreloj MX	Mud Club, cronometro MX	Mud Club, гонка на время MX
+s:mudclubswamprun	Mud Club Swamp Run	Mud Club, Swamp Run	Mud Club, Swamp Run	Mud Club, Swamp Run	Mud Club, Swamp Run
+s:mudslide	Mudslide	Mudslide	Mudslide	Mudslide	Мадслайд
+s:muesli	Muesli	Muesli	Muesli	Muesli	Мюсли
+s:muffin	Muffin	Muffin	Muffin	Muffin	Маффин
+s:mugged	Mugged	Détroussés	Atracados	Scippati	Ограблено прохожих
+s:murabuntagrandem#	Murabunta Grandem #	Murabunta Grandem #	Murabunta Grandem #	Murabunta Grandem #	Murabunta Grandem #
+s:murder	Murder	Meurtre	Asesinato	Omicidio	Убийство
+s:murderanimal	Animal killing	Meurtre d'animal	Matar a un animal	Uccisione di animale	Убийство животного
+s:murderlaw	Murder of police	Meurtre de policier	Asesinato de un policía	Omicidio di un agente	Убийство полицейского
+s:murderlivestock	Livestock killing	Abattage de bétail	Matanza de ganado	Uccisione di bestiame	Убийство скота
+s:muscadine grapes	Muscadine Grapes	Raisins muscadins	Uvas muscadinas	Uva muscadina	Виноград мускадин
+s:muscle	Muscle cars	Muscle cars	Muscle cars	Muscle car	Маслкары
+s:musclesands	Muscle Sands	Muscle Sands	Muscle Sands	Muscle Sands	Muscle Sands
+s:musicmixsets	Music mix sets	Sets de mix musicaux	Sesiones de mezclas	Set di mix musicali	Музыкальные миксы
+s:mutated american crocodile	Mutated American Crocodile	Crocodile américain mutant	Cocodrilo americano mutante	Coccodrillo americano mutante	Мутировавший острорылый крокодил
+s:mutated american herring gull	Mutated American Herring Gull	Goéland d'Amérique mutant	Gaviota argéntea americana mutante	Gabbiano reale americano mutante	Мутировавшая американская серебристая чайка
+s:mutated eastern brown pelican	Mutated Eastern Brown Pelican	Pélican brun mutant	Pelícano pardo mutante	Pellicano bruno mutante	Мутировавший бурый пеликан
+s:mutated mottled duck	Mutated Mottled Duck	Canard brun mutant	Ánade moteado mutante	Germano maculato mutante	Мутировавшая флоридская кряква
+s:médaillon soda	Médaillon Soda	Soda Médaillon	Refresco Médaillon	Bibita Médaillon	Газировка Médaillon
+s:nagasaki	Nagasaki	Nagasaki	Nagasaki	Nagasaki	Nagasaki
+s:nails	Nails	Ongles	Uñas	Unghie	Ногти
+s:new world oriole	New World Oriole	Oriole du Nouveau Monde	Bolsero	Ittero	Трупиал
+s:nile monitor	Nile Monitor	Varan du Nil	Varano del Nilo	Varano del Nilo	Нильский варан
+s:nine-banded armadillo	Nine-Banded Armadillo	Tatou à neuf bandes	Armadillo de nueve bandas	Armadillo a nove fasce	Девятипоясный броненосец
+s:nodamagereceived	No damage taken	Sans dégâts subis	Sin daño recibido	Senza danni subiti	Без полученного урона
+s:nonenemy	Non-enemy	Non hostile	No enemigo	Non nemico	Не враг
+s:noredrawsextraction	Extraction, no redraws	Extraction, sans nouveau tirage	Extracción, sin repeticiones	Estrazione, senza ripescaggi	Эвакуация, без перетасовок
+s:north american river otter	North American River Otter	Loutre de rivière	Nutria de río norteamericana	Lontra di fiume nordamericana	Канадская выдра
+s:north american white river otter	North American White River Otter	Loutre de rivière blanche	Nutria de río norteamericana blanca	Lontra di fiume nordamericana bianca	Белая канадская выдра
+s:north atlantic swordfish	North Atlantic Swordfish	Espadon de l'Atlantique Nord	Pez espada del Atlántico Norte	Pesce spada del Nord Atlantico	Североатлантическая меч-рыба
+s:northern albino raccoon	Northern Albino Raccoon	Raton laveur albinos	Mapache boreal albino	Procione albino	Енот-полоскун-альбинос
+s:northern black coyote	Northern Black Coyote	Coyote noir du Nord	Coyote negro del norte	Coyote nero settentrionale	Северный чёрный койот
+s:northern cardinal	Northern Cardinal	Cardinal rouge	Cardenal norteño	Cardinale rosso	Красный кардинал
+s:northern coyote	Northern Coyote	Coyote du Nord	Coyote del norte	Coyote settentrionale	Северный койот
+s:northern gannet	Northern Gannet	Fou de Bassan	Alcatraz atlántico	Sula bassana	Северная олуша
+s:northern mockingbird	Northern Mockingbird	Moqueur polyglotte	Cenzontle norteño	Mimo poliglotta	Многоголосый пересмешник
+s:northern raccoon	Northern Raccoon	Raton laveur	Mapache boreal	Procione	Енот-полоскун
+s:northern red snapper	Northern Red Snapper	Vivaneau campèche	Huachinango del Golfo	Lutiano rosso	Красный луциан
+s:northern silver coyote	Northern Silver Coyote	Coyote argenté du Nord	Coyote plateado del norte	Coyote argentato settentrionale	Северный серебристый койот
+s:nurse shark	Nurse Shark	Requin-nourrice	Tiburón gata	Squalo nutrice	Усатая акула-нянька
+s:nutria	Nutria	Ragondin	Coipo	Nutria	Нутрия
+s:obey	Obey	Obey	Obey	Obey	Obey
+s:objects	Objects	Objets	Objetos	Oggetti	Предметы
+s:ocelot	Ocelot	Ocelot	Ocelot	Ocelot	Ocelot
+s:old fashioned	Old Fashioned	Old Fashioned	Old Fashioned	Old Fashioned	Олд фэшн
+s:oneshot	One shot	Un seul tir	Un solo disparo	Un solo colpo	Один выстрел
+s:oneshotkills	One-shot kills	Éliminations en un tir	Muertes de un disparo	Uccisioni con un colpo	Убийства с одного выстрела
+s:optionaltasks	Optional tasks	Tâches facultatives	Tareas opcionales	Compiti facoltativi	Доп. задачи
+s:orange	Orange	Orange	Naranja	Arancione	Оранжевый
+s:orange juice	Orange Juice	Jus d'orange	Zumo de naranja	Succo d'arancia	Апельсиновый сок
+s:orange slushie	Orange Slushie	Granité à l'orange	Granizado de naranja	Granita all'arancia	Апельсиновый слаш
+s:orca	Orca	Orque	Orca	Orca	Косатка
+s:orchard oriole	Orchard Oriole	Oriole des vergers	Bolsero castaño	Ittero dei frutteti	Садовый трупиал
+s:osprey	Osprey	Osprey	Osprey	Osprey	Osprey
+s:otherbankrobberylocations	Other banks (robberies)	Autres banques (braquages)	Otros bancos (atracos)	Altre banche (rapine)	Другие банки (ограбления)
+s:othermissions	Other missions	Autres missions	Otras misiones	Altre missioni	Прочие задания
+s:outfits	Outfits	Tenues	Atuendos	Completi	Наряды
+s:packages	Packages	Colis	Paquetes	Pacchi	Посылки
+s:packer_plough_spec	Packer (snow plow)	Packer (chasse-neige)	Packer (quitanieves)	Packer (spazzaneve)	Packer (снегоочиститель)
+s:paella	Paella	Paella	Paella	Paella	Паэлья
+s:page#	Page #	Page #	Página #	Pagina #	Страница #
+s:parachute	Parachute	Parachute	Paracaídas	Paracadute	Парашют
+s:partnerdecoy	Partner decoy	Diversion du partenaire	Distracción del compañero	Diversivo del partner	Отвлечение напарником
+s:passvehdb	Vehicles (passenger)	Véhicules (passager)	Vehículos (pasajero)	Veicoli (passeggero)	Транспорт (пассажир)
+s:patriot 6-pack	Patriot 6-Pack	Pack de 6 Patriot	Pack de 6 Patriot	Confezione da 6 Patriot	Упаковка Patriot (6 шт.)
+s:patriot beer	Patriot Beer	Bière Patriot	Cerveza Patriot	Birra Patriot	Пиво Patriot
+s:patriot beer (tall)	Patriot Beer (Tall)	Bière Patriot (grande)	Cerveza Patriot (grande)	Birra Patriot (grande)	Пиво Patriot (большое)
+s:patriot beer 6-pack	Patriot Beer 6-Pack	Pack de 6 bières Patriot	Pack de 6 cervezas Patriot	Confezione da 6 birre Patriot	Упаковка пива Patriot (6 шт.)
+s:patriot beer can	Patriot Beer Can	Canette de bière Patriot	Lata de cerveza Patriot	Lattina di birra Patriot	Банка пива Patriot
+s:pawnstorerobberylocations	Pawn shops (robberies)	Prêteurs sur gages (braquages)	Casas de empeño (atracos)	Banchi dei pegni (rapine)	Ломбарды (ограбления)
+s:paydayloanrobbery	Payday loan store robbery	Braquage de prêteur sur salaire	Atraco a un prestamista	Rapina al prestasoldi	Ограбление микрозаймов
+s:paydayloanrobberylocations	Payday loan stores (robberies)	Prêteurs sur salaire (braquages)	Prestamistas (atracos)	Prestasoldi (rapine)	Микрозаймы (ограбления)
+s:ped	Pedestrian	Passant	Peatón	Passante	Прохожий
+s:pegassi	Pegassi	Pegassi	Pegassi	Pegassi	Pegassi
+s:pepperoni pizza	Pepperoni Pizza	Pizza pepperoni	Pizza de pepperoni	Pizza al salame piccante	Пицца пепперони
+s:peregrine falcon	Peregrine Falcon	Faucon pèlerin	Halcón peregrino	Falco pellegrino	Сапсан
+s:permit	Permit	Pompaneau sole	Palometa	Trachinoto permit	Пермит
+s:persian	Persian	Persan	Persa	Persiano	Персидская кошка
+s:pfister	Pfister	Pfister	Pfister	Pfister	Pfister
+s:phat chips	Phat Chips	Chips Phat	Patatas fritas Phat	Patatine Phat	Чипсы Phat
+s:piccia	Piccia	Piccia	Piccia	Piccia	Piccia
+s:pickups	Pickups	Objets ramassables	Objetos recogibles	Oggetti raccoglibili	Подбираемые предметы
+s:piebald whitetail buck	Piebald Whitetail Buck	Cerf de Virginie mâle pie	Ciervo de cola blanca macho pío	Cervo dalla coda bianca maschio pezzato	Пегий самец белохвостого оленя
+s:piercings	Piercings	Piercings	Piercings	Piercing	Пирсинг
+s:pindayho 6-pack	Pindayho 6-Pack	Pack de 6 Pindayho	Pack de 6 Pindayho	Confezione da 6 Pindayho	Упаковка Pindayho (6 шт.)
+s:pindayho beer	Pindayho Beer	Bière Pindayho	Cerveza Pindayho	Birra Pindayho	Пиво Pindayho
+s:pindayho beer 6-pack	Pindayho Beer 6-Pack	Pack de 6 bières Pindayho	Pack de 6 cervezas Pindayho	Confezione da 6 birre Pindayho	Упаковка пива Pindayho (6 шт.)
+s:pißwasser 6-pack	Pißwasser 6-Pack	Pack de 6 Pißwasser	Pack de 6 Pißwasser	Confezione da 6 Pißwasser	Упаковка Pißwasser (6 шт.)
+s:pißwasser can	Pißwasser Can	Canette de Pißwasser	Lata de Pißwasser	Lattina di Pißwasser	Банка Pißwasser
+s:pißwasser pilsner	Pißwasser Pilsner	Pilsner Pißwasser	Pilsner Pißwasser	Pilsner Pißwasser	Пилзнер Pißwasser
+s:piña colada	Piña Colada	Piña colada	Piña colada	Piña colada	Пина колада
+s:plane	Plane	Avion	Avión	Aereo	Самолёт
+s:plant based tacos	Plant Based Tacos	Tacos végétaux	Tacos vegetales	Tacos vegetali	Растительные тако
+s:player	Player	Joueur	Jugador	Giocatore	Игрок
+s:pocket	Pocket	Poche	Bolsillo	Tasca	Карман
+s:poison	Poison	Poison	Veneno	Veleno	Яд
+s:polar bear	Polar Bear	Ours blanc	Oso polar	Orso polare	Белый медведь
+s:pool	Pool	Billard	Billar	Biliardo	Бильярд
+s:pooldaltonisland	Pool – Dalton Island	Billard – Dalton Island	Billar – Dalton Island	Biliardo – Dalton Island	Бильярд – Dalton Island
+s:pooldelights	Pool – Delights	Billard – Delights	Billar – Delights	Biliardo – Delights	Бильярд – Delights
+s:poolgrandmajestic	Pool – Grand Majestic	Billard – Grand Majestic	Billar – Grand Majestic	Biliardo – Grand Majestic	Бильярд – Grand Majestic
+s:poolislatropical	Pool – Isla Tropical	Billard – Isla Tropical	Billar – Isla Tropical	Biliardo – Isla Tropical	Бильярд – Isla Tropical
+s:poolkowaachobee	Pool – Kowaachobee	Billard – Kowaachobee	Billar – Kowaachobee	Biliardo – Kowaachobee	Бильярд – Kowaachobee
+s:poolrustyanchor	Pool – Rusty Anchor	Billard – Rusty Anchor	Billar – Rusty Anchor	Biliardo – Rusty Anchor	Бильярд – Rusty Anchor
+s:poolsandsoftime	Pool – Sands of Time	Billard – Sands of Time	Billar – Sands of Time	Biliardo – Sands of Time	Бильярд – Sands of Time
+s:poolskeetersbar	Pool – Skeeter's Bar	Billard – Skeeter's Bar	Billar – Skeeter's Bar	Biliardo – Skeeter's Bar	Бильярд – Skeeter's Bar
+s:poolthethirstywolf	Pool – The Thirsty Wolf	Billard – The Thirsty Wolf	Billar – The Thirsty Wolf	Biliardo – The Thirsty Wolf	Бильярд – The Thirsty Wolf
+s:poolwhiteclam	Pool – White Clam	Billard – White Clam	Billar – White Clam	Biliardo – White Clam	Бильярд – White Clam
+s:poolzoticos	Pool – Zoticos	Billard – Zoticos	Billar – Zoticos	Biliardo – Zoticos	Бильярд – Zoticos
+s:portuguese man o' war	Portuguese Man O' War	Galère portugaise	Carabela portuguesa	Caravella portoghese	Португальский кораблик
+s:prairie sandwich	Prairie Sandwich	Sandwich Prairie	Sándwich Prairie	Panino Prairie	Сэндвич Prairie
+s:prairie sandwich meal	Prairie Sandwich Meal	Menu sandwich Prairie	Menú sándwich Prairie	Menu panino Prairie	Комбо с сэндвичем Prairie
+s:pride brew	Pride Brew	Pride Brew	Pride Brew	Pride Brew	Pride Brew
+s:pride brew lager	Pride Brew Lager	Bière blonde Pride Brew	Cerveza lager Pride Brew	Birra lager Pride Brew	Лагер Pride Brew
+s:principe	Principe	Principe	Principe	Principe	Principe
+s:progen	Progen	Progen	Progen	Progen	Progen
+s:properties	Properties	Propriétés	Propiedades	Proprietà	Недвижимость
+s:protein shake	Protein Shake	Shake protéiné	Batido de proteínas	Frullato proteico	Протеиновый коктейль
+s:prybar	Pry bar	Pied-de-biche	Palanca	Piede di porco	Монтировка
+s:pullthetriggeryoungins	Pull the Trigger, Youngins	Pull the Trigger, Youngins	Pull the Trigger, Youngins	Pull the Trigger, Youngins	Pull the Trigger, Youngins
+s:pullup	Pull-up	Traction	Dominada	Trazione	Подтягивание
+s:punchingbag	Punching bag	Sac de frappe	Saco de boxeo	Sacco da boxe	Боксёрская груша
+s:pure manifestick	Pure Manifestick	Pure Manifestick	Pure Manifestick	Pure Manifestick	Pure Manifestick
+s:purple gallinule	Purple Gallinule	Talève violacée	Calamoncillo americano	Pollo sultano americano	Американская султанка
+s:quadbike	Quad bike	Quad	Quad	Quad	Квадроцикл
+s:quads chips	Quads Chips	Chips Quads	Patatas fritas Quads	Patatine Quads	Чипсы Quads
+s:racechallenges	Race challenges	Défis de course	Desafíos de carrera	Sfide di gara	Гоночные испытания
+s:ragdoll	Ragdoll	Ragdoll	Ragdoll	Ragdoll	Рэгдолл
+s:rainé water	Rainé Water	Eau Rainé	Agua Rainé	Acqua Rainé	Вода Rainé
+s:rampage	Rampage	Carnage	Masacre	Strage	Бойня
+s:rampagelaw	Rampage against police	Carnage contre la police	Masacre contra la policía	Strage contro la polizia	Бойня с полицией
+s:raw meat	Raw Meat	Viande crue	Carne cruda	Carne cruda	Сырое мясо
+s:rebel rooster	Rebel Rooster	Rebel Rooster	Rebel Rooster	Rebel Rooster	Rebel Rooster
+s:rebel rooster meal	Rebel Rooster Meal	Menu Rebel Rooster	Menú Rebel Rooster	Menu Rebel Rooster	Комбо Rebel Rooster
+s:red	Red	Rouge	Rojo	Rosso	Красный
+s:red fox	Red Fox	Renard roux	Zorro rojo	Volpe rossa	Рыжая лисица
+s:red lionfish	Red Lionfish	Rascasse volante	Pez león rojo	Pesce leone	Красная крылатка
+s:red snapper sandwich	Red Snapper Sandwich	Sandwich au vivaneau	Sándwich de pargo rojo	Panino al lutiano rosso	Сэндвич с красным луцианом
+s:red tabby	Red Tabby	Tabby roux	Atigrado rojo	Tabby rosso	Красный табби
+s:red-bellied woodpecker	Red-Bellied Woodpecker	Pic à ventre roux	Carpintero de Carolina	Picchio ventrerosso	Каролинский меланерпес
+s:red-cockaded woodpecker	Red-Cockaded Woodpecker	Pic à face blanche	Carpintero de escarapela roja	Picchio dalla coccarda rossa	Красноухий дятел
+s:red-crowned parrot	Red-Crowned Parrot	Amazone à joues vertes	Amazona tamaulipeca	Amazzone fronterossa	Зеленощёкий амазон
+s:red-shouldered hawk	Red-Shouldered Hawk	Buse à épaulettes	Busardo hombrorrojo	Poiana spallerosse	Красноплечий канюк
+s:red-tailed hawk	Red-Tailed Hawk	Buse à queue rousse	Busardo colirrojo	Poiana codarossa	Краснохвостый канюк
+s:red: crimson harlot	Red: Crimson Harlot	Rouge : Crimson Harlot	Tinto: Crimson Harlot	Rosso: Crimson Harlot	Красное: Crimson Harlot
+s:redbreast sunfish	Redbreast Sunfish	Crapet rouge	Pez sol pechirrojo	Persico sole pettorosso	Красногрудый солнечник
+s:redfin pickerel	Redfin Pickerel	Brochet d'Amérique	Lucio de aleta roja	Luccio pinnerosse	Американская щука
+s:region_abismokey	Abismo Key	Abismo Key	Abismo Key	Abismo Key	Abismo Key
+s:region_ambrosia	Ambrosia	Ambrosia	Ambrosia	Ambrosia	Ambrosia
+s:region_belpoint	Bel Point	Bel Point	Bel Point	Bel Point	Bel Point
+s:region_belville	Belville	Belville	Belville	Belville	Belville
+s:region_bobcatkey	Bobcat Key	Bobcat Key	Bobcat Key	Bobcat Key	Bobcat Key
+s:region_bonanza	Bonanza	Bonanza	Bonanza	Bonanza	Bonanza
+s:region_buckskinswamp	Buckskin Swamp	Buckskin Swamp	Buckskin Swamp	Buckskin Swamp	Buckskin Swamp
+s:region_capri	Capri	Capri	Capri	Capri	Capri
+s:region_corsairkey	Corsair Key	Corsair Key	Corsair Key	Corsair Key	Corsair Key
+s:region_crudeislands	Crude Islands	Crude Islands	Crude Islands	Crude Islands	Crude Islands
+s:region_draperisland	Draper Island	Draper Island	Draper Island	Draper Island	Draper Island
+s:region_eastlummoxcounty	East Lummox County	East Lummox County	East Lummox County	East Lummox County	East Lummox County
+s:region_emeraldsprings	Emerald Springs	Emerald Springs	Emerald Springs	Emerald Springs	Emerald Springs
+s:region_featherstoneislands	Featherstone Islands	Featherstone Islands	Featherstone Islands	Featherstone Islands	Featherstone Islands
+s:region_framptonislands	Frampton Islands	Frampton Islands	Frampton Islands	Frampton Islands	Frampton Islands
+s:region_frogswater	Frogswater	Frogswater	Frogswater	Frogswater	Frogswater
+s:region_gellhorn	Gellhorn	Gellhorn	Gellhorn	Gellhorn	Gellhorn
+s:region_grassrivers	Grassrivers	Grassrivers	Grassrivers	Grassrivers	Grassrivers
+s:region_grayson	Grayson	Grayson	Grayson	Grayson	Grayson
+s:region_hamlet	Hamlet	Hamlet	Hamlet	Hamlet	Hamlet
+s:region_hydeisland	Hyde Island	Hyde Island	Hyde Island	Hyde Island	Hyde Island
+s:region_kalaga	Kalaga	Kalaga	Kalaga	Kalaga	Kalaga
+s:region_kelly_county	Kelly County	Kelly County	Kelly County	Kelly County	Kelly County
+s:region_keylento	Key Lento	Key Lento	Key Lento	Key Lento	Key Lento
+s:region_leonard_county	Leonard County	Leonard County	Leonard County	Leonard County	Leonard County
+s:region_littlehardinisland	Little Hardin Island	Little Hardin Island	Little Hardin Island	Little Hardin Island	Little Hardin Island
+s:region_lummox_county	Lummox County	Lummox County	Lummox County	Lummox County	Lummox County
+s:region_manifestcanyon	Manifest Canyon	Manifest Canyon	Manifest Canyon	Manifest Canyon	Manifest Canyon
+s:region_mariana_county	Mariana County	Mariana County	Mariana County	Mariana County	Mariana County
+s:region_maroonkey	Maroon Key	Maroon Key	Maroon Key	Maroon Key	Maroon Key
+s:region_milezeroairstation	Mile Zero Air Station	Mile Zero Air Station	Mile Zero Air Station	Mile Zero Air Station	Mile Zero Air Station
+s:region_millport	Millport	Millport	Millport	Millport	Millport
+s:region_moreau	Moreau	Moreau	Moreau	Moreau	Moreau
+s:region_northkellycounty	North Kelly County	North Kelly County	North Kelly County	North Kelly County	North Kelly County
+s:region_northleonardcounty	North Leonard County	North Leonard County	North Leonard County	North Leonard County	North Leonard County
+s:region_northmarianacounty	North Mariana County	North Mariana County	North Mariana County	North Mariana County	North Mariana County
+s:region_permitkeys	Permit Keys	Permit Keys	Permit Keys	Permit Keys	Permit Keys
+s:region_portgellhorn	Port Gellhorn	Port Gellhorn	Port Gellhorn	Port Gellhorn	Port Gellhorn
+s:region_richardbarebonenationalpark	Richard Barebone National Park	Richard Barebone National Park	Richard Barebone National Park	Richard Barebone National Park	Richard Barebone National Park
+s:region_riquezaskeys	Riquezas Keys	Riquezas Keys	Riquezas Keys	Riquezas Keys	Riquezas Keys
+s:region_saintattawayislands	Saint Attaway Islands	Saint Attaway Islands	Saint Attaway Islands	Saint Attaway Islands	Saint Attaway Islands
+s:region_sandbars	Sandbars	Sandbars	Sandbars	Sandbars	Sandbars
+s:region_shoelesskeys	Shoeless Keys	Shoeless Keys	Shoeless Keys	Shoeless Keys	Shoeless Keys
+s:region_southkellycounty	South Kelly County	South Kelly County	South Kelly County	South Kelly County	South Kelly County
+s:region_southleonardcounty	South Leonard County	South Leonard County	South Leonard County	South Leonard County	South Leonard County
+s:region_southvicedalecounty	South Vicedale County	South Vicedale County	South Vicedale County	South Vicedale County	South Vicedale County
+s:region_southwestlummoxcounty	Southwest Lummox County	Southwest Lummox County	Southwest Lummox County	Southwest Lummox County	Southwest Lummox County
+s:region_southwind	Southwind	Southwind	Southwind	Southwind	Southwind
+s:region_vcia	VCIA	VCIA	VCIA	VCIA	VCIA
+s:region_vice_beach	Vice Beach	Vice Beach	Vice Beach	Vice Beach	Vice Beach
+s:region_vicecity	Vice City	Vice City	Vice City	Vice City	Vice City
+s:region_vicedale_county	Vicedale County	Vicedale County	Vicedale County	Vicedale County	Vicedale County
+s:region_waningsands	Waning Sands	Waning Sands	Waning Sands	Waning Sands	Waning Sands
+s:region_watsonbay	Watson Bay	Watson Bay	Watson Bay	Watson Bay	Watson Bay
+s:region_westvicedalecounty	West Vicedale County	West Vicedale County	West Vicedale County	West Vicedale County	West Vicedale County
+s:region_wildhogpoint	Wild Hog Point	Wild Hog Point	Wild Hog Point	Wild Hog Point	Wild Hog Point
+s:region_zephyrislands	Zephyr Islands	Zephyr Islands	Zephyr Islands	Zephyr Islands	Zephyr Islands
+s:regular big ball	Regular Big Ball	Big Ball normal	Big Ball normal	Big Ball normale	Обычный Big Ball
+s:regular latte	Regular Latte	Latte normal	Latte normal	Latte normale	Обычный латте
+s:rentals	Rentals	Locations	Alquileres	Noleggi	Аренда
+s:requiredmissions	Required missions	Missions obligatoires	Misiones obligatorias	Missioni obbligatorie	Обязательные задания
+s:resistarrest	Resisting arrest	Résistance à l'arrestation	Resistencia al arresto	Resistenza all'arresto	Сопротивление аресту
+s:respawn	Respawn	Réapparition	Reaparición	Rinascita	Возрождение
+s:reverse chicken sandwich	Reverse Chicken Sandwich	Sandwich Reverse Chicken	Sándwich Reverse Chicken	Panino Reverse Chicken	Сэндвич Reverse Chicken
+s:reverse chicken sandwich meal	Reverse Chicken Sandwich Meal	Menu sandwich Reverse Chicken	Menú sándwich Reverse Chicken	Menu panino Reverse Chicken	Комбо с сэндвичем Reverse Chicken
+s:reynolds	Reynolds	Reynolds	Reynolds	Reynolds	Reynolds
+s:rhesus macaque	Rhesus Macaque	Macaque rhésus	Macaco rhesus	Macaco rhesus	Макак-резус
+s:rhinotank	Rhino tank	Char Rhino	Tanque Rhino	Carro armato Rhino	Танк Rhino
+s:rifle	Rifle	Fusil	Fusil	Fucile	Винтовка
+s:robbed_satchel_item	Robbed satchel item	Objet de sacoche volé	Objeto de bolso robado	Oggetto della borsa rubato	Предмет из украденной сумки
+s:robberies	Robberies	Braquages	Atracos	Rapine	Ограбления
+s:robbery	Robbery	Braquage	Atraco	Rapina	Ограбление
+s:rock pigeon	Rock Pigeon	Pigeon biset	Paloma bravía	Piccione selvatico	Сизый голубь
+s:rock sea bass	Rock Sea Bass	Serran de roche	Serrano de roca	Spigola di scoglio	Скальный каменный окунь
+s:roomservice	Room service	Service en chambre	Servicio de habitaciones	Servizio in camera	Обслуживание номеров
+s:root beer	Root Beer	Root beer	Cerveza de raíz	Root beer	Рутбир
+s:roseate spoonbill	Roseate Spoonbill	Spatule rosée	Espátula rosada	Spatola rosata	Розовая колпица
+s:rosé: guzzelle	Rosé: Guzzelle	Rosé : Guzzelle	Rosado: Guzzelle	Rosato: Guzzelle	Розовое: Guzzelle
+s:rottweiler	Rottweiler	Rottweiler	Rottweiler	Rottweiler	Ротвейлер
+s:round-tailed muskrat	Round-Tailed Muskrat	Rat musqué de Floride	Rata almizclera de cola redonda	Topo muschiato dalla coda rotonda	Круглохвостая ондатра
+s:routea	Route A	Itinéraire A	Ruta A	Percorso A	Маршрут A
+s:routeb	Route B	Itinéraire B	Ruta B	Percorso B	Маршрут B
+s:routec	Route C	Itinéraire C	Ruta C	Percorso C	Маршрут C
+s:rugger	Rugger	Rugger	Rugger	Rugger	Rugger
+s:rum and ecola	Rum and eCola	Rhum eCola	Ron con eCola	Rum ed eCola	Ром с eCola
+s:rum cocktail	Rum Cocktail	Cocktail au rhum	Cóctel de ron	Cocktail al rum	Ромовый коктейль
+s:rum runner	Rum Runner	Rum Runner	Rum Runner	Rum Runner	Рам раннер
+s:running	Running	Course à pied	Correr	Corsa	Бег
+s:runover	Run over	Écrasés	Atropellados	Investiti	Сбиты
+s:russian blue	Russian Blue	Bleu russe	Azul ruso	Blu di Russia	Русская голубая кошка
+s:rydeme	RydeMe	RydeMe	RydeMe	RydeMe	RydeMe
+s:safe	Safe	Coffre-fort	Caja fuerte	Cassaforte	Сейф
+s:salt fish	Salt Fish	Poisson salé	Pescado salado	Pesce salato	Солёная рыба
+s:sameweaponkill	Same-weapon kill	Élimination avec la même arme	Muerte con la misma arma	Uccisione con la stessa arma	Убийство тем же оружием
+s:san4san	San4San	San4San	San4San	San4San	San4San
+s:sanderling	Sanderling	Bécasseau sanderling	Correlimos tridáctilo	Piovanello tridattilo	Песчанка
+s:sandwich	Sandwich	Sandwich	Sándwich	Panino	Сэндвич
+s:sawgrass smoothie	Sawgrass Smoothie	Smoothie Sawgrass	Smoothie Sawgrass	Frullato Sawgrass	Смузи Sawgrass
+s:scarlet macaw	Scarlet Macaw	Ara macao	Guacamayo macao	Ara macao	Красный ара
+s:schyster	Schyster	Schyster	Schyster	Schyster	Schyster
+s:scotch on the rocks	Scotch on the Rocks	Scotch avec glaçons	Whisky escocés con hielo	Scotch con ghiaccio	Скотч со льдом
+s:scrub jay	Scrub Jay	Geai à gorge blanche	Chara floridana	Ghiandaia della boscaglia	Кустарниковая сойка
+s:seafood ravioli	Seafood Ravioli	Raviolis aux fruits de mer	Raviolis de marisco	Ravioli ai frutti di mare	Равиоли с морепродуктами
+s:secretly	Secretly	En secret	En secreto	In segreto	Тайно
+s:shifte	Shifte	Shifte	Shifte	Shifte	Shifte
+s:shitzu	Shitzu	Shitzu	Shitzu	Shitzu	Shitzu
+s:shooting	Shooting	Tir	Disparos	Sparatoria	Стрельба
+s:shop	Shop	Boutique	Tienda	Negozio	Магазин
+s:shorefrontbankrobberylocations	Shorefront banks (robberies)	Banques Shorefront (braquages)	Bancos Shorefront (atracos)	Banche Shorefront (rapine)	Банки Shorefront (ограбления)
+s:short-beaked common dolphin	Short-Beaked Common Dolphin	Dauphin commun à bec court	Delfín común de rostro corto	Delfino comune	Обыкновенный дельфин
+s:shotgun	Shotgun	Fusil à pompe	Escopeta	Fucile a pompa	Дробовик
+s:sirius	Sirius	Sirius	Sirius	Sirius	Sirius
+s:slimjim	Slim jim	Slim jim	Slim jim	Slim jim	Слим-джим
+s:slushie	Slushie	Granité	Granizado	Granita	Слаш
+s:smashngrabsrobbery	Smash-and-grab robbery	Casse de vitrine	Robo con rotura de escaparate	Spaccata	Налёт с разбитием витрины
+s:smoothie	Smoothie	Smoothie	Smoothie	Frullato	Смузи
+s:snacks	Snacks	En-cas	Aperitivos	Snack	Закуски
+s:snapgun	Snap gun	Pistolet à crocheter	Pistola ganzúa	Pistola grimaldello	Пистолет-отмычка
+s:snapping turtle	Snapping Turtle	Tortue serpentine	Tortuga mordedora	Tartaruga azzannatrice	Каймановая черепаха
+s:snowbird	Snowbird	Snowbird	Snowbird	Snowbird	Сноуберд
+s:soda	Soda	Soda	Refresco	Bibita	Газировка
+s:soda bottle	Soda Bottle	Bouteille de soda	Botella de refresco	Bottiglia di bibita	Бутылка газировки
+s:softshell turtle	Softshell Turtle	Tortue à carapace molle	Tortuga de caparazón blando	Tartaruga dal guscio molle	Мягкотелая черепаха
+s:soldcash	Cash from sales	Ventes (argent)	Ventas (dinero)	Vendite (soldi)	Продажи (деньги)
+s:soldcollectibles	Collectibles sold	Objets de collection vendus	Coleccionables vendidos	Collezionabili venduti	Продано коллекционных предметов
+s:solddrugs	Drugs sold	Drogues vendues	Drogas vendidas	Droghe vendute	Продано наркотиков
+s:soldfence	Sold to fence	Vendus au receleur	Vendidos al perista	Venduti al ricettatore	Продано скупщику
+s:soldjewelry	Jewelry sold	Bijoux vendus	Joyas vendidas	Gioielli venduti	Продано украшений
+s:soldkentontreasures	Kenton treasures sold	Trésors Kenton vendus	Tesoros Kenton vendidos	Tesori Kenton venduti	Продано сокровищ Kenton
+s:soldsportscards	Sports cards sold	Cartes de sport vendues	Cromos deportivos vendidos	Figurine sportive vendute	Продано спортивных карточек
+s:soldvehicles	Vehicles sold	Véhicules vendus	Vehículos vendidos	Veicoli venduti	Продано транспорта
+s:soot-spotted cottontail rabbit	Soot-Spotted Cottontail Rabbit	Lapin à queue blanche tacheté de suie	Conejo de cola de algodón con manchas de hollín	Minilepre a macchie fuligginose	Флоридский кролик с пятнами сажи
+s:southern leopard frog	Southern Leopard Frog	Grenouille léopard du Sud	Rana leopardo del sur	Rana leopardo meridionale	Южная леопардовая лягушка
+s:southern toad	Southern Toad	Crapaud du Sud	Sapo sureño	Rospo meridionale	Южная жаба
+s:specialability	Special ability	Capacité spéciale	Habilidad especial	Abilità speciale	Особая способность
+s:specialabilitymax	Max special ability	Capacité spéciale max.	Habilidad especial máx.	Abilità speciale max	Макс. особая способность
+s:spectacled caiman	Spectacled Caiman	Caïman à lunettes	Caimán de anteojos	Caimano dagli occhiali	Очковый кайман
+s:speeder	Speeder	Speeder	Speeder	Speeder	Speeder
+s:sperm whale	Sperm Whale	Cachalot	Cachalote	Capodoglio	Кашалот
+s:sports	Sports	Sport	Deportes	Sport	Спорт
+s:spot-breasted oriole	Spot-Breasted Oriole	Oriole maculé	Bolsero pechimanchado	Ittero pettomacchiato	Пятнистогрудый трупиал
+s:spotted eagle ray	Spotted Eagle Ray	Raie léopard	Chucho pintado	Aquila di mare maculata	Пятнистый орляк
+s:spotted moray eel	Spotted Moray Eel	Murène tachetée	Morena pintada	Murena maculata	Пятнистая мурена
+s:spotted sandpiper	Spotted Sandpiper	Chevalier grivelé	Andarríos maculado	Piro piro macchiato	Пятнистый перевозчик
+s:spotted wild boar	Spotted Wild Boar	Sanglier tacheté	Jabalí manchado	Cinghiale maculato	Пятнистый кабан
+s:sprinting	Sprinting	Sprint	Esprint	Scatto	Спринт
+s:sprunk big chug	Sprunk Big Chug	Sprunk Big Chug	Sprunk Big Chug	Sprunk Big Chug	Sprunk Big Chug
+s:sprunk fuel multipack	Sprunk Fuel Multipack	Multipack Sprunk Fuel	Multipack Sprunk Fuel	Multipack Sprunk Fuel	Мультипак Sprunk Fuel
+s:sprunk fuel soda	Sprunk Fuel Soda	Soda Sprunk Fuel	Refresco Sprunk Fuel	Bibita Sprunk Fuel	Газировка Sprunk Fuel
+s:sprunk light big chug	Sprunk Light Big Chug	Sprunk Light Big Chug	Sprunk Light Big Chug	Sprunk Light Big Chug	Sprunk Light Big Chug
+s:sprunk light soda	Sprunk Light Soda	Soda Sprunk Light	Refresco Sprunk Light	Bibita Sprunk Light	Газировка Sprunk Light
+s:sprunk soda	Sprunk Soda	Soda Sprunk	Refresco Sprunk	Bibita Sprunk	Газировка Sprunk
+s:sprunk sub zero	Sprunk Sub Zero	Sprunk Sub Zero	Sprunk Sub Zero	Sprunk Sub Zero	Sprunk Sub Zero
+s:squat	Squat	Squat	Sentadilla	Squat	Приседания
+s:stamina	Stamina	Endurance	Resistencia	Resistenza	Выносливость
+s:staminamax	Max stamina	Endurance max.	Resistencia máx.	Resistenza max	Макс. выносливость
+s:standard poodle	Standard Poodle	Caniche royal	Caniche estándar	Barbone standard	Большой пудель
+s:stanley	Stanley	Stanley	Stanley	Stanley	Stanley
+s:stashbag	Stash bag	Sac de planque	Bolsa de alijo	Borsa per la refurtiva	Сумка-тайник
+s:steak sub and shake	Steak Sub and Shake	Sub au steak et milk-shake	Submarino de filete y batido	Sub con bistecca e frappè	Саб со стейком и молочный коктейль
+s:steak sub sandwich	Steak Sub Sandwich	Sandwich sub au steak	Bocadillo submarino de filete	Panino sub con bistecca	Саб-сэндвич со стейком
+s:stealth	Stealth	Discrétion	Sigilo	Furtività	Скрытность
+s:stealthmelee	Stealth melee	Corps à corps furtif	Cuerpo a cuerpo sigiloso	Corpo a corpo furtivo	Скрытый ближний бой
+s:stealthmeleeortakedown	Stealth melee or takedown	Corps à corps furtif ou neutralisation	Cuerpo a cuerpo sigiloso o derribo	Corpo a corpo furtivo o atterramento	Скрытый удар или устранение
+s:stealthrunning	Stealth running	Course furtive	Carrera sigilosa	Corsa furtiva	Скрытный бег
+s:steamboat beer	Steamboat Beer	Bière Steamboat	Cerveza Steamboat	Birra Steamboat	Пиво Steamboat
+s:stolengoods	Stolen goods	Biens volés	Bienes robados	Merce rubata	Краденое
+s:stoplight parrotfish	Stoplight Parrotfish	Poisson-perroquet feu	Loro colorado	Pesce pappagallo semaforo	Светофорная рыба-попугай
+s:stoppie	Stoppie	Stoppie	Stoppie	Stoppie	Стоппи
+s:storymissions	Story missions	Missions principales	Misiones de la historia	Missioni della storia	Сюжетные задания
+s:strawberry	Strawberry	Fraise	Fresa	Fragola	Клубника
+s:strawberry ice cream	Strawberry Ice Cream	Glace à la fraise	Helado de fresa	Gelato alla fragola	Клубничное мороженое
+s:strawberry shake	Strawberry Shake	Milk-shake à la fraise	Batido de fresa	Frappè alla fragola	Клубничный молочный коктейль
+s:streak	Streak	Série	Racha	Serie	Серия
+s:striped bass	Striped Bass	Bar rayé	Lubina estriada	Spigola striata	Полосатый лаврак
+s:striped tabby	Striped Tabby	Tabby rayé	Atigrado rayado	Tabby striato	Полосатый табби
+s:stronzo beer	Stronzo Beer	Bière Stronzo	Cerveza Stronzo	Birra Stronzo	Пиво Stronzo
+s:stuntjumps	Stunt jumps	Sauts cascades	Saltos acrobáticos	Salti acrobatici	Трюковые прыжки
+s:sub sandwich	Sub Sandwich	Sandwich sub	Bocadillo submarino	Panino sub	Саб-сэндвич
+s:successfulextraction	Successful extraction	Extraction réussie	Extracción con éxito	Estrazione riuscita	Успешная эвакуация
+s:sunrise mimosa	Sunrise Mimosa	Mimosa Sunrise	Mimosa Sunrise	Mimosa Sunrise	Мимоза «Санрайз»
+s:super	Supercars	Supersportives	Superdeportivos	Supercar	Суперкары
+s:super red iguana	Super Red Iguana	Iguane super rouge	Iguana súper roja	Iguana super rossa	Суперкрасная игуана
+s:surf and turf	Surf and Turf	Terre et mer	Mar y tierra	Terra e mare	Сёрф-энд-тёрф
+s:swamp dog	Swamp Dog	Swamp Dog	Swamp Dog	Swamp Dog	Swamp Dog
+s:swat	SWAT	SWAT	SWAT	SWAT	SWAT
+s:sweetgrass tea	Sweetgrass Tea	Thé Sweetgrass	Té Sweetgrass	Tè Sweetgrass	Чай Sweetgrass
+s:swimming	Swimming	Natation	Natación	Nuoto	Плавание
+s:syntheticslabmissions	Synthetics lab missions	Missions du labo de synthèse	Misiones del laboratorio de sintéticos	Missioni del laboratorio di sintetiche	Задания лаборатории синтетики
+s:tabby	Tabby	Chat tigré	Atigrado	Tabby	Табби
+s:taci	Taci	Taci	Taci	Taci	Taci
+s:taco classico	Taco Classico	Taco Classico	Taco Classico	Taco Classico	Taco Classico
+s:taco classico meal	Taco Classico Meal	Menu Taco Classico	Menú Taco Classico	Menu Taco Classico	Комбо Taco Classico
+s:taco_mrtastyrobbery_spec	Mr. Tasty taco truck robbery	Braquage du food truck Mr. Tasty	Atraco al camión de tacos Mr. Tasty	Rapina al furgone dei tacos Mr. Tasty	Ограбление фургона Mr. Tasty
+s:tacos	Tacos	Tacos	Tacos	Tacos	Тако
+s:takedown	Takedown	Neutralisation	Derribo	Atterramento	Устранение
+s:tamarro spritz	Tamarro Spritz	Spritz Tamarro	Spritz Tamarro	Spritz Tamarro	Шприц Tamarro
+s:tank	Tank	Char	Tanque	Carro armato	Танк
+s:tasks	Tasks	Tâches	Tareas	Compiti	Задачи
+s:tattoo	Tattoo	Tatouage	Tatuaje	Tatuaggio	Татуировка
+s:tattoorobberylocations	Tattoo parlors (robberies)	Salons de tatouage (braquages)	Estudios de tatuaje (atracos)	Studi di tatuaggi (rapine)	Тату-салоны (ограбления)
+s:tattoos	Tattoos	Tatouages	Tatuajes	Tatuaggi	Татуировки
+s:taxis	Taxis	Taxis	Taxis	Taxi	Такси
+s:tequila shot	Tequila Shot	Shot de tequila	Chupito de tequila	Shot di tequila	Шот текилы
+s:tequila sunrise	Tequila Sunrise	Tequila Sunrise	Tequila sunrise	Tequila Sunrise	Текила санрайз
+s:theft	Theft	Vol	Robo	Furto	Кража
+s:thefthorse	Horse theft	Vol de cheval	Robo de caballo	Furto di cavallo	Кража лошади
+s:theftlivestock	Livestock theft	Vol de bétail	Robo de ganado	Furto di bestiame	Кража скота
+s:theftvehicle	Vehicle theft	Vol de véhicule	Robo de vehículo	Furto di veicolo	Угон транспорта
+s:threaten	Threatening	Menaces	Amenazas	Minacce	Угрозы
+s:threatenlaw	Threatening police	Menaces envers la police	Amenazas a la policía	Minacce alla polizia	Угрозы полиции
+s:thrillbillymudclubgroup	Thrillbilly Mud Club group	Groupe du Thrillbilly Mud Club	Grupo del Thrillbilly Mud Club	Gruppo del Thrillbilly Mud Club	Группа Thrillbilly Mud Club
+s:throat	Throat	Gorge	Garganta	Gola	Горло
+s:throb protein bar	Throb Protein Bar	Barre protéinée Throb	Barrita de proteínas Throb	Barretta proteica Throb	Протеиновый батончик Throb
+s:throwing	Throwing	Lancer	Lanzamiento	Lancio	Метание
+s:tickets	Tickets	Billets	Entradas	Biglietti	Билеты
+s:tiger grouper	Tiger Grouper	Badèche tigre	Cuna gata	Cernia tigre	Тигровый групер
+s:tiger shark	Tiger Shark	Requin-tigre	Tiburón tigre	Squalo tigre	Тигровая акула
+s:till	Till	Caisse	Caja registradora	Cassa	Касса
+s:tipping	Tipping	Pourboires	Propinas	Mance	Чаевые
+s:tippingdancer	Tips to dancers	Pourboires aux danseuses	Propinas a bailarinas	Mance alle ballerine	Чаевые танцовщицам
+s:tippingdrivers	Tips to drivers	Pourboires aux chauffeurs	Propinas a conductores	Mance agli autisti	Чаевые водителям
+s:tippinghotel	Hotel tips	Pourboires à l'hôtel	Propinas en el hotel	Mance in hotel	Чаевые в отеле
+s:tippingwaiters	Tips to waiters	Pourboires aux serveurs	Propinas a camareros	Mance ai camerieri	Чаевые официантам
+s:tired	Tired	Fatigué	Cansado	Stanco	Устал
+s:tireflip	Tire flip	Retournement de pneu	Volteo de neumático	Ribaltamento dello pneumatico	Переворот шины
+s:tollbooth	Tollbooth	Péage	Peaje	Casello	Пункт оплаты проезда
+s:tool_lure_freshwater_med_#	Freshwater lure (medium) #	Leurre d'eau douce (moyen) #	Señuelo de agua dulce (mediano) #	Esca d'acqua dolce (media) #	Пресноводная приманка (средняя) #
+s:tool_lure_freshwater_small_#	Freshwater lure (small) #	Leurre d'eau douce (petit) #	Señuelo de agua dulce (pequeño) #	Esca d'acqua dolce (piccola) #	Пресноводная приманка (малая) #
+s:tool_lure_freshwater_special_#	Freshwater lure (special) #	Leurre d'eau douce (spécial) #	Señuelo de agua dulce (especial) #	Esca d'acqua dolce (speciale) #	Пресноводная приманка (особая) #
+s:tool_lure_saltwater_large_#	Saltwater lure (large) #	Leurre d'eau de mer (grand) #	Señuelo de agua salada (grande) #	Esca d'acqua salata (grande) #	Морская приманка (большая) #
+s:tool_lure_saltwater_med_#	Saltwater lure (medium) #	Leurre d'eau de mer (moyen) #	Señuelo de agua salada (mediano) #	Esca d'acqua salata (media) #	Морская приманка (средняя) #
+s:tool_lure_saltwater_small_#	Saltwater lure (small) #	Leurre d'eau de mer (petit) #	Señuelo de agua salada (pequeño) #	Esca d'acqua salata (piccola) #	Морская приманка (малая) #
+s:tool_mobile_phone	Mobile phone	Téléphone portable	Teléfono móvil	Cellulare	Мобильный телефон
+s:torta sandwich	Torta Sandwich	Sandwich torta	Torta mexicana	Panino torta	Сэндвич торта
+s:total	Total	Total	Total	Totale	Всего
+s:totalstunts	Total stunts	Cascades (total)	Acrobacias (total)	Acrobazie (totale)	Всего трюков
+s:trainrobbery	Train robbery	Braquage de train	Atraco al tren	Rapina al treno	Ограбление поезда
+s:transport	Transport	Transport	Transporte	Trasporto	Транспорт
+s:travelled	Travelled	Parcouru	Recorrido	Percorso	Пройдено
+s:travelledfoot	On foot	À pied	A pie	A piedi	Пешком
+s:treadmill	Treadmill	Tapis de course	Cinta de correr	Tapis roulant	Беговая дорожка
+s:trespass	Trespassing	Intrusion	Allanamiento	Violazione di proprietà	Незаконное проникновение
+s:tricolored heron	Tricolored Heron	Aigrette tricolore	Garceta tricolor	Airone tricolore	Трёхцветная цапля
+s:trophy	Trophy	Trophée	Trofeo	Trofeo	Трофей
+s:truffade	Truffade	Truffade	Truffade	Truffade	Truffade
+s:trumpeter swan	Trumpeter Swan	Cygne trompette	Cisne trompetero	Cigno trombettiere	Лебедь-трубач
+s:trunks	Trunks	Coffres	Maleteros	Bagagliai	Багажники
+s:trustingtheprocessextraction	Extraction, Trusting the Process	Extraction, Trusting the Process	Extracción, Trusting the Process	Estrazione, Trusting the Process	Эвакуация, Trusting the Process
+s:tuff	Tuff	Tuff	Tuff	Tuff	Tuff
+s:turkey vulture	Turkey Vulture	Urubu à tête rouge	Aura gallipavo	Avvoltoio collorosso	Индейковый гриф
+s:twisted desire merlot	Twisted Desire Merlot	Merlot Twisted Desire	Merlot Twisted Desire	Merlot Twisted Desire	Мерло Twisted Desire
+s:two-headed gator	Two-Headed Gator	Alligator à deux têtes	Aligátor bicéfalo	Alligatore a due teste	Двухголовый аллигатор
+s:twowheel	Two wheels	Sur deux roues	Sobre dos ruedas	Su due ruote	На двух колёсах
+s:ubermach	Ubermacht	Ubermacht	Ubermacht	Ubermacht	Ubermacht
+s:unarmedassault	Unarmed assault	Agression à mains nues	Agresión sin armas	Aggressione a mani nude	Нападение без оружия
+s:unarmedassaultlaw	Unarmed assault on police	Agression de policier à mains nues	Agresión sin armas a un policía	Aggressione a mani nude a un agente	Нападение на полицейского без оружия
+s:unaware	Unaware	Pris par surprise	Desprevenido	Ignaro	Врасплох
+s:underthebridge	Under the bridge	Sous le pont	Bajo el puente	Sotto il ponte	Под мостом
+s:underwater	Underwater	Sous l'eau	Bajo el agua	Sott'acqua	Под водой
+s:unhealthy	Unhealthy	En mauvaise santé	Poco saludable	Malsano	Нездоров
+s:unique black bear	Unique Black Bear	Ours noir unique	Oso negro único	Orso nero unico	Уникальный чёрный медведь
+s:unique buck	Unique Buck	Cerf mâle unique	Ciervo macho único	Cervo maschio unico	Уникальный олень-самец
+s:unique coyote	Unique Coyote	Coyote unique	Coyote único	Coyote unico	Уникальный койот
+s:unique crocodile	Unique Crocodile	Crocodile unique	Cocodrilo único	Coccodrillo unico	Уникальный крокодил
+s:unique panther	Unique Panther	Panthère unique	Pantera única	Pantera unica	Уникальная пантера
+s:unique swamp alligator	Unique Swamp Alligator	Alligator des marais unique	Aligátor de pantano único	Alligatore di palude unico	Уникальный болотный аллигатор
+s:unique white fox	Unique White Fox	Renard blanc unique	Zorro blanco único	Volpe bianca unica	Уникальная белая лиса
+s:unique wild boar	Unique Wild Boar	Sanglier unique	Jabalí único	Cinghiale unico	Уникальный кабан
+s:uniqueequipment	Unique equipment	Équipement unique	Equipo único	Equipaggiamento unico	Уникальное снаряжение
+s:uniqueweapon	Unique weapon	Arme unique	Arma única	Arma unica	Уникальное оружие
+s:unpaidtoll	Unpaid toll	Péage impayé	Peaje sin pagar	Pedaggio non pagato	Неоплаченный проезд
+s:valley bike chardonnay	Valley Bike Chardonnay	Chardonnay Valley Bike	Chardonnay Valley Bike	Chardonnay Valley Bike	Шардоне Valley Bike
+s:vandalism	Vandalism	Vandalisme	Vandalismo	Vandalismo	Вандализм
+s:vandalismlaw	Vandalism of police property	Vandalisme sur bien de police	Vandalismo contra la policía	Vandalismo contro la polizia	Вандализм против полиции
+s:vandalismvehicle	Vehicle vandalism	Vandalisme sur véhicule	Vandalismo de vehículos	Vandalismo su veicolo	Порча транспорта
+s:vandalismvehiclelaw	Police vehicle vandalism	Vandalisme sur véhicule de police	Vandalismo de vehículo policial	Vandalismo su veicolo della polizia	Порча полицейского транспорта
+s:vanilla ice cream	Vanilla Ice Cream	Glace à la vanille	Helado de vainilla	Gelato alla vaniglia	Ванильное мороженое
+s:vape	Vape	Vapoteuse	Vapeador	Svapo	Вейп
+s:vapid	Vapid	Vapid	Vapid	Vapid	Vapid
+s:vault	Vault	Chambre forte	Cámara acorazada	Caveau	Хранилище
+s:vaultrobbery	Vault robbery	Braquage de chambre forte	Atraco a la cámara acorazada	Rapina al caveau	Ограбление хранилища
+s:vcgroup	VC group	Groupe VC	Grupo VC	Gruppo VC	Группа VC
+s:vegan big ball	Vegan Big Ball	Big Ball végane	Big Ball vegano	Big Ball vegano	Веганский Big Ball
+s:vegan big ball meal	Vegan Big Ball Meal	Menu Big Ball végane	Menú Big Ball vegano	Menu Big Ball vegano	Комбо с веганским Big Ball
+s:vehdb	Vehicles (driver)	Véhicules (conducteur)	Vehículos (conductor)	Veicoli (guidatore)	Транспорт (водитель)
+s:vehicle	Vehicle	Véhicule	Vehículo	Veicolo	Транспорт
+s:vehicle_weaponspec_player_buzzard_default	Buzzard weapons	Armes du Buzzard	Armas del Buzzard	Armi del Buzzard	Оружие Buzzard
+s:vehicledestruction	Vehicle destruction	Destruction de véhicule	Destrucción de vehículo	Distruzione di veicolo	Уничтожение транспорта
+s:vehicledestructionlaw	Police vehicle destruction	Destruction de véhicule de police	Destrucción de vehículo policial	Distruzione di veicolo della polizia	Уничтожение полицейского транспорта
+s:vehiclejump	Vehicle jump	Saut en véhicule	Salto con vehículo	Salto con il veicolo	Прыжок на транспорте
+s:vehiclemaintenance	Vehicle maintenance	Entretien de véhicule	Mantenimiento de vehículo	Manutenzione del veicolo	Обслуживание транспорта
+s:vehiclemods	Vehicle mods	Modifs de véhicule	Mejoras de vehículo	Modifiche del veicolo	Тюнинг
+s:vehiclepurchases	Vehicle purchases	Achats de véhicules	Compras de vehículos	Acquisti di veicoli	Покупки транспорта
+s:vehiclerecharge	Vehicle recharge	Recharge de véhicule	Recarga de vehículo	Ricarica del veicolo	Зарядка транспорта
+s:vehiclerecover	Vehicle recovery	Récupération de véhicule	Recuperación de vehículo	Recupero del veicolo	Возврат транспорта
+s:vehiclerefuel	Vehicle refuel	Plein d'essence	Repostaje	Rifornimento	Заправка
+s:vehicleregistration	Vehicle registration	Immatriculation	Matriculación	Immatricolazione	Регистрация транспорта
+s:vehiclerepairs	Vehicle repairs	Réparations de véhicule	Reparaciones de vehículo	Riparazioni del veicolo	Ремонт транспорта
+s:vehicles	Vehicles	Véhicules	Vehículos	Veicoli	Транспорт
+s:vehicleweapon	Vehicle weapon	Arme de véhicule	Arma de vehículo	Arma del veicolo	Оружие транспорта
+s:venus	Venus	Venus	Venus	Venus	Venus
+s:viceseven	Vice Seven	Vice Seven	Vice Seven	Vice Seven	Vice Seven
+s:vitality manifestick	Vitality Manifestick	Vitality Manifestick	Vitality Manifestick	Vitality Manifestick	Vitality Manifestick
+s:vodka	Vodka	Vodka	Vodka	Vodka	Водка
+s:vodka soda	Vodka Soda	Vodka soda	Vodka con soda	Vodka soda	Водка с содовой
+s:vodka sprunk fuel	Vodka Sprunk Fuel	Vodka Sprunk Fuel	Vodka con Sprunk Fuel	Vodka e Sprunk Fuel	Водка со Sprunk Fuel
+s:vodka tonic	Vodka Tonic	Vodka tonic	Vodka con tónica	Vodka tonic	Водка с тоником
+s:voidpuzzle	Void puzzle	Énigme du vide	Puzle del vacío	Enigma del vuoto	Головоломка пустоты
+s:vézelay bordeaux	Vézelay Bordeaux	Bordeaux Vézelay	Burdeos Vézelay	Bordeaux Vézelay	Бордо Vézelay
+s:vézelay montrachet	Vézelay Montrachet	Montrachet Vézelay	Montrachet Vézelay	Montrachet Vézelay	Монраше Vézelay
+s:wagyu gold leaf burger	Wagyu Gold Leaf Burger	Burger au wagyu et feuille d'or	Hamburguesa de wagyu con pan de oro	Burger di wagyu con foglia d'oro	Бургер из вагю с сусальным золотом
+s:walking	Walking	Marche	Caminar	Camminata	Ходьба
+s:wallet	Wallet	Portefeuille	Cartera	Portafoglio	Кошелёк
+s:walter	Walter	Walter	Walter	Walter	Walter
+s:wasted	Wasted	Mort	Muerto	Morto	Погиб
+s:water	Water	Eau	Agua	Acqua	Вода
+s:watercraft	Watercraft	Embarcations	Embarcaciones	Imbarcazioni	Водный транспорт
+s:watermelon martini	Watermelon Martini	Martini pastèque	Martini de sandía	Martini all'anguria	Арбузный мартини
+s:weapon	Weapon	Arme	Arma	Arma	Оружие
+s:weaponpossession	Weapon possession	Port d'arme illégal	Posesión de armas	Possesso di armi	Незаконное хранение оружия
+s:weapons	Weapons	Armes	Armas	Armi	Оружие
+s:weaponslot_longarm	Long gun slot	Emplacement arme longue	Ranura de arma larga	Slot arma lunga	Слот длинноствольного оружия
+s:weaponslot_melee	Melee slot	Emplacement mêlée	Ranura cuerpo a cuerpo	Slot corpo a corpo	Слот ближнего боя
+s:weaponslot_shortarm	Sidearm slot	Emplacement arme de poing	Ranura de arma corta	Slot arma corta	Слот короткоствольного оружия
+s:weaponslot_thrown	Throwable slot	Emplacement arme de jet	Ranura de arma arrojadiza	Slot arma da lancio	Слот метательного оружия
+s:weaponslot_unarmed	Unarmed slot	Emplacement mains nues	Ranura sin armas	Slot disarmato	Слот без оружия
+s:weaponsmods	Weapon mods	Modifs d'arme	Mejoras de armas	Modifiche delle armi	Модификации оружия
+s:weaponspec_melee_golfclub_default	Golf club	Club de golf	Palo de golf	Mazza da golf	Клюшка для гольфа
+s:weaponspec_melee_hammer_default	Hammer	Marteau	Martillo	Martello	Молоток
+s:weaponspec_melee_machete_default	Machete	Machette	Machete	Machete	Мачете
+s:weaponspec_melee_pipewrench_default	Pipe wrench	Clé à tube	Llave grifa	Chiave a tubo	Трубный ключ
+s:weaponspec_melee_switchblade_default	Switchblade	Cran d'arrêt	Navaja automática	Coltello a scatto	Выкидной нож
+s:weaponspec_proximity_mine_default	Proximity mine	Mine de proximité	Mina de proximidad	Mina di prossimità	Мина с датчиком приближения
+s:weaponspec_special_flaregun_default	Flare gun	Pistolet de détresse	Pistola de bengalas	Pistola lanciarazzi	Ракетница
+s:weaponspec_sports_american_football_default	American football	Ballon de football américain	Balón de fútbol americano	Pallone da football americano	Мяч для американского футбола
+s:weaponspec_sports_american_football_mini	Mini American football	Mini ballon de football américain	Minibalón de fútbol americano	Mini pallone da football americano	Мини-мяч для американского футбола
+s:weaponspec_sports_basketball_default	Basketball	Ballon de basket	Balón de baloncesto	Pallone da basket	Баскетбольный мяч
+s:weaponspec_sports_flying_disc_default	Flying disc	Frisbee	Disco volador	Frisbee	Летающий диск
+s:weaponspec_sports_tennis_racket_default	Tennis racket	Raquette de tennis	Raqueta de tenis	Racchetta da tennis	Теннисная ракетка
+s:weaponspec_sports_volleyball_default	Volleyball	Ballon de volley	Balón de voleibol	Pallone da pallavolo	Волейбольный мяч
+s:weaponspec_thrown_item_default	Thrown item	Objet lancé	Objeto lanzado	Oggetto lanciato	Брошенный предмет
+s:weaponsshop	Weapon shop	Armurerie	Armería	Armeria	Оружейный магазин
+s:weed	Weed	Herbe	Hierba	Erba	Трава
+s:weight	Weight	Poids	Peso	Peso	Вес
+s:western	Western	Western	Western	Western	Western
+s:western chimpanzee	Western Chimpanzee	Chimpanzé d'Afrique de l'Ouest	Chimpancé occidental	Scimpanzé occidentale	Западный шимпанзе
+s:western osprey	Western Osprey	Balbuzard pêcheur	Águila pescadora	Falco pescatore	Скопа
+s:wheelie	Wheelie	Roue arrière	Caballito	Impennata	Вилли
+s:whiffler	Whiffler	Whiffler	Whiffler	Whiffler	Whiffler
+s:whiledrunk	While drunk	En état d'ivresse	Borracho	Da ubriaco	В нетрезвом виде
+s:whilewanted	While wanted	En étant recherché	Con búsqueda activa	Da ricercato	В розыске
+s:whiskey	Whiskey	Whisky	Whisky	Whisky	Виски
+s:whiskey bullet shot	Whiskey Bullet Shot	Shot de whisky Bullet	Chupito de whisky Bullet	Shot di whisky Bullet	Шот виски Bullet
+s:whiskey shot	Whiskey Shot	Shot de whisky	Chupito de whisky	Shot di whisky	Шот виски
+s:white wine	White Wine	Vin blanc	Vino blanco	Vino bianco	Белое вино
+s:white-headed capuchin	White-Headed Capuchin	Capucin à tête blanche	Capuchino de cara blanca	Cappuccino dalla testa bianca	Белоплечий капуцин
+s:whitetail deer	Whitetail Deer	Cerf de Virginie	Ciervo de cola blanca	Cervo dalla coda bianca	Белохвостый олень
+s:whooping crane	Whooping Crane	Grue blanche	Grulla trompetera	Gru americana	Американский журавль
+s:wild boar	Wild Boar	Sanglier	Jabalí	Cinghiale	Кабан
+s:wildanimal	Wild animal	Animal sauvage	Animal salvaje	Animale selvatico	Дикое животное
+s:withscope	With scope	Avec lunette	Con mira telescópica	Con mirino	С прицелом
+s:wood stork	Wood Stork	Tantale d'Amérique	Tántalo americano	Tantalo americano	Американский клювач
+s:xtrx	XTRX	XTRX	XTRX	XTRX	XTRX
+s:yellow	Yellow	Jaune	Amarillo	Giallo	Жёлтый
+s:yellow-crested cockatoo	Yellow-Crested Cockatoo	Cacatoès soufré	Cacatúa sulfúrea	Cacatua ciuffogiallo	Малый желтохохлый какаду
+s:yellowfin tuna	Yellowfin Tuna	Thon albacore	Atún de aleta amarilla	Tonno pinna gialla	Желтопёрый тунец
+s:yellowtail damselfish	Yellowtail Damselfish	Demoiselle à queue jaune	Damisela cola amarilla	Pesce damigella coda gialla	Желтохвостая рыба-ласточка
+s:yellowtail snapper	Yellowtail Snapper	Vivaneau queue jaune	Rabirrubia	Lutiano coda gialla	Желтохвостый луциан
+s:yhotel	Y Hotel	Y Hotel	Y Hotel	Y Hotel	Y Hotel
+s:yorkshire terrier	Yorkshire Terrier	Yorkshire terrier	Yorkshire terrier	Yorkshire terrier	Йоркширский терьер
+s:zenith	Zenith	Zenith	Zenith	Zenith	Zenith
+s:zombix	Zombix	Zombix	Zombix	Zombix	Zombix

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leonida Save Editor</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body class="intro">
+
+<!-- Décor animé : ciel au couchant, soleil rayé, mer, palmiers, lucioles. -->
+<div id="decor" aria-hidden="true">
+  <div class="ciel"></div>
+  <div class="etoiles"></div>
+  <div class="soleil"><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="mer"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <svg class="palmiers" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax slice">
+    <defs>
+      <g id="palme">
+        <path d="M0 0 C 60 -30 130 -20 190 25 C 130 0 70 0 0 6Z"/>
+      </g>
+      <g id="palmier">
+        <path d="M-6 600 C -2 450 10 300 40 170 L 50 172 C 22 300 12 450 10 600Z"/>
+        <g transform="translate(45 170)">
+          <use href="#palme" transform="rotate(-20)"/>
+          <use href="#palme" transform="rotate(25)"/>
+          <use href="#palme" transform="rotate(70) scale(.8)"/>
+          <use href="#palme" transform="scale(-1 1) rotate(-15)"/>
+          <use href="#palme" transform="scale(-1 1) rotate(30)"/>
+          <use href="#palme" transform="scale(-1 1) rotate(-55) scale(.75)"/>
+        </g>
+      </g>
+    </defs>
+    <g class="p1"><use href="#palmier" transform="translate(70 40) scale(1.05)"/></g>
+    <g class="p2"><use href="#palmier" transform="translate(230 140) scale(.8)"/></g>
+    <g class="p3"><use href="#palmier" transform="translate(1530 20) scale(-1.1 1.1)"/></g>
+    <g class="p4"><use href="#palmier" transform="translate(1370 170) scale(-.7 .7)"/></g>
+  </svg>
+  <canvas id="lucioles"></canvas>
+  <div class="grain"></div>
+</div>
+
+<header id="barre-haut">
+  <button class="marque" id="btn-maison" type="button">
+    <img class="logo" src="img/logo.svg" alt="">
+    <span class="marque-txt"><b>Leonida</b><small>Save Editor <i id="version-app"></i></small></span>
+  </button>
+  <div class="haut-droite">
+    <button class="btn-langue" id="btn-langue" type="button"><span id="langue-nom"></span><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg></button>
+    <ul class="menu-langue" id="menu-langue" hidden></ul>
+  </div>
+</header>
+
+<main>
+  <!-- 1. Choix de la plateforme -->
+  <section class="ecran actif" id="ecran-accueil">
+    <div class="accueil-tete">
+      <p class="surtitre" data-t="accueil.surtitre"></p>
+      <div class="embleme"><i></i><img src="img/logo.svg" alt=""></div>
+      <h1 class="titre-geant"><span>Leonida</span><em>Save Editor</em></h1>
+      <p class="accroche" data-t="accueil.texte"></p>
+    </div>
+    <h2 class="choix-titre" data-t="accueil.titre"></h2>
+    <div class="plateformes">
+      <button class="carte-plat xbox" data-plat="xbox" type="button">
+        <span class="plat-lueur"></span>
+        <svg class="plat-icone logo-marque" viewBox="0 0 24 24" aria-label="Xbox"><path d="M4.102 21.033C6.211 22.881 8.977 24 12 24c3.026 0 5.789-1.119 7.902-2.967 1.877-1.912-4.316-8.709-7.902-11.417-3.582 2.708-9.779 9.505-7.898 11.417zm11.16-14.406c2.5 2.961 7.484 10.313 6.076 12.912C23.002 17.48 24 14.861 24 12.004c0-3.34-1.365-6.362-3.57-8.536 0 0-.027-.022-.082-.042-.063-.022-.152-.045-.281-.045-.592 0-1.985.434-4.805 3.246zM3.654 3.426c-.057.02-.082.041-.086.042C1.365 5.642 0 8.664 0 12.004c0 2.854.998 5.473 2.661 7.533-1.401-2.605 3.579-9.951 6.08-12.91-2.82-2.813-4.216-3.245-4.806-3.245-.131 0-.223.021-.281.046v-.002zM12 3.551S9.055 1.828 6.755 1.746c-.903-.033-1.454.295-1.521.339C7.379.646 9.659 0 11.984 0H12c2.334 0 4.605.646 6.766 2.085-.068-.046-.615-.372-1.52-.339C14.946 1.828 12 3.545 12 3.545v.006z"/></svg>
+        <strong data-t="plat.xbox"></strong>
+        <span data-t="plat.xbox.d"></span>
+      </button>
+      <button class="carte-plat pc" data-plat="pc" type="button">
+        <span class="plat-lueur"></span>
+        <svg class="plat-icone" viewBox="0 0 64 64"><rect x="8" y="12" width="48" height="30" rx="3"/><path d="M24 52h16M32 42v10"/></svg>
+        <strong data-t="plat.pc"></strong>
+        <span data-t="plat.pc.d"></span>
+      </button>
+      <div class="carte-plat ps5 bientot" aria-disabled="true">
+        <span class="ruban" data-t="plat.bientot"></span>
+        <svg class="plat-icone logo-marque" viewBox="0 0 24 24" aria-label="PlayStation"><path d="M8.984 2.596v17.547l3.915 1.261V6.688c0-.69.304-1.151.794-.991.636.18.76.814.76 1.505v5.875c2.441 1.193 4.362-.002 4.362-3.152 0-3.237-1.126-4.675-4.438-5.827-1.307-.448-3.728-1.186-5.39-1.502zm4.656 16.241l6.296-2.275c.715-.258.826-.625.246-.818-.586-.192-1.637-.139-2.357.123l-4.205 1.5V14.98l.24-.085s1.201-.42 2.913-.615c1.696-.18 3.785.03 5.437.661 1.848.601 2.04 1.472 1.576 2.072-.465.6-1.622 1.036-1.622 1.036l-8.544 3.107V18.86zM1.807 18.6c-1.9-.545-2.214-1.668-1.352-2.32.801-.586 2.16-1.052 2.16-1.052l5.615-2.013v2.313L4.205 17c-.705.271-.825.632-.239.826.586.195 1.637.15 2.343-.12L8.247 17v2.074c-.12.03-.256.044-.39.073-1.939.331-3.996.196-6.038-.479z"/></svg>
+        <strong data-t="plat.ps5"></strong>
+        <span data-t="plat.ps5.d"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Xbox : glisser ou importer -->
+  <section class="ecran" id="ecran-xbox">
+    <button class="retour" data-retour type="button"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span data-t="retour"></span></button>
+    <h2 class="titre-ecran" data-t="xbox.titre"></h2>
+    <p class="sous-ecran" data-t="xbox.texte"></p>
+    <div class="depot" id="depot">
+      <div class="depot-anneaux"><i></i><i></i><i></i></div>
+      <svg class="depot-icone" viewBox="0 0 64 64"><path d="M32 8v32M20 28l12 12 12-12M10 44v8a4 4 0 004 4h36a4 4 0 004-4v-8"/></svg>
+      <strong id="depot-txt" data-t="xbox.deposer"></strong>
+      <button class="btn principal" id="btn-choisir" type="button" data-t="xbox.choisir"></button>
+      <small data-t="xbox.aide"></small>
+    </div>
+  </section>
+
+  <!-- 3. PC : liste des parties -->
+  <section class="ecran" id="ecran-pc">
+    <button class="retour" data-retour type="button"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span data-t="retour"></span></button>
+    <div class="pc-tete">
+      <div>
+        <h2 class="titre-ecran" data-t="pc.titre"></h2>
+        <p class="sous-ecran" id="pc-compte"></p>
+      </div>
+      <div class="pc-actions">
+        <button class="btn" id="btn-relancer" type="button"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2.3 5.7M20 4v7h-7"/></svg><span data-t="pc.relancer"></span></button>
+        <button class="btn" id="btn-dossier" type="button"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg><span data-t="pc.ajouter"></span></button>
+      </div>
+    </div>
+    <div class="alerte" id="pc-jeu" hidden data-t="jeu.ouvert"></div>
+    <div class="radar" id="pc-radar">
+      <div class="radar-cadran"><i></i><b></b></div>
+      <strong data-t="pc.recherche"></strong>
+      <small data-t="pc.rechercheAide"></small>
+    </div>
+    <div class="vide" id="pc-vide" hidden>
+      <strong data-t="pc.aucune"></strong>
+      <small data-t="pc.aucuneAide"></small>
+    </div>
+    <div class="slots" id="slots"></div>
+  </section>
+
+  <!-- 4. Éditeur -->
+  <section class="ecran" id="ecran-editeur">
+    <aside class="cote">
+      <button class="retour" data-retour type="button"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span data-t="retour"></span></button>
+      <div class="cote-partie">
+        <span class="anneau grand" id="ed-anneau"></span>
+        <strong id="ed-mission"></strong>
+        <small id="ed-date"></small>
+      </div>
+      <nav class="onglets" id="onglets">
+        <button data-onglet="resume" class="actif" type="button"><svg viewBox="0 0 24 24"><path d="M4 13h6V4H4zm10 7h6v-9h-6zM4 20h6v-4H4zm10-16v4h6V4z"/></svg><span data-t="nav.resume"></span></button>
+        <button data-onglet="argent" type="button"><svg viewBox="0 0 24 24"><path d="M12 3v18M17 7.5C16 6 14.3 5 12 5c-3 0-5 1.5-5 3.6 0 5 10 2.6 10 7.6 0 2-2 3.8-5 3.8-2.5 0-4.3-1-5.3-2.6"/></svg><span data-t="nav.argent"></span></button>
+        <button data-onglet="activite" type="button"><svg viewBox="0 0 24 24"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg><span data-t="nav.activite"></span></button>
+        <button data-onglet="stats" type="button"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span data-t="nav.stats"></span></button>
+        <button data-onglet="inventaire" type="button"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 016 0v2"/></svg><span data-t="nav.inventaire"></span></button>
+        <button data-onglet="persos" type="button"><svg viewBox="0 0 24 24"><path d="M8 11a3 3 0 100-6 3 3 0 000 6zM16 11a3 3 0 100-6 3 3 0 000 6zM2 20c0-3 3-5 6-5s6 2 6 5M12 20c0-3 2-5 4-5 3 0 6 2 6 5"/></svg><span data-t="nav.persos"></span></button>
+        <button data-onglet="vehicules" type="button"><svg viewBox="0 0 24 24"><path d="M5 16h14l-1.5-5.5A2 2 0 0015.6 9H8.4a2 2 0 00-1.9 1.5zM3 16h18v3H3zM7 19v2M17 19v2"/></svg><span data-t="nav.vehicules"></span></button>
+        <button data-onglet="avance" type="button"><svg viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/></svg><span data-t="nav.avance"></span></button>
+        <button data-onglet="modifs" type="button"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg><span data-t="nav.modifs"></span><em class="pastille" id="nb-modifs" hidden></em></button>
+      </nav>
+    </aside>
+
+    <div class="contenu">
+      <div class="alerte" id="ed-jeu" hidden data-t="jeu.ouvert"></div>
+
+      <div class="panneau actif" id="p-resume"></div>
+      <div class="panneau" id="p-argent"></div>
+      <div class="panneau" id="p-activite"></div>
+      <div class="panneau" id="p-stats">
+        <div class="tete-panneau"><span class="surtitre-panneau" data-t="nav.stats"></span><h3 data-t="stats.titre"></h3></div>
+        <div class="filtres">
+          <label class="recherche"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="stats-q" type="search" data-t-ph="stats.chercher"></label>
+          <div class="puces" id="stats-perso"></div>
+        </div>
+        <p class="compte" id="stats-compte"></p>
+        <div class="table-stats" id="stats-liste"></div>
+        <button class="btn plus" id="stats-plus" type="button" data-t="stats.plus" hidden></button>
+      </div>
+      <div class="panneau" id="p-inventaire"></div>
+      <div class="panneau" id="p-persos"></div>
+      <div class="panneau" id="p-vehicules"></div>
+      <div class="panneau" id="p-avance">
+        <div class="tete-panneau"><span class="surtitre-panneau" data-t="nav.avance"></span><h3 data-t="av.titre"></h3>
+        <p class="aide" data-t="av.texte"></p></div>
+        <div class="arbre" id="arbre"></div>
+      </div>
+      <div class="panneau" id="p-modifs"></div>
+    </div>
+
+    <footer class="barre-bas" id="barre-bas">
+      <span class="etat-modifs"><i></i><span id="barre-n"></span></span>
+      <div class="barre-actions">
+        <button class="btn" id="btn-annuler" type="button" data-t="barre.annuler"></button>
+        <button class="btn principal" id="btn-enregistrer" type="button"><svg viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5zM8 3v6h8V3M8 21v-7h8v7"/></svg><span data-t="barre.enregistrer"></span></button>
+      </div>
+    </footer>
+  </section>
+</main>
+
+<div id="chargeur" hidden><div class="chargeur-roue"></div><strong id="chargeur-txt"></strong></div>
+<div id="modale" hidden><div class="modale-boite" role="dialog" aria-modal="true"><h3 id="modale-titre"></h3><div id="modale-corps"></div><div class="modale-actions" id="modale-actions"></div></div></div>
+<div id="toasts"></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

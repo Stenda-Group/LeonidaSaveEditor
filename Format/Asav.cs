@@ -1,0 +1,125 @@
+using System.Buffers.Binary;
+using System.Security.Cryptography;
+using System.Text;
+
+namespace LeonidaSaveEditor.Format;
+
+/// <summary>
+/// Un emplacement de sauvegarde ASAV (le blob « 0 » d'un conteneur SARC) :
+/// en-tête de 368 octets, corps chiffré en AES-256-CTR (LZ4 + remplissage
+/// PKCS#7), puis 32 octets d'empreinte HMAC-SHA256.
+/// </summary>
+internal sealed class Asav
+{
+    public byte[] Brut { get; }
+    public byte[] Jsav { get; }
+    public string Titre { get; }
+    public DateTime EnregistreLe { get; }
+    public uint Version { get; }
+
+    private Asav(byte[] brut, byte[] jsav, string titre, DateTime enregistreLe, uint version)
+    {
+        Brut = brut; Jsav = jsav; Titre = titre; EnregistreLe = enregistreLe; Version = version;
+    }
+
+    private static uint U32(byte[] a, int i) => BinaryPrimitives.ReadUInt32LittleEndian(a.AsSpan(i));
+
+    /// <summary>Somme de contrôle de l'en-tête (Jenkins « one at a time », octets signés).</summary>
+    public static uint SommeEntete(ReadOnlySpan<byte> a)
+    {
+        uint h = 0x4bf672ed;
+        for (int i = 0; i < Constantes.TailleEntete; i++)
+        {
+            int octet = i >= Constantes.PositionSommeEntete && i < Constantes.PositionSommeEntete + 4 ? 0 : (sbyte)a[i];
+            h = unchecked((h + (uint)octet) * 1025);
+            h ^= h >> 6;
+        }
+        h = unchecked(h * 9);
+        h ^= h >> 11;
+        return unchecked(h * 32769);
+    }
+
+    public static Asav Lire(byte[] a)
+    {
+        const int H = Constantes.TailleEntete;
+        if (a.Length > Constantes.TailleMax) throw new FormatException("Fichier trop gros pour un emplacement.");
+        if (a.Length < H + 32 || Encoding.ASCII.GetString(a, 0, 4) != "ASAV")
+            throw new FormatException("Ce fichier n'est pas une sauvegarde ASAV (choisir le fichier « 0 » d'un dossier SARC).");
+
+        uint version = U32(a, 4);
+        if (version is not (1 or 2) || U32(a, 8) != 1 || U32(a, 12) != 3 || U32(a, 20) != H)
+            throw new FormatException("Emplacement non pris en charge : seules les sauvegardes d'histoire (SARC) le sont.");
+        if (U32(a, 16) != 384 || U32(a, Constantes.PositionTailleFichier) != a.Length)
+            throw new FormatException("Disposition de sauvegarde inconnue.");
+        if (U32(a, Constantes.PositionSommeEntete) != SommeEntete(a))
+            throw new FormatException("Somme de contrôle de l'en-tête incorrecte.");
+
+        var empreinte = Sha256Suite.EmpreinteAsav(a.AsSpan(0, a.Length - 32));
+        if (!empreinte.AsSpan().SequenceEqual(a.AsSpan(a.Length - 32)))
+            throw new FormatException("Empreinte d'intégrité incorrecte : la sauvegarde est abîmée.");
+
+        var clair = AesCtr(a.AsSpan(H, a.Length - H - 32));
+        int remplissage = clair[^1];
+        if (remplissage < 1 || remplissage > 16 || clair.Length - remplissage + H != U32(a, 24))
+            throw new FormatException("Remplissage du corps invalide.");
+        for (int i = clair.Length - remplissage; i < clair.Length; i++)
+            if (clair[i] != remplissage) throw new FormatException("Remplissage du corps invalide.");
+
+        var jsav = Lz4Bloc.Decompresser(clair.AsSpan(0, clair.Length - remplissage), (int)U32(a, 28) - H);
+        string titre = Encoding.Unicode.GetString(a, 40, 256).Split('\0')[0];
+        var date = DateTimeOffset.FromUnixTimeSeconds(U32(a, 32)).LocalDateTime;
+        return new Asav(a, jsav, titre, date, version);
+    }
+
+    /// <summary>
+    /// Reconstruit le fichier à partir d'un nouveau JSAV, en gardant l'en-tête
+    /// d'origine (titre, identifiants, date) et en recalculant tailles,
+    /// somme de contrôle et empreinte. Le résultat est relu pour vérification.
+    /// </summary>
+    public byte[] Reconstruire(byte[] nouveauJsav)
+    {
+        const int H = Constantes.TailleEntete;
+        if (nouveauJsav.AsSpan().SequenceEqual(Jsav)) return (byte[])Brut.Clone();
+
+        var compresse = Lz4Bloc.Compresser(nouveauJsav);
+        int remplissage = 16 - compresse.Length % 16;
+        var complet = new byte[compresse.Length + remplissage];
+        compresse.CopyTo(complet, 0);
+        complet.AsSpan(compresse.Length).Fill((byte)remplissage);
+
+        var sortie = new byte[H + complet.Length + 32];
+        if (sortie.Length > Constantes.TailleMax) throw new InvalidOperationException("Sauvegarde reconstruite trop grosse.");
+        Brut.AsSpan(0, H).CopyTo(sortie);
+        BinaryPrimitives.WriteUInt32LittleEndian(sortie.AsSpan(24), (uint)(H + compresse.Length));
+        BinaryPrimitives.WriteUInt32LittleEndian(sortie.AsSpan(28), (uint)(H + nouveauJsav.Length));
+        BinaryPrimitives.WriteUInt32LittleEndian(sortie.AsSpan(Constantes.PositionTailleFichier), (uint)sortie.Length);
+        BinaryPrimitives.WriteUInt32LittleEndian(sortie.AsSpan(Constantes.PositionSommeEntete), SommeEntete(sortie));
+
+        AesCtr(complet).CopyTo(sortie, H);
+        Sha256Suite.EmpreinteAsav(sortie.AsSpan(0, sortie.Length - 32)).CopyTo(sortie, sortie.Length - 32);
+
+        var relu = Lire(sortie);
+        if (!relu.Jsav.AsSpan().SequenceEqual(nouveauJsav))
+            throw new InvalidOperationException("La sauvegarde reconstruite ne se relit pas à l'identique.");
+        return sortie;
+    }
+
+    /// <summary>AES-256-CTR, compteur de 128 bits incrémenté en gros-boutiste (comme WebCrypto).</summary>
+    private static byte[] AesCtr(ReadOnlySpan<byte> entree)
+    {
+        using var aes = Aes.Create();
+        aes.Key = Constantes.Cle;
+        var compteur = (byte[])Constantes.Compteur.Clone();
+        int blocs = (entree.Length + 15) / 16;
+        var flux = new byte[blocs * 16];
+        for (int b = 0; b < blocs; b++)
+        {
+            compteur.CopyTo(flux, b * 16);
+            for (int i = 15; i >= 0 && ++compteur[i] == 0; i--) { }
+        }
+        var masque = aes.EncryptEcb(flux, PaddingMode.None);
+        var sortie = new byte[entree.Length];
+        for (int i = 0; i < entree.Length; i++) sortie[i] = (byte)(entree[i] ^ masque[i]);
+        return sortie;
+    }
+}

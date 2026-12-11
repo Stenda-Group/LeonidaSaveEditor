@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>LeonidaSaveEditor</AssemblyName>
+    <RootNamespace>LeonidaSaveEditor</RootNamespace>
+    <Product>Leonida Save Editor</Product>
+    <Version>1.1.0</Version>
+    <Authors>Stenda Group</Authors>
+    <Copyright>© 2026 Stenda Group</Copyright>
+    <Description>Éditeur de sauvegardes de GTA VI (Xbox Series X|S et PC)</Description>
+    <!-- Un seul fichier .exe : .NET, WebView2 et l'interface sont dedans. -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <IncludeAllContentForSelfExtract>false</IncludeAllContentForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>embedded</DebugType>
+    <AllowedReferenceRelatedFileExtensions>none</AllowedReferenceRelatedFileExtensions>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <ApplicationIcon>wwwroot\img\icone.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.*" />
+  </ItemGroup>
+
+  <!-- Tables de noms de NotHGM/gta6-hash-database (licence MIT, voir Noms/LICENSE) -->
+  <ItemGroup>
+    <EmbeddedResource Include="Noms\*.tsv" LogicalName="Noms.%(Filename).tsv" />
+  </ItemGroup>
+
+  <!-- L'interface (HTML/CSS/JS, images) est rangée dans l'exécutable, servie par FenetrePrincipale. -->
+  <ItemGroup>
+    <EmbeddedResource Include="wwwroot\**\*" LogicalName="www/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>

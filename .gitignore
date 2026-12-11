@@ -1,0 +1,8 @@
+bin/
+obj/
+publish/
+*.user
+.vs/
+# Jamais de sauvegarde de jeu dans le dépôt.
+SARC*/
+*.sav
