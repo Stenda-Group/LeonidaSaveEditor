@@ -1272,6 +1272,13 @@ async function demoDefiler() {
     const c = $('.contenu');
     c.scrollTo({ top: Math.min(c.scrollHeight - c.clientHeight, 520), behavior: 'smooth' });
     await pause(1700);
+    const q = $('#veh-q');
+    if (nom === 'vehicules' && q) {
+      c.scrollTo({ top: 0, behavior: 'smooth' });
+      for (const lettre of 'san') { q.value += lettre; q.dispatchEvent(new Event('input')); await pause(350); }
+      await pause(1800);
+      q.value = ''; q.dispatchEvent(new Event('input'));
+    }
   }
   choisirOnglet('resume');
 }

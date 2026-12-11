@@ -92,9 +92,12 @@ internal static class DevTests
         const string Faux = """
             <script>
             // Aperçu de développement : remplace le WebView2 par des demandes HTTP au vrai pont.
-            (() => { const l = []; window.chrome = { webview: {
+            (() => { const l = [], q = new URLSearchParams(location.search); window.chrome = { webview: {
               addEventListener: (t, f) => l.push(f),
-              postMessage: m => fetch('/pont', { method: 'POST', body: JSON.stringify(m) }).then(r => r.json()).then(d => l.forEach(f => f({ data: d }))),
+              postMessage: m => fetch('/pont', { method: 'POST', body: JSON.stringify(m) }).then(r => r.json()).then(d => {
+                if (m.action === 'demarrer' && d.ok) { if (q.get('langue')) d.donnees.langue = q.get('langue'); if (q.get('demo')) d.donnees.demo = true; }
+                l.forEach(f => f({ data: d }));
+              }),
               postMessageWithAdditionalObjects: m => {} } }; })();
             </script>
             """;
